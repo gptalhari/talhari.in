@@ -172,51 +172,22 @@
             gap: 15px;
         }
 
-        .abhiyan-logo-badge {
-            width: 74px;
-            height: 74px;
-            background: linear-gradient(135deg, #0f3d22, #1b8a4b 55%, #d96b13);
-            color: #ffffff;
+        .emblem-placeholder {
+            width: 68px;
+            height: 68px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
             border-radius: 50%;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 5px;
-            box-shadow: 0 6px 16px rgba(15, 61, 34, 0.25);
-            border: 2.5px solid #fcd34d;
-            flex-shrink: 0;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .abhiyan-logo-badge img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-        }
-
-        .abhiyan-logo-fallback {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            line-height: 1.1;
-        }
-
-        .abhiyan-logo-main {
-            font-size: 0.66rem;
             font-weight: 800;
-            color: #fef08a;
-        }
-
-        .abhiyan-logo-sub {
-            font-size: 0.58rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-top: 2px;
+            text-align: center;
+            font-size: 0.76rem;
+            padding: 6px;
+            box-shadow: 0 6px 16px rgba(10, 61, 98, 0.22);
+            border: 2px solid #fef3c7;
+            flex-shrink: 0;
         }
 
         .brand-text h1 {
@@ -632,6 +603,38 @@
         .gallery-body p {
             font-size: 0.8rem;
             color: var(--muted-text);
+            margin-bottom: 8px;
+        }
+
+        .gallery-remove-tab {
+            display: inline-block;
+            background-color: #dc2626;
+            color: #ffffff;
+            border: 1px solid #991b1b;
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .gallery-remove-tab:hover {
+            background-color: #991b1b;
+            transform: translateY(-1px);
+        }
+
+        /* Gallery Upload Strip */
+        .gallery-upload-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border: 1px dashed var(--primary-light);
+            border-radius: 8px;
         }
 
         /* Official Photo Cards */
@@ -1245,13 +1248,8 @@
     <!-- Header -->
     <header>
         <div class="brand">
-            <div class="abhiyan-logo-badge" title="मुख्यमंत्री समृद्ध पंचायतराज अभियान">
-                <img src="mmspra-logo.jpeg" alt="मुख्यमंत्री समृद्ध पंचायतराज अभियान लोगो"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="abhiyan-logo-fallback" style="display: none;">
-                    <span class="abhiyan-logo-main">मुख्यमंत्री समृद्ध</span>
-                    <span class="abhiyan-logo-sub">पंचायतराज अभियान</span>
-                </div>
+            <div class="emblem-placeholder">
+                महाराष्ट्र<br>शासन
             </div>
             <div class="brand-text">
                 <h1 class="lang-mr">ग्रामपंचायत तल्लारी (तल्हारी)</h1>
@@ -1399,7 +1397,7 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery (40 items) -->
+        <!-- 2. Auto-Scrolling Gallery (40 items + Auto Filename Caption + Remove Button) -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
                 <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
@@ -1420,14 +1418,33 @@
                 </div>
             </div>
             <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-mr">
-                ४० फोटो व व्हिडिओ स्क्रोल होत आहेत. फोटोंवर माउस नेल्यास स्क्रोल थांबेल आणि फोटोवर क्लिक केल्यास मोठा फोटो दिसेल:
+                ४० फोटो व व्हिडिओ स्क्रोल होत आहेत. प्रत्येक फोटो/व्हिडिओ खालील <strong>🗑️ Remove</strong> बटणावर क्लिक करून काढता येतो आणि नवीन फोटो/व्हिडिओ निवडल्यावर त्याचे नाव खाली आपोआप येईल:
             </p>
             <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-en hidden">
-                40 photos and videos scroll automatically. Hover to pause or click any photo to view full size:
+                40 photos and videos scroll automatically. Click the <strong>🗑️ Remove</strong> button under any item to remove it, and uploading adds items with their automatic filename:
             </p>
 
             <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
                 <div class="auto-scroll-track" id="galleryTrack"></div>
+            </div>
+
+            <div class="gallery-upload-strip">
+                <label class="btn" style="font-size: 0.84rem; padding: 7px 14px;">
+                    ➕ फोटो निवडा (नाव आपोआप येईल)
+                    <input type="file" id="galleryPhotoInput" accept="image/*" multiple style="display: none;"
+                           onchange="handleGalleryFileUpload(event, 'image')">
+                </label>
+                <label class="btn btn-accent" style="font-size: 0.84rem; padding: 7px 14px;">
+                    🎬 व्हिडिओ निवडा (नाव आपोआप येईल)
+                    <input type="file" id="galleryVideoInput" accept="video/*" multiple style="display: none;"
+                           onchange="handleGalleryFileUpload(event, 'video')">
+                </label>
+                <span style="font-size: 0.82rem; color: var(--muted-text); font-weight: 600;" class="lang-mr">
+                    टीप: कोणत्याही फोटो किंवा व्हिडिओच्या खालील 🗑️ Remove बटणावर क्लिक केल्यास तो आयटम काढला जाईल.
+                </span>
+                <span style="font-size: 0.82rem; color: var(--muted-text); font-weight: 600;" class="lang-en hidden">
+                    Note: Clicking the 🗑️ Remove button under any photo or video removes that item.
+                </span>
             </div>
         </section>
 
@@ -2193,53 +2210,73 @@
             { roleKey: 'operator', imgId: 'previewOperatorImg', statusId: 'status-operator' }
         ];
 
-        // ४० आयटम्सची (फोटो व व्हिडिओ) स्क्रोलिंग यादी
+        // ४० आयटम्सची (फोटो व व्हिडिओ) यादी
         const GALLERY_ITEMS_40 = [
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'grampanchayat', label: 'फोटो ०१' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'AROGY SHIBIR', label: 'फोटो ०२' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'BIRTHDAY', label: 'फोटो ०३' },
-            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'CC ROAD', label: 'फोटो ०४' },
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'tallari_grampanchayat_office', label: 'फोटो ०५' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'arogya_shibir_tallari', label: 'फोटो ०६' },
-            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'cc_road_bandhkam', label: 'फोटो ०७' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'gram_utsav_tallari', label: 'फोटो ०८' },
-            { type: 'video', src: 'tallari_video_01.mp4', poster: 'grampanchayat.jpeg', fileName: 'tallari_video_01', label: 'व्हिडिओ ०९' },
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'jhalkawadi_wadi_parisar', label: 'फोटो १०' },
-            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'nali_bandhkam_work', label: 'फोटो ११' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'mahila_bal_arogya', label: 'फोटो १२' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'samajik_karyakram', label: 'फोटो १३' },
-            { type: 'video', src: 'tallari_video_02.mp4', poster: 'CC ROAD.jpeg', fileName: 'tallari_video_02', label: 'व्हिडिओ १४' },
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'segregation_shed_swachhta', label: 'फोटो १५' },
-            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'tanda_vasti_cc_road', label: 'फोटो १६' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'tapasani_shibir_kinwat', label: 'फोटो १७' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'van_kshetra_samvardhan', label: 'फोटो १८' },
-            { type: 'video', src: 'tallari_video_03.mp4', poster: 'AROGY SHIBIR.jpeg', fileName: 'tallari_video_03', label: 'व्हिडिओ १९' },
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'talathi_sajja_karyalay', label: 'फोटो २०' },
-            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'antar_vasti_rasta', label: 'फोटो २१' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'rog_nidan_shibir', label: 'फोटो २२' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'zp_shala_anganwadi', label: 'फोटो २३' },
-            { type: 'video', src: 'tallari_video_04.mp4', poster: 'BIRTHDAY.jpeg', fileName: 'tallari_video_04', label: 'व्हिडिओ २४' },
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'gram_sabha_baithak', label: 'फोटो २५' },
-            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'pawsa_kalam_rasta', label: 'फोटो २६' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'lasikaran_mohim', label: 'फोटो २७' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'vruksharopan_upkram', label: 'फोटो २८' },
-            { type: 'video', src: 'tallari_video_05.mp4', poster: 'grampanchayat.jpeg', fileName: 'tallari_video_05', label: 'व्हिडिओ २९' },
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'jal_jivan_mission_tank', label: 'फोटो ३०' },
-            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'ghatare_swachhta_kam', label: 'फोटो ३१' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'matru_bal_poshan', label: 'फोटो ३२' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'shetkari_gat_charcha', label: 'फोटो ३३' },
-            { type: 'video', src: 'tallari_video_06.mp4', poster: 'CC ROAD.jpeg', fileName: 'tallari_video_06', label: 'व्हिडिओ ३४' },
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'digital_grampanchayat_seva', label: 'फोटो ३५' },
-            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'sarvajanik_shauchalay', label: 'फोटो ३६' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'arogya_jagrukta_rally', label: 'फोटो ३७' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'kinwat_taluka_parisar', label: 'फोटो ३८' },
-            { type: 'video', src: 'tallari_video_07.mp4', poster: 'AROGY SHIBIR.jpeg', fileName: 'tallari_video_07', label: 'व्हिडिओ ३९' },
-            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'samruddha_panchayat_tallari', label: 'फोटो ४०' }
+            { id: 'item_01', type: 'image', src: 'grampanchayat.jpeg', fileName: 'grampanchayat', label: 'फोटो ०१' },
+            { id: 'item_02', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'AROGY SHIBIR', label: 'फोटो ०२' },
+            { id: 'item_03', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'BIRTHDAY', label: 'फोटो ०३' },
+            { id: 'item_04', type: 'image', src: 'CC ROAD.jpeg', fileName: 'CC ROAD', label: 'फोटो ०४' },
+            { id: 'item_05', type: 'image', src: 'grampanchayat.jpeg', fileName: 'tallari_grampanchayat_office', label: 'फोटो ०५' },
+            { id: 'item_06', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'arogya_shibir_tallari', label: 'फोटो ०६' },
+            { id: 'item_07', type: 'image', src: 'CC ROAD.jpeg', fileName: 'cc_road_bandhkam', label: 'फोटो ०७' },
+            { id: 'item_08', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'gram_utsav_tallari', label: 'फोटो ०८' },
+            { id: 'item_09', type: 'video', src: 'tallari_video_01.mp4', poster: 'grampanchayat.jpeg', fileName: 'tallari_video_01', label: 'व्हिडिओ ०९' },
+            { id: 'item_10', type: 'image', src: 'grampanchayat.jpeg', fileName: 'jhalkawadi_wadi_parisar', label: 'फोटो १०' },
+            { id: 'item_11', type: 'image', src: 'CC ROAD.jpeg', fileName: 'nali_bandhkam_work', label: 'फोटो ११' },
+            { id: 'item_12', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'mahila_bal_arogya', label: 'फोटो १२' },
+            { id: 'item_13', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'samajik_karyakram', label: 'फोटो १३' },
+            { id: 'item_14', type: 'video', src: 'tallari_video_02.mp4', poster: 'CC ROAD.jpeg', fileName: 'tallari_video_02', label: 'व्हिडिओ १४' },
+            { id: 'item_15', type: 'image', src: 'grampanchayat.jpeg', fileName: 'segregation_shed_swachhta', label: 'फोटो १५' },
+            { id: 'item_16', type: 'image', src: 'CC ROAD.jpeg', fileName: 'tanda_vasti_cc_road', label: 'फोटो १६' },
+            { id: 'item_17', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'tapasani_shibir_kinwat', label: 'फोटो १७' },
+            { id: 'item_18', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'van_kshetra_samvardhan', label: 'फोटो १८' },
+            { id: 'item_19', type: 'video', src: 'tallari_video_03.mp4', poster: 'AROGY SHIBIR.jpeg', fileName: 'tallari_video_03', label: 'व्हिडिओ १९' },
+            { id: 'item_20', type: 'image', src: 'grampanchayat.jpeg', fileName: 'talathi_sajja_karyalay', label: 'फोटो २०' },
+            { id: 'item_21', type: 'image', src: 'CC ROAD.jpeg', fileName: 'antar_vasti_rasta', label: 'फोटो २१' },
+            { id: 'item_22', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'rog_nidan_shibir', label: 'फोटो २२' },
+            { id: 'item_23', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'zp_shala_anganwadi', label: 'फोटो २३' },
+            { id: 'item_24', type: 'video', src: 'tallari_video_04.mp4', poster: 'BIRTHDAY.jpeg', fileName: 'tallari_video_04', label: 'व्हिडिओ २४' },
+            { id: 'item_25', type: 'image', src: 'grampanchayat.jpeg', fileName: 'gram_sabha_baithak', label: 'फोटो २५' },
+            { id: 'item_26', type: 'image', src: 'CC ROAD.jpeg', fileName: 'pawsa_kalam_rasta', label: 'फोटो २६' },
+            { id: 'item_27', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'lasikaran_mohim', label: 'फोटो २७' },
+            { id: 'item_28', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'vruksharopan_upkram', label: 'फोटो २८' },
+            { id: 'item_29', type: 'video', src: 'tallari_video_05.mp4', poster: 'grampanchayat.jpeg', fileName: 'tallari_video_05', label: 'व्हिडिओ २९' },
+            { id: 'item_30', type: 'image', src: 'grampanchayat.jpeg', fileName: 'jal_jivan_mission_tank', label: 'फोटो ३०' },
+            { id: 'item_31', type: 'image', src: 'CC ROAD.jpeg', fileName: 'ghatare_swachhta_kam', label: 'फोटो ३१' },
+            { id: 'item_32', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'matru_bal_poshan', label: 'फोटो ३२' },
+            { id: 'item_33', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'shetkari_gat_charcha', label: 'फोटो ३३' },
+            { id: 'item_34', type: 'video', src: 'tallari_video_06.mp4', poster: 'CC ROAD.jpeg', fileName: 'tallari_video_06', label: 'व्हिडिओ ३४' },
+            { id: 'item_35', type: 'image', src: 'grampanchayat.jpeg', fileName: 'digital_grampanchayat_seva', label: 'फोटो ३५' },
+            { id: 'item_36', type: 'image', src: 'CC ROAD.jpeg', fileName: 'sarvajanik_shauchalay', label: 'फोटो ३६' },
+            { id: 'item_37', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'arogya_jagrukta_rally', label: 'फोटो ३७' },
+            { id: 'item_38', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'kinwat_taluka_parisar', label: 'फोटो ३८' },
+            { id: 'item_39', type: 'video', src: 'tallari_video_07.mp4', poster: 'AROGY SHIBIR.jpeg', fileName: 'tallari_video_07', label: 'व्हिडिओ ३९' },
+            { id: 'item_40', type: 'image', src: 'grampanchayat.jpeg', fileName: 'samruddha_panchayat_tallari', label: 'फोटो ४०' }
         ];
+
+        function stripFileExtension(fileName) {
+            if (!fileName) return 'untitled';
+            const lastDot = fileName.lastIndexOf('.');
+            return lastDot > 0 ? fileName.slice(0, lastDot) : fileName;
+        }
+
+        function removeGalleryItemById(itemId) {
+            const idx = GALLERY_ITEMS_40.findIndex(item => item.id === itemId);
+            if (idx === -1) return;
+            const removed = GALLERY_ITEMS_40[idx];
+            if (removed && typeof removed.src === 'string' && removed.src.startsWith('blob:')) {
+                try {
+                    URL.revokeObjectURL(removed.src);
+                } catch (e) {}
+            }
+            GALLERY_ITEMS_40.splice(idx, 1);
+            renderGalleryItems();
+        }
 
         function createGalleryCardElement(item) {
             const card = document.createElement('div');
             card.className = 'gallery-card';
+            card.dataset.itemId = item.id;
 
             if (item.type === 'video') {
                 const video = document.createElement('video');
@@ -2269,11 +2306,29 @@
             const subText = document.createElement('p');
             subText.textContent = item.label || (item.type === 'video' ? 'व्हिडिओ' : 'फोटो');
 
+            const removeTab = document.createElement('button');
+            removeTab.type = 'button';
+            removeTab.className = 'gallery-remove-tab';
+            removeTab.textContent = '🗑️ Remove';
+            removeTab.addEventListener('click', function (e) {
+                e.stopPropagation();
+                removeGalleryItemById(item.id);
+            });
+
             body.appendChild(nameHeading);
             body.appendChild(subText);
+            body.appendChild(removeTab);
             card.appendChild(body);
 
             return card;
+        }
+
+        function updateGalleryCountDisplay() {
+            const total = GALLERY_ITEMS_40.length;
+            const mrEl = document.getElementById('galleryCountMr');
+            const enEl = document.getElementById('galleryCountEn');
+            if (mrEl) mrEl.textContent = total.toLocaleString('mr-IN');
+            if (enEl) enEl.textContent = String(total);
         }
 
         function renderGalleryItems() {
@@ -2285,10 +2340,59 @@
                 track.appendChild(createGalleryCardElement(item));
             });
 
-            const mrEl = document.getElementById('galleryCountMr');
-            const enEl = document.getElementById('galleryCountEn');
-            if (mrEl) mrEl.textContent = GALLERY_ITEMS_40.length.toLocaleString('mr-IN');
-            if (enEl) enEl.textContent = String(GALLERY_ITEMS_40.length);
+            const originals = Array.from(track.children);
+            originals.forEach(item => {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.classList.add('scroll-clone');
+                const targetId = item.dataset.itemId;
+                clone.querySelectorAll('img').forEach(img => {
+                    img.addEventListener('click', function () {
+                        openLightbox(this);
+                    });
+                });
+                clone.querySelectorAll('.gallery-remove-tab').forEach(btn => {
+                    if (targetId) {
+                        btn.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            removeGalleryItemById(targetId);
+                        });
+                    }
+                });
+                track.appendChild(clone);
+            });
+
+            if (scrollControllers['galleryTrack']) {
+                scrollControllers['galleryTrack'].offset = 0;
+                track.style.transform = 'translate3d(0px, 0, 0)';
+            }
+
+            updateGalleryCountDisplay();
+        }
+
+        function handleGalleryFileUpload(event, mediaType) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            files.forEach((file, idx) => {
+                const objectUrl = URL.createObjectURL(file);
+                const autoName = stripFileExtension(file.name);
+                const nextNumber = GALLERY_ITEMS_40.length + 1 + idx;
+                const badgeLabel = mediaType === 'video'
+                    ? `व्हिडिओ ${nextNumber}`
+                    : `फोटो ${nextNumber}`;
+
+                GALLERY_ITEMS_40.push({
+                    id: `item_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+                    type: mediaType,
+                    src: objectUrl,
+                    fileName: autoName,
+                    label: badgeLabel
+                });
+            });
+
+            renderGalleryItems();
+            event.target.value = '';
         }
 
         function updateOfficialPhoto(event, targetImgId, roleKey, statusId) {
@@ -2355,47 +2459,44 @@
         function initInteractiveAutoScroll(trackId, wrapperId, initialSpeed = 1.1) {
             const track = document.getElementById(trackId);
             const wrapper = document.getElementById(wrapperId);
-            if (!track || !wrapper || scrollControllers[trackId]) return;
+            if (!track || !wrapper) return;
 
-            const originals = Array.from(track.children);
-            originals.forEach(item => {
-                const clone = item.cloneNode(true);
-                clone.setAttribute('aria-hidden', 'true');
-                clone.classList.add('scroll-clone');
-                clone.querySelectorAll('img').forEach(img => {
-                    img.addEventListener('click', function () {
-                        openLightbox(this);
-                    });
+            if (!scrollControllers[trackId]) {
+                const originals = Array.from(track.children);
+                originals.forEach(item => {
+                    const clone = item.cloneNode(true);
+                    clone.setAttribute('aria-hidden', 'true');
+                    clone.classList.add('scroll-clone');
+                    track.appendChild(clone);
                 });
-                track.appendChild(clone);
-            });
 
-            const state = {
-                track,
-                wrapper,
-                offset: 0,
-                speed: initialSpeed,
-                userPaused: false,
-                hoverPaused: false
-            };
+                const state = {
+                    track,
+                    wrapper,
+                    offset: 0,
+                    speed: initialSpeed,
+                    userPaused: false,
+                    hoverPaused: false
+                };
 
-            wrapper.addEventListener('mouseenter', () => { state.hoverPaused = true; });
-            wrapper.addEventListener('mouseleave', () => { state.hoverPaused = false; });
+                wrapper.addEventListener('mouseenter', () => { state.hoverPaused = true; });
+                wrapper.addEventListener('mouseleave', () => { state.hoverPaused = false; });
 
-            scrollControllers[trackId] = state;
+                scrollControllers[trackId] = state;
 
-            function step() {
-                const halfWidth = track.scrollWidth / 2;
-                if (halfWidth > 0 && !state.userPaused && !state.hoverPaused) {
-                    state.offset += state.speed;
-                    if (state.offset >= halfWidth) {
-                        state.offset -= halfWidth;
+                function step() {
+                    const halfWidth = track.scrollWidth / 2;
+                    if (halfWidth > 0 && !state.userPaused && !state.hoverPaused) {
+                        state.offset += state.speed;
+                        if (state.offset >= halfWidth) {
+                            state.offset -= halfWidth;
+                        }
+                        track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
                     }
-                    track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
+                    requestAnimationFrame(step);
                 }
                 requestAnimationFrame(step);
             }
-            requestAnimationFrame(step);
         }
 
         function toggleAutoScroll(trackId, btnId) {
