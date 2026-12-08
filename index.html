@@ -460,7 +460,9 @@
         /* Interactive Auto-Scroll Strip & Controls */
         .auto-scroll-wrapper {
             position: relative;
-            overflow: hidden;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
             width: 100%;
             border-radius: 12px;
             background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
@@ -578,7 +580,7 @@
         .gallery-card img,
         .gallery-card video {
             width: 100%;
-            height: 180px;
+            height: 175px;
             object-fit: cover;
             display: block;
             background-color: #0f172a;
@@ -587,18 +589,19 @@
         .gallery-body {
             padding: 12px 14px;
             text-align: center;
+            background: #ffffff;
         }
 
         .gallery-body h4 {
             color: var(--primary);
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 800;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             word-break: break-word;
         }
 
         .gallery-body p {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--muted-text);
             margin-bottom: 8px;
         }
@@ -607,10 +610,10 @@
             display: inline-block;
             background-color: #dc2626;
             color: #ffffff;
-            border: none;
-            padding: 4px 12px;
-            border-radius: 14px;
-            font-size: 0.78rem;
+            border: 1px solid #991b1b;
+            padding: 5px 14px;
+            border-radius: 16px;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s ease, transform 0.15s ease;
@@ -1394,7 +1397,7 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery (40 items + Auto Filename Caption + Remove Tab) -->
+        <!-- 2. Auto-Scrolling Gallery (40 items + Auto Filename Caption + Remove Button) -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
                 <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
@@ -1415,10 +1418,10 @@
                 </div>
             </div>
             <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-mr">
-                ४० फोटो व व्हिडिओ स्क्रोल होत आहेत. प्रत्येक फोटो/व्हिडिओ खालील <strong>🗑️ Remove</strong> टॅबने काढता येतो आणि नवीन फोटो/व्हिडिओ निवडल्यावर त्याचे नाव खाली आपोआप येईल:
+                ४० फोटो व व्हिडिओ स्क्रोल होत आहेत. प्रत्येक फोटो/व्हिडिओ खालील <strong>🗑️ Remove</strong> बटणावर क्लिक करून काढता येतो आणि नवीन फोटो/व्हिडिओ निवडल्यावर त्याचे नाव खाली आपोआप येईल:
             </p>
             <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-en hidden">
-                40 photos and videos scroll automatically. Use the <strong>🗑️ Remove</strong> tab under any item to remove it, and uploading adds items with their automatic filename:
+                40 photos and videos scroll automatically. Click the <strong>🗑️ Remove</strong> button under any item to remove it, and uploading adds items with their automatic filename:
             </p>
 
             <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
@@ -1437,10 +1440,10 @@
                            onchange="handleGalleryFileUpload(event, 'video')">
                 </label>
                 <span style="font-size: 0.82rem; color: var(--muted-text); font-weight: 600;" class="lang-mr">
-                    टीप: कोणत्याही फोटो किंवा व्हिडिओच्या खालील 🗑️ Remove टॅबवर क्लिक केल्यास तो आयटम गॅलरीतून काढला जाईल.
+                    टीप: कोणत्याही फोटो किंवा व्हिडिओच्या खालील 🗑️ Remove बटणावर क्लिक केल्यास तो आयटम काढला जाईल.
                 </span>
                 <span style="font-size: 0.82rem; color: var(--muted-text); font-weight: 600;" class="lang-en hidden">
-                    Note: Clicking the 🗑️ Remove tab under any photo or video removes that item from the gallery.
+                    Note: Clicking the 🗑️ Remove button under any photo or video removes that item.
                 </span>
             </div>
         </section>
@@ -2273,6 +2276,7 @@
         function createGalleryCardElement(item) {
             const card = document.createElement('div');
             card.className = 'gallery-card';
+            card.dataset.itemId = item.id;
 
             if (item.type === 'video') {
                 const video = document.createElement('video');
@@ -2341,22 +2345,27 @@
                 const clone = item.cloneNode(true);
                 clone.setAttribute('aria-hidden', 'true');
                 clone.classList.add('scroll-clone');
+                const targetId = item.dataset.itemId;
                 clone.querySelectorAll('img').forEach(img => {
                     img.addEventListener('click', function () {
                         openLightbox(this);
                     });
                 });
-                clone.querySelectorAll('.gallery-remove-tab').forEach((btn, i) => {
-                    const targetItem = GALLERY_ITEMS_40[i];
-                    if (targetItem) {
+                clone.querySelectorAll('.gallery-remove-tab').forEach(btn => {
+                    if (targetId) {
                         btn.addEventListener('click', function (e) {
                             e.stopPropagation();
-                            removeGalleryItemById(targetItem.id);
+                            removeGalleryItemById(targetId);
                         });
                     }
                 });
                 track.appendChild(clone);
             });
+
+            if (scrollControllers['galleryTrack']) {
+                scrollControllers['galleryTrack'].offset = 0;
+                track.style.transform = 'translate3d(0px, 0, 0)';
+            }
 
             updateGalleryCountDisplay();
         }
