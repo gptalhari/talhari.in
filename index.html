@@ -492,12 +492,13 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.05);
         }
 
-        .gallery-card img {
+        .gallery-card img,
+        .gallery-card video {
             width: 100%;
             height: 190px;
             object-fit: cover;
             display: block;
-            background-color: #e2e8f0;
+            background-color: #0f172a;
         }
 
         .gallery-body {
@@ -513,6 +514,30 @@
         .gallery-body p {
             font-size: 0.86rem;
             color: #475569;
+        }
+
+        /* Upload Box inside Gallery */
+        .media-upload-box {
+            background: #f8fafc;
+            border: 1.5px dashed var(--primary);
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 16px;
+        }
+
+        .media-upload-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .media-upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
         }
 
         /* Project Highlights Cards inside Auto-Scroll */
@@ -722,16 +747,6 @@
             gap: 10px;
         }
 
-        .rti-note {
-            font-size: 0.85rem;
-            color: #475569;
-            margin-top: 10px;
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            padding: 10px 14px;
-            border-radius: 6px;
-        }
-
         /* Badges */
         .badge {
             padding: 3px 8px;
@@ -869,16 +884,6 @@
                 background: #ffffff;
             }
             body.printing-token .token-actions { display: none !important; }
-
-            body.printing-rti * { visibility: hidden; }
-            body.printing-rti #rti-4-1-b,
-            body.printing-rti #rti-4-1-b * { visibility: visible; }
-            body.printing-rti #rti-4-1-b {
-                position: static;
-                width: 100%;
-                box-shadow: none;
-                border: none;
-            }
         }
 
         /* Lightbox Modal */
@@ -1062,7 +1067,7 @@
         <ul>
             <li><a href="#home" class="lang-mr">मुख्यपृष्ठ</a><a href="#home" class="lang-en hidden">Home</a></li>
             <li><a href="#about" class="lang-mr">ग्रामपंचायतीबद्दल</a><a href="#about" class="lang-en hidden">About GP</a></li>
-            <li><a href="#gallery" class="lang-mr">छायाचित्रे</a><a href="#gallery" class="lang-en hidden">Gallery</a></li>
+            <li><a href="#gallery" class="lang-mr">छायाचित्रे व व्हिडिओ</a><a href="#gallery" class="lang-en hidden">Photo & Video Gallery</a></li>
             <li><a href="#dashboard" class="lang-mr">प्रगती डॅशबोर्ड</a><a href="#dashboard" class="lang-en hidden">Progress Dashboard</a></li>
             <li><a href="#projects" class="lang-mr">विकास कामे</a><a href="#projects" class="lang-en hidden">Projects</a></li>
             <li><a href="#schemes" class="lang-mr">योजना व लाभार्थी</a><a href="#schemes" class="lang-en hidden">Schemes</a></li>
@@ -1100,7 +1105,7 @@
                 </div>
                 <div>
                     <a href="#gallery" class="btn" style="background-color: #ffffff; color: var(--green-dark); margin-right: 8px;">
-                        🖼️ <span class="lang-mr">छायाचित्रे पहा</span><span class="lang-en hidden">View Gallery</span>
+                        🖼️ <span class="lang-mr">छायाचित्रे व व्हिडिओ पहा</span><span class="lang-en hidden">View Photo & Video Gallery</span>
                     </a>
                     <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">
                         🌤️ <span class="lang-mr">आजचे हवामान (IMD / किनवट-नांदेड)</span><span class="lang-en hidden">Live Weather (IMD / Kinwat-Nanded)</span>
@@ -1168,11 +1173,11 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery -->
+        <!-- 2. Auto-Scrolling Gallery + Image & MP4 Video Upload -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तल्लारी गाव व परिसर छायाचित्रे</h3>
-                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ Tallari Village & Surroundings Gallery</h3>
+                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तल्लारी गाव छायाचित्रे व व्हिडिओ गॅलरी</h3>
+                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ Tallari Photo & Video Gallery</h3>
                 <div class="scroll-controls-group">
                     <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -310)" title="डावीकडे सरकवा">◀</button>
                     <button type="button" class="scroll-control-btn" id="btn-gallery" onclick="toggleAutoScroll('galleryTrack', 'btn-gallery')">⏸ थांबवा</button>
@@ -1214,6 +1219,33 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Image & MP4 Video Upload Box -->
+            <div class="media-upload-box">
+                <h4 style="color: var(--primary); margin-bottom: 4px;" class="lang-mr">📤 नवीन फोटो (Image) व व्हिडिओ (MP4) अपलोड / प्रिव्ह्यू</h4>
+                <h4 style="color: var(--primary); margin-bottom: 4px;" class="lang-en hidden">📤 Upload / Preview Photos (Image) & MP4 Videos</h4>
+                <p style="font-size: 0.85rem; color: #475569;" class="lang-mr">
+                    येथून तुम्ही तुमचे फोटो (JPG, PNG, WEBP) आणि व्हिडिओ (MP4) निवडून त्वरित गॅलरीत पाहू शकता:
+                </p>
+                <p style="font-size: 0.85rem; color: #475569;" class="lang-en hidden">
+                    Select photos (JPG, PNG, WEBP) and MP4 videos from your device to preview them in the gallery:
+                </p>
+
+                <div class="media-upload-controls">
+                    <input type="text" id="mediaCaptionInput" placeholder="फोटो / व्हिडिओचे शीर्षक (ऐच्छिक)" style="padding: 7px 10px; border: 1px solid var(--border); border-radius: 5px; font-size: 0.88rem; min-width: 220px;">
+                    <label class="btn" style="font-size: 0.85rem; padding: 7px 14px;">
+                        🖼️ फोटो निवडा (Image)
+                        <input type="file" id="imageUploadInput" accept="image/*" multiple style="display: none;" onchange="handleMediaUpload(event, 'image')">
+                    </label>
+                    <label class="btn btn-accent" style="font-size: 0.85rem; padding: 7px 14px;">
+                        🎬 MP4 व्हिडिओ निवडा
+                        <input type="file" id="videoUploadInput" accept="video/mp4,video/*" multiple style="display: none;" onchange="handleMediaUpload(event, 'video')">
+                    </label>
+                    <button type="button" class="clear-btn" style="padding: 7px 12px;" onclick="clearUploadedMedia()">साफ करा / Clear</button>
+                </div>
+
+                <div id="uploadedMediaGrid" class="media-upload-grid"></div>
             </div>
         </section>
 
@@ -1477,7 +1509,7 @@
             </section>
         </div>
 
-        <!-- RTI Section 4(1)(b) - 17 Points -->
+        <!-- RTI Section 4(1)(b) - 17 Points (PDF download & Print/PDF save removed) -->
         <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
             <details id="rtiDetails" class="rti-dropdown">
                 <summary class="rti-summary" onclick="updateRtiToggleLabel()">
@@ -1499,16 +1531,6 @@
                         <div class="lang-en hidden">
                             <strong>Gram Panchayat Office:</strong> Tallari, Tal. Kinwat, Dist. Nanded - 431803 &nbsp;|&nbsp;
                             <strong>Email:</strong> tallasigp@gmail.com
-                        </div>
-                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <a href="rti-4-1-b.pdf" target="_blank" download="rti-4-1-b.pdf" class="btn btn-accent" style="font-size: 0.85rem; padding: 7px 14px;">
-                                <span class="lang-mr">📄 अधिकृत PDF डाउनलोड करा</span>
-                                <span class="lang-en hidden">📄 Download Official PDF</span>
-                            </a>
-                            <button type="button" class="btn" style="font-size: 0.85rem; padding: 7px 14px;" onclick="printRtiSection()">
-                                <span class="lang-mr">🖨️ प्रिंट / PDF सेव्ह</span>
-                                <span class="lang-en hidden">🖨️ Print / Save PDF</span>
-                            </button>
                         </div>
                     </div>
 
@@ -1670,15 +1692,6 @@
                             </tbody>
                         </table>
                     </div>
-
-                    <div class="rti-note">
-                        <span class="lang-mr">
-                            <strong>टीप:</strong> अधिकृत स्वाक्षरी व शिक्का असलेली <code>rti-4-1-b.pdf</code> फाइल रिपॉझिटरीमध्ये ठेवून अद्ययावत ठेवावी.
-                        </span>
-                        <span class="lang-en hidden">
-                            <strong>Note:</strong> Keep the signed and stamped <code>rti-4-1-b.pdf</code> file updated in the repository.
-                        </span>
-                    </div>
                 </div>
             </details>
         </section>
@@ -1827,7 +1840,7 @@
                 <ul>
                     <li><a href="#home">• मुख्यपृष्ठ (गाव एक दृष्टिक्षेपात)</a></li>
                     <li><a href="#about">• ग्रामपंचायतीबद्दल व पदाधिकारी</a></li>
-                    <li><a href="#gallery">• छायाचित्रे</a></li>
+                    <li><a href="#gallery">• छायाचित्रे व व्हिडिओ</a></li>
                     <li><a href="#dashboard">• प्रगती डॅशबोर्ड</a></li>
                     <li><a href="#projects">• प्रमुख विकास कामे</a></li>
                     <li><a href="#rti-4-1-b" class="rti-trigger">• माहितीचा अधिकार कलम ४(१)(ख)</a></li>
@@ -1862,6 +1875,7 @@
         let currentLang = 'mr';
         const GRIEVANCE_EMAIL = 'tallasigp@gmail.com';
         let lastReceiptData = null;
+        const uploadedObjectUrls = [];
 
         const scrollControllers = {};
 
@@ -1937,6 +1951,75 @@
             state.speed = parseFloat(speedVal) || 0.7;
         }
 
+        function handleMediaUpload(event, mediaType) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            const customCaption = document.getElementById('mediaCaptionInput')?.value.trim() || '';
+            const gridEl = document.getElementById('uploadedMediaGrid');
+            if (!gridEl) return;
+
+            files.forEach(file => {
+                const url = URL.createObjectURL(file);
+                uploadedObjectUrls.push(url);
+
+                const titleText = customCaption || file.name;
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+
+                if (mediaType === 'video') {
+                    const video = document.createElement('video');
+                    video.src = url;
+                    video.controls = true;
+                    video.preload = 'metadata';
+
+                    const body = document.createElement('div');
+                    body.className = 'gallery-body';
+                    body.innerHTML = `<h4>🎬 ${escapeHtml(titleText)}</h4><p>MP4 व्हिडिओ (${(file.size / (1024 * 1024)).toFixed(2)} MB)</p>`;
+
+                    card.appendChild(video);
+                    card.appendChild(body);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.alt = titleText;
+                    img.addEventListener('click', function () {
+                        openLightbox(this);
+                    });
+
+                    const body = document.createElement('div');
+                    body.className = 'gallery-body';
+                    body.innerHTML = `<h4>🖼️ ${escapeHtml(titleText)}</h4><p>अपलोड केलेला फोटो</p>`;
+
+                    card.appendChild(img);
+                    card.appendChild(body);
+                }
+
+                gridEl.appendChild(card);
+            });
+
+            event.target.value = '';
+        }
+
+        function clearUploadedMedia() {
+            const gridEl = document.getElementById('uploadedMediaGrid');
+            if (gridEl) {
+                gridEl.innerHTML = '';
+            }
+            while (uploadedObjectUrls.length > 0) {
+                const url = uploadedObjectUrls.pop();
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function updateRtiToggleLabel() {
             const detailsEl = document.getElementById('rtiDetails');
             const pillEl = document.getElementById('rtiTogglePill');
@@ -1961,19 +2044,6 @@
             if (sectionEl) {
                 sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-        }
-
-        function printRtiSection() {
-            const detailsEl = document.getElementById('rtiDetails');
-            if (detailsEl && !detailsEl.open) {
-                detailsEl.open = true;
-                updateRtiToggleLabel();
-            }
-            document.body.classList.add('printing-rti');
-            window.print();
-            setTimeout(() => {
-                document.body.classList.remove('printing-rti');
-            }, 300);
         }
 
         function generateTokenId() {
