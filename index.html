@@ -17,7 +17,7 @@
             --border: #cbd5e1;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -538,6 +538,56 @@
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 16px;
             margin-top: 14px;
+        }
+
+        /* Official Photo Upload Cards */
+        .official-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .official-card img {
+            width: 112px;
+            height: 128px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--primary);
+            background-color: #e2e8f0;
+            margin: 0 auto 10px;
+            display: block;
+        }
+
+        .official-role {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.98rem;
+        }
+
+        .official-name {
+            font-size: 0.9rem;
+            color: #334155;
+            margin: 3px 0 6px;
+        }
+
+        .official-save-badge {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #166534;
+            background: #dcfce7;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .official-actions {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         /* Project Highlights Cards inside Auto-Scroll */
@@ -1173,7 +1223,7 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery + Image & MP4 Video Upload -->
+        <!-- 2. Auto-Scrolling Gallery + Direct Add & Remove Photos/Videos -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
                 <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तल्लारी गाव छायाचित्रे व व्हिडिओ गॅलरी</h3>
@@ -1221,28 +1271,33 @@
                 </div>
             </div>
 
-            <!-- Image & MP4 Video Upload Box -->
+            <!-- Direct Add & Remove Box -->
             <div class="media-upload-box">
-                <h4 style="color: var(--primary); margin-bottom: 4px;" class="lang-mr">📤 नवीन फोटो (Image) व व्हिडिओ (MP4) अपलोड / प्रिव्ह्यू</h4>
-                <h4 style="color: var(--primary); margin-bottom: 4px;" class="lang-en hidden">📤 Upload / Preview Photos (Image) & MP4 Videos</h4>
+                <h4 style="color: var(--primary); margin-bottom: 4px;" class="lang-mr">📤 थेट वेबसाईटवर फोटो Add व Remove करा (कायमस्वरूपी सेव्ह)</h4>
+                <h4 style="color: var(--primary); margin-bottom: 4px;" class="lang-en hidden">📤 Add & Remove Photos Directly on Website (Saved)</h4>
                 <p style="font-size: 0.85rem; color: #475569;" class="lang-mr">
-                    येथून तुम्ही तुमचे फोटो (JPG, PNG, WEBP) आणि व्हिडिओ (MP4) निवडून त्वरित गॅलरीत पाहू शकता:
+                    नवीन फोटो Add करा किंवा कोणत्याही फोटोच्या खालील <strong>🗑️ Remove</strong> बटणावर क्लिक करून तो त्वरित काढून टाका.
                 </p>
                 <p style="font-size: 0.85rem; color: #475569;" class="lang-en hidden">
-                    Select photos (JPG, PNG, WEBP) and MP4 videos from your device to preview them in the gallery:
+                    Add new photos or click the <strong>🗑️ Remove</strong> button on any photo card to delete it immediately.
                 </p>
 
                 <div class="media-upload-controls">
-                    <input type="text" id="mediaCaptionInput" placeholder="फोटो / व्हिडिओचे शीर्षक (ऐच्छिक)" style="padding: 7px 10px; border: 1px solid var(--border); border-radius: 5px; font-size: 0.88rem; min-width: 220px;">
+                    <input type="text" id="mediaCaptionInput" placeholder="फोटो / व्हिडिओचे शीर्षक (ऐच्छिक)"
+                           style="padding: 7px 10px; border: 1px solid var(--border); border-radius: 5px; font-size: 0.88rem; min-width: 220px;">
                     <label class="btn" style="font-size: 0.85rem; padding: 7px 14px;">
-                        🖼️ फोटो निवडा (Image)
-                        <input type="file" id="imageUploadInput" accept="image/*" multiple style="display: none;" onchange="handleMediaUpload(event, 'image')">
+                        ➕ फोटो Add करा
+                        <input type="file" id="imageUploadInput" accept="image/*" multiple style="display: none;"
+                               onchange="handleMediaUpload(event, 'image')">
                     </label>
                     <label class="btn btn-accent" style="font-size: 0.85rem; padding: 7px 14px;">
-                        🎬 MP4 व्हिडिओ निवडा
-                        <input type="file" id="videoUploadInput" accept="video/mp4,video/*" multiple style="display: none;" onchange="handleMediaUpload(event, 'video')">
+                        🎬 MP4 व्हिडिओ Add करा
+                        <input type="file" id="videoUploadInput" accept="video/mp4,video/*" multiple style="display: none;"
+                               onchange="handleMediaUpload(event, 'video')">
                     </label>
-                    <button type="button" class="clear-btn" style="padding: 7px 12px;" onclick="clearUploadedMedia()">साफ करा / Clear</button>
+                    <button type="button" class="clear-btn" style="padding: 7px 12px;" onclick="clearUploadedMedia()">
+                        🗑️ सर्व Remove करा
+                    </button>
                 </div>
 
                 <div id="uploadedMediaGrid" class="media-upload-grid"></div>
@@ -1335,6 +1390,74 @@
                         <li><strong>अग्निशमन दल:</strong> १०१</li>
                         <li><strong>आपत्ती व्यवस्थापन कक्ष (नांदेड):</strong> १०७७</li>
                     </ul>
+                </div>
+            </div>
+
+            <!-- सरपंच, ग्रामपंचायत अधिकारी आणि ऑपरेटर फोटो अपलोड विभाग (localStorage मध्ये कायमस्वरूपी सेव्ह होणारा) -->
+            <div class="card" id="officialsPhotoUploadSection" style="margin-bottom: 35px;">
+                <h3 class="lang-mr">📷 सरपंच, ग्रामपंचायत अधिकारी व ऑपरेटर फोटो अपलोड (कायमस्वरूपी सेव्ह)</h3>
+                <h3 class="lang-en hidden">📷 Upload Photo: Sarpanch, GP Officer & Operator (Saved in Browser)</h3>
+                <p style="font-size: 0.9rem; color: #475569; margin-bottom: 14px;" class="lang-mr">
+                    येथे निवडलेले फोटो या ब्राउझरमध्ये सेव्ह राहतात — पेज रिफ्रेश केल्यानंतरही ते तसेच दिसतील.
+                </p>
+                <p style="font-size: 0.9rem; color: #475569; margin-bottom: 14px;" class="lang-en hidden">
+                    Uploaded photos are saved in this browser and remain visible even after refreshing the page.
+                </p>
+
+                <div class="grid-3" style="margin-bottom: 0;">
+                    <!-- 1. सरपंच -->
+                    <div class="official-card">
+                        <img id="previewSarpanchImg" src="a.jpeg" data-default-src="a.jpeg" alt="सरपंच - सौ. जयश्री देविदास">
+                        <div class="official-role lang-mr">सरपंच</div>
+                        <div class="official-role lang-en hidden">Sarpanch</div>
+                        <div class="official-name">सौ. जयश्री देविदास</div>
+                        <div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div>
+                        <div class="official-actions">
+                            <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
+                                🖼️ फोटो निवडा
+                                <input type="file" accept="image/*" style="display: none;"
+                                       onchange="updateOfficialPhoto(event, 'previewSarpanchImg', 'sarpanch', 'status-sarpanch')">
+                            </label>
+                            <button type="button" class="clear-btn" style="padding: 6px 10px;"
+                                    onclick="resetOfficialPhoto('previewSarpanchImg', 'sarpanch', 'status-sarpanch')">रीसेट</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. ग्रामपंचायत अधिकारी / ग्रामसेवक -->
+                    <div class="official-card">
+                        <img id="previewGramsevakImg" src="aa.jpeg" data-default-src="aa.jpeg" alt="ग्रामपंचायत अधिकारी - श्री अनिल बिलोलवार">
+                        <div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div>
+                        <div class="official-role lang-en hidden">GP Officer / Gramsevak</div>
+                        <div class="official-name">श्री अनिल बिलोलवार</div>
+                        <div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div>
+                        <div class="official-actions">
+                            <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
+                                🖼️ फोटो निवडा
+                                <input type="file" accept="image/*" style="display: none;"
+                                       onchange="updateOfficialPhoto(event, 'previewGramsevakImg', 'gramsevak', 'status-gramsevak')">
+                            </label>
+                            <button type="button" class="clear-btn" style="padding: 6px 10px;"
+                                    onclick="resetOfficialPhoto('previewGramsevakImg', 'gramsevak', 'status-gramsevak')">रीसेट</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. ऑपरेटर -->
+                    <div class="official-card">
+                        <img id="previewOperatorImg" src="aaa.jpeg" data-default-src="aaa.jpeg" alt="ऑपरेटर - संदिप लक्ष्मण राठोड">
+                        <div class="official-role lang-mr">ऑपरेटर (Operator)</div>
+                        <div class="official-role lang-en hidden">Operator</div>
+                        <div class="official-name">संदिप लक्ष्मण राठोड</div>
+                        <div class="official-save-badge" id="status-operator">मूळ फोटो</div>
+                        <div class="official-actions">
+                            <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
+                                🖼️ फोटो निवडा
+                                <input type="file" accept="image/*" style="display: none;"
+                                       onchange="updateOfficialPhoto(event, 'previewOperatorImg', 'operator', 'status-operator')">
+                            </label>
+                            <button type="button" class="clear-btn" style="padding: 6px 10px;"
+                                    onclick="resetOfficialPhoto('previewOperatorImg', 'operator', 'status-operator')">रीसेट</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1509,7 +1632,7 @@
             </section>
         </div>
 
-        <!-- RTI Section 4(1)(b) - 17 Points (PDF download & Print/PDF save removed) -->
+        <!-- RTI Section 4(1)(b) - 17 Points -->
         <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
             <details id="rtiDetails" class="rti-dropdown">
                 <summary class="rti-summary" onclick="updateRtiToggleLabel()">
@@ -1875,7 +1998,214 @@
         let currentLang = 'mr';
         const GRIEVANCE_EMAIL = 'tallasigp@gmail.com';
         let lastReceiptData = null;
-        const uploadedObjectUrls = [];
+
+        const OFFICIAL_STORAGE_PREFIX = 'gp_tallari_official_photo_';
+        const OFFICIAL_ROLES = [
+            { roleKey: 'sarpanch', imgId: 'previewSarpanchImg', statusId: 'status-sarpanch' },
+            { roleKey: 'gramsevak', imgId: 'previewGramsevakImg', statusId: 'status-gramsevak' },
+            { roleKey: 'operator', imgId: 'previewOperatorImg', statusId: 'status-operator' }
+        ];
+
+        const GALLERY_STORAGE_KEY = 'gp_tallari_custom_gallery_v1';
+        let savedGalleryItems = [];
+
+        function updateOfficialPhoto(event, targetImgId, roleKey, statusId) {
+            const file = event.target.files && event.target.files[0];
+            const imgEl = document.getElementById(targetImgId);
+            const statusEl = document.getElementById(statusId);
+            if (!file || !imgEl) return;
+
+            const reader = new FileReader();
+            reader.onload = function (loadEvent) {
+                const dataUrl = loadEvent.target && loadEvent.target.result;
+                if (!dataUrl || typeof dataUrl !== 'string') return;
+
+                try {
+                    localStorage.setItem(OFFICIAL_STORAGE_PREFIX + roleKey, dataUrl);
+                    imgEl.src = dataUrl;
+                    if (statusEl) {
+                        statusEl.textContent = '✓ सेव्ह केलेला फोटो';
+                    }
+                } catch (storageErr) {
+                    alert('फोटोचा आकार मोठा असल्याने ब्राउझर स्टोरेजमध्ये सेव्ह करता आला नाही. कृपया लहान आकाराचा फोटो निवडा.');
+                }
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function resetOfficialPhoto(targetImgId, roleKey, statusId) {
+            const imgEl = document.getElementById(targetImgId);
+            const statusEl = document.getElementById(statusId);
+            if (!imgEl) return;
+
+            try {
+                localStorage.removeItem(OFFICIAL_STORAGE_PREFIX + roleKey);
+            } catch (e) {}
+
+            const defaultSrc = imgEl.getAttribute('data-default-src') || 'a.jpeg';
+            imgEl.src = defaultSrc;
+            if (statusEl) {
+                statusEl.textContent = 'मूळ फोटो';
+            }
+        }
+
+        function restoreSavedOfficialPhotos() {
+            OFFICIAL_ROLES.forEach(({ roleKey, imgId, statusId }) => {
+                const imgEl = document.getElementById(imgId);
+                const statusEl = document.getElementById(statusId);
+                if (!imgEl) return;
+
+                try {
+                    const savedDataUrl = localStorage.getItem(OFFICIAL_STORAGE_PREFIX + roleKey);
+                    if (savedDataUrl) {
+                        imgEl.src = savedDataUrl;
+                        if (statusEl) {
+                            statusEl.textContent = '✓ सेव्ह केलेला फोटो';
+                        }
+                    }
+                } catch (e) {}
+            });
+        }
+
+        function loadSavedGallery() {
+            const gridEl = document.getElementById('uploadedMediaGrid');
+            if (!gridEl) return;
+
+            try {
+                const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+                savedGalleryItems = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(savedGalleryItems)) {
+                    savedGalleryItems = [];
+                }
+            } catch (e) {
+                savedGalleryItems = [];
+            }
+
+            renderSavedGallery();
+        }
+
+        function saveGalleryToStorage() {
+            try {
+                localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(savedGalleryItems));
+                return true;
+            } catch (err) {
+                alert('स्टोरेज मर्यादा पूर्ण झाली: मोठे व्हिडिओ किंवा जास्त मोठे फोटो localStorage मध्ये सेव्ह होऊ शकत नाहीत. लहान आकाराचे फोटो निवडा.');
+                return false;
+            }
+        }
+
+        function removeGalleryItem(itemId) {
+            savedGalleryItems = savedGalleryItems.filter(item => item.id !== itemId);
+            saveGalleryToStorage();
+            renderSavedGallery();
+        }
+
+        function renderSavedGallery() {
+            const gridEl = document.getElementById('uploadedMediaGrid');
+            if (!gridEl) return;
+
+            gridEl.innerHTML = '';
+
+            savedGalleryItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+
+                if (item.mediaType === 'video') {
+                    const video = document.createElement('video');
+                    video.src = item.dataUrl;
+                    video.controls = true;
+                    video.preload = 'metadata';
+                    card.appendChild(video);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = item.dataUrl;
+                    img.alt = item.title;
+                    img.addEventListener('click', function () {
+                        openLightbox(this);
+                    });
+                    card.appendChild(img);
+                }
+
+                const body = document.createElement('div');
+                body.className = 'gallery-body';
+
+                const titleEl = document.createElement('h4');
+                titleEl.textContent = (item.mediaType === 'video' ? '🎬 ' : '🖼️ ') + item.title;
+
+                const descEl = document.createElement('p');
+                descEl.textContent = item.subtitle;
+                descEl.style.marginBottom = '10px';
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'clear-btn';
+                removeBtn.style.backgroundColor = '#c0392b';
+                removeBtn.style.padding = '5px 10px';
+                removeBtn.textContent = '🗑️ Remove';
+                removeBtn.addEventListener('click', function () {
+                    removeGalleryItem(item.id);
+                });
+
+                body.appendChild(titleEl);
+                body.appendChild(descEl);
+                body.appendChild(removeBtn);
+                card.appendChild(body);
+                gridEl.appendChild(card);
+            });
+        }
+
+        function handleMediaUpload(event, mediaType) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            const captionInput = document.getElementById('mediaCaptionInput');
+            const customCaption = captionInput ? captionInput.value.trim() : '';
+
+            files.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function (loadEvent) {
+                    const dataUrl = loadEvent.target && loadEvent.target.result;
+                    if (!dataUrl || typeof dataUrl !== 'string') return;
+
+                    const uniqueId = `media_${Date.now()}_${index}_${Math.random().toString(36).slice(2, 7)}`;
+                    const titleText = customCaption || file.name;
+                    const subtitleText = mediaType === 'video'
+                        ? `MP4 व्हिडिओ (${(file.size / (1024 * 1024)).toFixed(2)} MB)`
+                        : 'अपलोड केलेला फोटो';
+
+                    const previousList = savedGalleryItems.slice();
+                    savedGalleryItems.push({
+                        id: uniqueId,
+                        mediaType,
+                        title: titleText,
+                        subtitle: subtitleText,
+                        dataUrl
+                    });
+
+                    if (!saveGalleryToStorage()) {
+                        savedGalleryItems = previousList;
+                        return;
+                    }
+
+                    renderSavedGallery();
+                };
+                reader.readAsDataURL(file);
+            });
+
+            if (captionInput) {
+                captionInput.value = '';
+            }
+            event.target.value = '';
+        }
+
+        function clearUploadedMedia() {
+            savedGalleryItems = [];
+            try {
+                localStorage.removeItem(GALLERY_STORAGE_KEY);
+            } catch (e) {}
+            renderSavedGallery();
+        }
 
         const scrollControllers = {};
 
@@ -1949,75 +2279,6 @@
             const state = scrollControllers[trackId];
             if (!state) return;
             state.speed = parseFloat(speedVal) || 0.7;
-        }
-
-        function handleMediaUpload(event, mediaType) {
-            const files = Array.from(event.target.files || []);
-            if (!files.length) return;
-
-            const customCaption = document.getElementById('mediaCaptionInput')?.value.trim() || '';
-            const gridEl = document.getElementById('uploadedMediaGrid');
-            if (!gridEl) return;
-
-            files.forEach(file => {
-                const url = URL.createObjectURL(file);
-                uploadedObjectUrls.push(url);
-
-                const titleText = customCaption || file.name;
-                const card = document.createElement('div');
-                card.className = 'gallery-card';
-
-                if (mediaType === 'video') {
-                    const video = document.createElement('video');
-                    video.src = url;
-                    video.controls = true;
-                    video.preload = 'metadata';
-
-                    const body = document.createElement('div');
-                    body.className = 'gallery-body';
-                    body.innerHTML = `<h4>🎬 ${escapeHtml(titleText)}</h4><p>MP4 व्हिडिओ (${(file.size / (1024 * 1024)).toFixed(2)} MB)</p>`;
-
-                    card.appendChild(video);
-                    card.appendChild(body);
-                } else {
-                    const img = document.createElement('img');
-                    img.src = url;
-                    img.alt = titleText;
-                    img.addEventListener('click', function () {
-                        openLightbox(this);
-                    });
-
-                    const body = document.createElement('div');
-                    body.className = 'gallery-body';
-                    body.innerHTML = `<h4>🖼️ ${escapeHtml(titleText)}</h4><p>अपलोड केलेला फोटो</p>`;
-
-                    card.appendChild(img);
-                    card.appendChild(body);
-                }
-
-                gridEl.appendChild(card);
-            });
-
-            event.target.value = '';
-        }
-
-        function clearUploadedMedia() {
-            const gridEl = document.getElementById('uploadedMediaGrid');
-            if (gridEl) {
-                gridEl.innerHTML = '';
-            }
-            while (uploadedObjectUrls.length > 0) {
-                const url = uploadedObjectUrls.pop();
-                URL.revokeObjectURL(url);
-            }
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
         }
 
         function updateRtiToggleLabel() {
@@ -2296,7 +2557,7 @@
 
             const rawQuery = inputEl.value.trim();
             const query = rawQuery.toLowerCase();
-            const itemSelectors = '.stat-card, .gallery-card, .project-scroll-card, #projectsTable tbody tr, #rtiTable tbody tr, .card li, .progress-item';
+            const itemSelectors = '.stat-card, .gallery-card, .official-card, .project-scroll-card, #projectsTable tbody tr, #rtiTable tbody tr, .card li, .progress-item';
             const items = document.querySelectorAll(itemSelectors);
             const cards = document.querySelectorAll('.container .card, #projectsTable, #rtiTable');
 
@@ -2377,10 +2638,15 @@
             modalImg.alt = imgEl.getAttribute('alt') || 'फोटो';
 
             const galleryCard = imgEl.closest('.gallery-card');
+            const officialCard = imgEl.closest('.official-card');
             if (galleryCard) {
                 const h4 = galleryCard.querySelector('h4');
                 const p = galleryCard.querySelector('p');
                 modalCaption.textContent = (h4 ? h4.textContent : '') + (p ? ' — ' + p.textContent : '');
+            } else if (officialCard) {
+                const roleEl = officialCard.querySelector('.official-role:not(.hidden)');
+                const nameEl = officialCard.querySelector('.official-name');
+                modalCaption.textContent = (roleEl ? roleEl.textContent : '') + (nameEl ? ' — ' + nameEl.textContent : '');
             } else {
                 modalCaption.textContent = imgEl.getAttribute('alt') || '';
             }
@@ -2400,6 +2666,8 @@
         }
 
         document.addEventListener('DOMContentLoaded', function () {
+            restoreSavedOfficialPhotos();
+            loadSavedGallery();
             initInteractiveAutoScroll('statsTrack', 'statsWrapper', 0.7);
             initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 0.7);
             initInteractiveAutoScroll('projectsTrack', 'projectsWrapper', 0.7);
