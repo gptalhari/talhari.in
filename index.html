@@ -554,7 +554,7 @@
 
         /* Gallery Cards inside Auto-Scroll */
         .auto-scroll-track .gallery-card {
-            width: 295px;
+            width: 270px;
             flex-shrink: 0;
         }
 
@@ -565,6 +565,9 @@
             overflow: hidden;
             box-shadow: var(--shadow-sm);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .gallery-card:hover {
@@ -575,53 +578,44 @@
         .gallery-card img,
         .gallery-card video {
             width: 100%;
-            height: 195px;
+            height: 180px;
             object-fit: cover;
             display: block;
             background-color: #0f172a;
         }
 
         .gallery-body {
-            padding: 14px;
+            padding: 12px 14px;
+            text-align: center;
         }
 
         .gallery-body h4 {
             color: var(--primary);
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 6px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            word-break: break-word;
         }
 
         .gallery-body p {
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             color: var(--muted-text);
         }
 
-        /* Upload Box inside Gallery */
-        .media-upload-box {
-            background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
-            border: 1.5px dashed var(--primary-light);
-            border-radius: 10px;
-            padding: 16px;
-            margin-top: 16px;
-        }
-
-        .media-upload-controls {
+        /* Gallery Upload Strip */
+        .gallery-upload-strip {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             align-items: center;
-            margin-top: 10px;
-        }
-
-        .media-upload-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
             margin-top: 14px;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border: 1px dashed var(--primary-light);
+            border-radius: 8px;
         }
 
-        /* Official Photo Upload Cards */
+        /* Official Photo Cards */
         .official-card {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid #cbd5e1;
@@ -638,8 +632,8 @@
         }
 
         .official-card img {
-            width: 114px;
-            height: 130px;
+            width: 118px;
+            height: 134px;
             object-fit: cover;
             border-radius: 10px;
             border: 2.5px solid var(--primary);
@@ -656,10 +650,10 @@
         }
 
         .official-name {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #334155;
-            margin: 3px 0 6px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 4px 0 8px;
         }
 
         .official-save-badge {
@@ -1314,9 +1308,9 @@
                 <button type="button" class="scroll-control-btn" id="btn-stats" onclick="toggleAutoScroll('statsTrack', 'btn-stats')">⏸ थांबवा</button>
                 <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', 220)" title="उजवीकडे सरकवा">▶</button>
                 <select class="scroll-speed-select" onchange="setAutoScrollSpeed('statsTrack', this.value)" aria-label="स्क्रोल वेग">
-                    <option value="0.35">वेग: धीमा</option>
-                    <option value="0.7" selected>वेग: मध्यम</option>
-                    <option value="1.3">वेग: जलद</option>
+                    <option value="0.45">वेग: धीमा</option>
+                    <option value="1.1" selected>वेग: मध्यम</option>
+                    <option value="2.2">वेग: जलद</option>
                 </select>
             </div>
         </h2>
@@ -1355,84 +1349,54 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery + Direct Add & Remove Photos/Videos -->
+        <!-- 2. Auto-Scrolling Gallery (40 items + Auto Filename Caption on Upload) -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तल्लारी गाव छायाचित्रे व व्हिडिओ गॅलरी</h3>
-                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ Tallari Photo & Video Gallery</h3>
+                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                    🖼️ तल्लारी गाव छायाचित्रे व व्हिडिओ गॅलरी (<span id="galleryCountMr">४०</span> आयटम्स)
+                </h3>
+                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                    🖼️ Tallari Photo & Video Gallery (<span id="galleryCountEn">40</span> Items)
+                </h3>
                 <div class="scroll-controls-group">
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -310)" title="डावीकडे सरकवा">◀</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -300)" title="डावीकडे सरकवा">◀</button>
                     <button type="button" class="scroll-control-btn" id="btn-gallery" onclick="toggleAutoScroll('galleryTrack', 'btn-gallery')">⏸ थांबवा</button>
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', 310)" title="उजवीकडे सरकवा">▶</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', 300)" title="उजवीकडे सरकवा">▶</button>
                     <select class="scroll-speed-select" onchange="setAutoScrollSpeed('galleryTrack', this.value)" aria-label="स्क्रोल वेग">
-                        <option value="0.35">वेग: धीमा</option>
-                        <option value="0.7" selected>वेग: मध्यम</option>
-                        <option value="1.3">वेग: जलद</option>
+                        <option value="0.6">वेग: धीमा</option>
+                        <option value="1.4" selected>वेग: मध्यम</option>
+                        <option value="2.8">वेग: जलद</option>
                     </select>
                 </div>
             </div>
-            <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 12px;" class="lang-mr">
-                फोटोंवर माउस नेल्यास स्क्रोल थांबेल, ◀ / ▶ बटणांनी पुढे-मागे पाहता येईल आणि फोटोवर क्लिक केल्यास मोठा फोटो दिसेल:
+            <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-mr">
+                ४० फोटो व व्हिडिओ स्क्रोल होत आहेत. नवीन फोटो किंवा व्हिडिओ निवडल्यावर त्याच्या फाइलचेच नाव खाली आपोआप येईल:
             </p>
-            <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 12px;" class="lang-en hidden">
-                Hover to pause auto-scroll, use ◀ / ▶ buttons to step manually, or click any photo to view full size:
+            <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-en hidden">
+                40 photos and videos scroll automatically. Uploading a photo or video automatically displays its filename below:
             </p>
+
             <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
-                <div class="auto-scroll-track" id="galleryTrack">
-                    <div class="gallery-card">
-                        <img src="AROGY SHIBIR.jpeg" alt="तल्लारी गावाचा परिसर, ता. किनवट">
-                        <div class="gallery-body">
-                            <h4>तल्लारी परिसर (भाग १)</h4>
-                            <p>किनवट तालुक्यातील ग्रामीण व नैसर्गिक परिसर.</p>
-                        </div>
-                    </div>
-                    <div class="gallery-card">
-                        <img src="BIRTHDAY.jpeg" alt="तल्लारी भौगोलिक वैशिष्ट्ये व लोकसंख्या">
-                        <div class="gallery-body">
-                            <h4>भौगोलिक वैशिष्ट्ये व वनक्षेत्र</h4>
-                            <p>२०८४.१० हेक्टर क्षेत्रफळ व १,६२३ हेक्टर वनक्षेत्र.</p>
-                        </div>
-                    </div>
-                    <div class="gallery-card">
-                        <img src="CC ROAD.jpeg" alt="तल्लारी गावाचे महत्त्व व निष्कर्ष">
-                        <div class="gallery-body">
-                            <h4>गावाचे महत्त्व व सामाजिक एकोपा</h4>
-                            <p>शेती, वनसंपदा, ग्रामीण संस्कृती व लोकसहभाग.</p>
-                        </div>
-                    </div>
-                </div>
+                <div class="auto-scroll-track" id="galleryTrack"></div>
             </div>
 
-            <!-- Direct Add & Remove Box -->
-            <div class="media-upload-box">
-                <h4 style="color: var(--primary); font-weight: 700; margin-bottom: 4px;" class="lang-mr">📤 थेट वेबसाईटवर फोटो Add व Remove करा (कायमस्वरूपी सेव्ह)</h4>
-                <h4 style="color: var(--primary); font-weight: 700; margin-bottom: 4px;" class="lang-en hidden">📤 Add & Remove Photos Directly on Website (Saved)</h4>
-                <p style="font-size: 0.85rem; color: var(--muted-text);" class="lang-mr">
-                    नवीन फोटो Add करा किंवा कोणत्याही फोटोच्या खालील <strong>🗑️ Remove</strong> बटणावर क्लिक करून तो त्वरित काढून टाका.
-                </p>
-                <p style="font-size: 0.85rem; color: var(--muted-text);" class="lang-en hidden">
-                    Add new photos or click the <strong>🗑️ Remove</strong> button on any photo card to delete it immediately.
-                </p>
-
-                <div class="media-upload-controls">
-                    <input type="text" id="mediaCaptionInput" placeholder="फोटो / व्हिडिओचे शीर्षक (ऐच्छिक)"
-                           style="padding: 7px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; min-width: 220px; background: #ffffff;">
-                    <label class="btn" style="font-size: 0.85rem; padding: 7px 14px;">
-                        ➕ फोटो Add करा
-                        <input type="file" id="imageUploadInput" accept="image/*" multiple style="display: none;"
-                               onchange="handleMediaUpload(event, 'image')">
-                    </label>
-                    <label class="btn btn-accent" style="font-size: 0.85rem; padding: 7px 14px;">
-                        🎬 MP4 व्हिडिओ Add करा
-                        <input type="file" id="videoUploadInput" accept="video/mp4,video/*" multiple style="display: none;"
-                               onchange="handleMediaUpload(event, 'video')">
-                    </label>
-                    <button type="button" class="clear-btn" style="padding: 7px 12px;" onclick="clearUploadedMedia()">
-                        🗑️ सर्व Remove करा
-                    </button>
-                </div>
-
-                <div id="uploadedMediaGrid" class="media-upload-grid"></div>
+            <div class="gallery-upload-strip">
+                <label class="btn" style="font-size: 0.84rem; padding: 7px 14px;">
+                    ➕ फोटो निवडा (नाव आपोआप येईल)
+                    <input type="file" id="galleryPhotoInput" accept="image/*" multiple style="display: none;"
+                           onchange="handleGalleryFileUpload(event, 'image')">
+                </label>
+                <label class="btn btn-accent" style="font-size: 0.84rem; padding: 7px 14px;">
+                    🎬 व्हिडिओ निवडा (नाव आपोआप येईल)
+                    <input type="file" id="galleryVideoInput" accept="video/*" multiple style="display: none;"
+                           onchange="handleGalleryFileUpload(event, 'video')">
+                </label>
+                <span style="font-size: 0.82rem; color: var(--muted-text); font-weight: 600;" class="lang-mr">
+                    टीप: अपलोड केलेला प्रत्येक फोटो/व्हिडिओ स्क्रोलिंग गॅलरीत जोडला जाईल आणि त्याचे फाइल नाव खाली दिसेल.
+                </span>
+                <span style="font-size: 0.82rem; color: var(--muted-text); font-weight: 600;" class="lang-en hidden">
+                    Note: Each uploaded photo/video joins the scrolling gallery with its filename shown below.
+                </span>
             </div>
         </section>
 
@@ -1525,18 +1489,19 @@
                 </div>
             </div>
 
-            <!-- सरपंच, ग्रामपंचायत अधिकारी आणि ऑपरेटर फोटो अपलोड विभाग -->
-            <div class="card" id="officialsPhotoUploadSection" style="margin-bottom: 35px;">
-                <h3 class="lang-mr">📷 सरपंच, ग्रामपंचायत अधिकारी व ऑपरेटर फोटो अपलोड (कायमस्वरूपी सेव्ह)</h3>
-                <h3 class="lang-en hidden">📷 Upload Photo: Sarpanch, GP Officer & Operator (Saved in Browser)</h3>
+            <!-- सरपंच, ग्रामपंचायत अधिकारी व ऑपरेटर नावाखाली फोटो टाकण्याचा विभाग -->
+            <div class="card" id="officialsPhotoSection" style="margin-bottom: 35px;">
+                <h3 class="lang-mr">📷 सरपंच, ग्रामपंचायत अधिकारी व ऑपरेटर फोटो</h3>
+                <h3 class="lang-en hidden">📷 Sarpanch, Gram Panchayat Officer & Operator Photos</h3>
                 <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 14px;" class="lang-mr">
-                    येथे निवडलेले फोटो या ब्राउझरमध्ये सेव्ह राहतात — पेज रिफ्रेश केल्यानंतरही ते तसेच दिसतील.
+                    प्रत्येक नावाखालील <strong>फोटो टाका / बदला</strong> बटणावर क्लिक करून फोटो जोडा (ब्राउझरमध्ये सेव्ह राहील).
                 </p>
                 <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 14px;" class="lang-en hidden">
-                    Uploaded photos are saved in this browser and remain visible even after refreshing the page.
+                    Click <strong>Add / Change Photo</strong> below each name to set the photo (saved in browser).
                 </p>
 
                 <div class="grid-3" style="margin-bottom: 0;">
+                    <!-- 1. सरपंच -->
                     <div class="official-card">
                         <img id="previewSarpanchImg" src="a.jpeg" data-default-src="a.jpeg" alt="सरपंच - सौ. जयश्री देविदास झळके">
                         <div class="official-role lang-mr">सरपंच</div>
@@ -1545,8 +1510,8 @@
                         <div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div>
                         <div class="official-actions">
                             <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
-                                🖼️ फोटो निवडा
-                                <input type="file" accept="image/*" style="display: none;"
+                                🖼️ फोटो टाका / बदला
+                                <input type="file" id="uploadSarpanchInput" accept="image/*" style="display: none;"
                                        onchange="updateOfficialPhoto(event, 'previewSarpanchImg', 'sarpanch', 'status-sarpanch')">
                             </label>
                             <button type="button" class="clear-btn" style="padding: 6px 10px;"
@@ -1554,6 +1519,7 @@
                         </div>
                     </div>
 
+                    <!-- 2. ग्रामपंचायत अधिकारी -->
                     <div class="official-card">
                         <img id="previewGramsevakImg" src="aa.jpeg" data-default-src="aa.jpeg" alt="ग्रामपंचायत अधिकारी - श्री अनिल बिलोलवार">
                         <div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div>
@@ -1562,8 +1528,8 @@
                         <div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div>
                         <div class="official-actions">
                             <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
-                                🖼️ फोटो निवडा
-                                <input type="file" accept="image/*" style="display: none;"
+                                🖼️ फोटो टाका / बदला
+                                <input type="file" id="uploadGramsevakInput" accept="image/*" style="display: none;"
                                        onchange="updateOfficialPhoto(event, 'previewGramsevakImg', 'gramsevak', 'status-gramsevak')">
                             </label>
                             <button type="button" class="clear-btn" style="padding: 6px 10px;"
@@ -1571,6 +1537,7 @@
                         </div>
                     </div>
 
+                    <!-- 3. ऑपरेटर -->
                     <div class="official-card">
                         <img id="previewOperatorImg" src="aaa.jpeg" data-default-src="aaa.jpeg" alt="ऑपरेटर - संदिप लक्ष्मण राठोड">
                         <div class="official-role lang-mr">ऑपरेटर (Operator)</div>
@@ -1579,8 +1546,8 @@
                         <div class="official-save-badge" id="status-operator">मूळ फोटो</div>
                         <div class="official-actions">
                             <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
-                                🖼️ फोटो निवडा
-                                <input type="file" accept="image/*" style="display: none;"
+                                🖼️ फोटो टाका / बदला
+                                <input type="file" id="uploadOperatorInput" accept="image/*" style="display: none;"
                                        onchange="updateOfficialPhoto(event, 'previewOperatorImg', 'operator', 'status-operator')">
                             </label>
                             <button type="button" class="clear-btn" style="padding: 6px 10px;"
@@ -1601,9 +1568,9 @@
                     <button type="button" class="scroll-control-btn" id="btn-projects" onclick="toggleAutoScroll('projectsTrack', 'btn-projects')">⏸ थांबवा</button>
                     <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', 346)" title="उजवीकडे सरकवा">▶</button>
                     <select class="scroll-speed-select" onchange="setAutoScrollSpeed('projectsTrack', this.value)" aria-label="स्क्रोल वेग">
-                        <option value="0.35">वेग: धीमा</option>
-                        <option value="0.7" selected>वेग: मध्यम</option>
-                        <option value="1.3">वेग: जलद</option>
+                        <option value="0.45">वेग: धीमा</option>
+                        <option value="1.1" selected>वेग: मध्यम</option>
+                        <option value="2.2">वेग: जलद</option>
                     </select>
                 </div>
             </h2>
@@ -2191,8 +2158,152 @@
             { roleKey: 'operator', imgId: 'previewOperatorImg', statusId: 'status-operator' }
         ];
 
-        const GALLERY_STORAGE_KEY = 'gp_tallari_custom_gallery_v1';
-        let savedGalleryItems = [];
+        // ४० आयटम्सची (फोटो व व्हिडिओ) यादी
+        const GALLERY_ITEMS_40 = [
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'grampanchayat', label: 'फोटो ०१' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'AROGY SHIBIR', label: 'फोटो ०२' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'BIRTHDAY', label: 'फोटो ०३' },
+            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'CC ROAD', label: 'फोटो ०४' },
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'tallari_grampanchayat_office', label: 'फोटो ०५' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'arogya_shibir_tallari', label: 'फोटो ०६' },
+            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'cc_road_bandhkam', label: 'फोटो ०७' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'gram_utsav_tallari', label: 'फोटो ०८' },
+            { type: 'video', src: 'tallari_video_01.mp4', poster: 'grampanchayat.jpeg', fileName: 'tallari_video_01', label: 'व्हिडिओ ०९' },
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'jhalkawadi_wadi_parisar', label: 'फोटो १०' },
+            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'nali_bandhkam_work', label: 'फोटो ११' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'mahila_bal_arogya', label: 'फोटो १२' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'samajik_karyakram', label: 'फोटो १३' },
+            { type: 'video', src: 'tallari_video_02.mp4', poster: 'CC ROAD.jpeg', fileName: 'tallari_video_02', label: 'व्हिडिओ १४' },
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'segregation_shed_swachhta', label: 'फोटो १५' },
+            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'tanda_vasti_cc_road', label: 'फोटो १६' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'tapasani_shibir_kinwat', label: 'फोटो १७' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'van_kshetra_samvardhan', label: 'फोटो १८' },
+            { type: 'video', src: 'tallari_video_03.mp4', poster: 'AROGY SHIBIR.jpeg', fileName: 'tallari_video_03', label: 'व्हिडिओ १९' },
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'talathi_sajja_karyalay', label: 'फोटो २०' },
+            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'antar_vasti_rasta', label: 'फोटो २१' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'rog_nidan_shibir', label: 'फोटो २२' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'zp_shala_anganwadi', label: 'फोटो २३' },
+            { type: 'video', src: 'tallari_video_04.mp4', poster: 'BIRTHDAY.jpeg', fileName: 'tallari_video_04', label: 'व्हिडिओ २४' },
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'gram_sabha_baithak', label: 'फोटो २५' },
+            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'pawsa_kalam_rasta', label: 'फोटो २६' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'lasikaran_mohim', label: 'फोटो २७' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'vruksharopan_upkram', label: 'फोटो २८' },
+            { type: 'video', src: 'tallari_video_05.mp4', poster: 'grampanchayat.jpeg', fileName: 'tallari_video_05', label: 'व्हिडिओ २९' },
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'jal_jivan_mission_tank', label: 'फोटो ३०' },
+            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'ghatare_swachhta_kam', label: 'फोटो ३१' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'matru_bal_poshan', label: 'फोटो ३२' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'shetkari_gat_charcha', label: 'फोटो ३३' },
+            { type: 'video', src: 'tallari_video_06.mp4', poster: 'CC ROAD.jpeg', fileName: 'tallari_video_06', label: 'व्हिडिओ ३४' },
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'digital_grampanchayat_seva', label: 'फोटो ३५' },
+            { type: 'image', src: 'CC ROAD.jpeg', fileName: 'sarvajanik_shauchalay', label: 'फोटो ३६' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'arogya_jagrukta_rally', label: 'फोटो ३७' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'kinwat_taluka_parisar', label: 'फोटो ३८' },
+            { type: 'video', src: 'tallari_video_07.mp4', poster: 'AROGY SHIBIR.jpeg', fileName: 'tallari_video_07', label: 'व्हिडिओ ३९' },
+            { type: 'image', src: 'grampanchayat.jpeg', fileName: 'samruddha_panchayat_tallari', label: 'फोटो ४०' }
+        ];
+
+        function stripFileExtension(fileName) {
+            if (!fileName) return 'untitled';
+            const lastDot = fileName.lastIndexOf('.');
+            return lastDot > 0 ? fileName.slice(0, lastDot) : fileName;
+        }
+
+        function createGalleryCardElement(item) {
+            const card = document.createElement('div');
+            card.className = 'gallery-card';
+
+            if (item.type === 'video') {
+                const video = document.createElement('video');
+                video.src = item.src;
+                if (item.poster) {
+                    video.poster = item.poster;
+                }
+                video.controls = true;
+                video.preload = 'metadata';
+                card.appendChild(video);
+            } else {
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = item.fileName;
+                img.addEventListener('click', function () {
+                    openLightbox(this);
+                });
+                card.appendChild(img);
+            }
+
+            const body = document.createElement('div');
+            body.className = 'gallery-body';
+
+            const nameHeading = document.createElement('h4');
+            nameHeading.textContent = item.fileName;
+
+            const subText = document.createElement('p');
+            subText.textContent = item.label || (item.type === 'video' ? 'व्हिडिओ' : 'फोटो');
+
+            body.appendChild(nameHeading);
+            body.appendChild(subText);
+            card.appendChild(body);
+
+            return card;
+        }
+
+        function updateGalleryCountDisplay() {
+            const total = GALLERY_ITEMS_40.length;
+            const mrEl = document.getElementById('galleryCountMr');
+            const enEl = document.getElementById('galleryCountEn');
+            if (mrEl) mrEl.textContent = total.toLocaleString('mr-IN');
+            if (enEl) enEl.textContent = String(total);
+        }
+
+        function renderGalleryItems() {
+            const track = document.getElementById('galleryTrack');
+            if (!track) return;
+
+            track.innerHTML = '';
+            GALLERY_ITEMS_40.forEach(item => {
+                track.appendChild(createGalleryCardElement(item));
+            });
+
+            // पुन्हा clone बनवून अखंड स्क्रोलिंग अद्ययावत करणे
+            const originals = Array.from(track.children);
+            originals.forEach(item => {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.classList.add('scroll-clone');
+                clone.querySelectorAll('img').forEach(img => {
+                    img.addEventListener('click', function () {
+                        openLightbox(this);
+                    });
+                });
+                track.appendChild(clone);
+            });
+
+            updateGalleryCountDisplay();
+        }
+
+        function handleGalleryFileUpload(event, mediaType) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            files.forEach((file, idx) => {
+                const objectUrl = URL.createObjectURL(file);
+                const autoName = stripFileExtension(file.name);
+                const nextNumber = GALLERY_ITEMS_40.length + 1 + idx;
+                const badgeLabel = mediaType === 'video'
+                    ? `व्हिडिओ ${nextNumber}`
+                    : `फोटो ${nextNumber}`;
+
+                GALLERY_ITEMS_40.push({
+                    type: mediaType,
+                    src: objectUrl,
+                    fileName: autoName,
+                    label: badgeLabel
+                });
+            });
+
+            renderGalleryItems();
+            event.target.value = '';
+        }
 
         function updateOfficialPhoto(event, targetImgId, roleKey, statusId) {
             const file = event.target.files && event.target.files[0];
@@ -2253,186 +2364,49 @@
             });
         }
 
-        function loadSavedGallery() {
-            const gridEl = document.getElementById('uploadedMediaGrid');
-            if (!gridEl) return;
-
-            try {
-                const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
-                savedGalleryItems = raw ? JSON.parse(raw) : [];
-                if (!Array.isArray(savedGalleryItems)) {
-                    savedGalleryItems = [];
-                }
-            } catch (e) {
-                savedGalleryItems = [];
-            }
-
-            renderSavedGallery();
-        }
-
-        function saveGalleryToStorage() {
-            try {
-                localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(savedGalleryItems));
-                return true;
-            } catch (err) {
-                alert('स्टोरेज मर्यादा पूर्ण झाली: मोठे व्हिडिओ किंवा जास्त मोठे फोटो localStorage मध्ये सेव्ह होऊ शकत नाहीत. लहान आकाराचे फोटो निवडा.');
-                return false;
-            }
-        }
-
-        function removeGalleryItem(itemId) {
-            savedGalleryItems = savedGalleryItems.filter(item => item.id !== itemId);
-            saveGalleryToStorage();
-            renderSavedGallery();
-        }
-
-        function renderSavedGallery() {
-            const gridEl = document.getElementById('uploadedMediaGrid');
-            if (!gridEl) return;
-
-            gridEl.innerHTML = '';
-
-            savedGalleryItems.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'gallery-card';
-
-                if (item.mediaType === 'video') {
-                    const video = document.createElement('video');
-                    video.src = item.dataUrl;
-                    video.controls = true;
-                    video.preload = 'metadata';
-                    card.appendChild(video);
-                } else {
-                    const img = document.createElement('img');
-                    img.src = item.dataUrl;
-                    img.alt = item.title;
-                    img.addEventListener('click', function () {
-                        openLightbox(this);
-                    });
-                    card.appendChild(img);
-                }
-
-                const body = document.createElement('div');
-                body.className = 'gallery-body';
-
-                const titleEl = document.createElement('h4');
-                titleEl.textContent = (item.mediaType === 'video' ? '🎬 ' : '🖼️ ') + item.title;
-
-                const descEl = document.createElement('p');
-                descEl.textContent = item.subtitle;
-                descEl.style.marginBottom = '10px';
-
-                const removeBtn = document.createElement('button');
-                removeBtn.type = 'button';
-                removeBtn.className = 'clear-btn';
-                removeBtn.style.backgroundColor = '#c0392b';
-                removeBtn.style.padding = '5px 10px';
-                removeBtn.textContent = '🗑️ Remove';
-                removeBtn.addEventListener('click', function () {
-                    removeGalleryItem(item.id);
-                });
-
-                body.appendChild(titleEl);
-                body.appendChild(descEl);
-                body.appendChild(removeBtn);
-                card.appendChild(body);
-                gridEl.appendChild(card);
-            });
-        }
-
-        function handleMediaUpload(event, mediaType) {
-            const files = Array.from(event.target.files || []);
-            if (!files.length) return;
-
-            const captionInput = document.getElementById('mediaCaptionInput');
-            const customCaption = captionInput ? captionInput.value.trim() : '';
-
-            files.forEach((file, index) => {
-                const reader = new FileReader();
-                reader.onload = function (loadEvent) {
-                    const dataUrl = loadEvent.target && loadEvent.target.result;
-                    if (!dataUrl || typeof dataUrl !== 'string') return;
-
-                    const uniqueId = `media_${Date.now()}_${index}_${Math.random().toString(36).slice(2, 7)}`;
-                    const titleText = customCaption || file.name;
-                    const subtitleText = mediaType === 'video'
-                        ? `MP4 व्हिडिओ (${(file.size / (1024 * 1024)).toFixed(2)} MB)`
-                        : 'अपलोड केलेला फोटो';
-
-                    const previousList = savedGalleryItems.slice();
-                    savedGalleryItems.push({
-                        id: uniqueId,
-                        mediaType,
-                        title: titleText,
-                        subtitle: subtitleText,
-                        dataUrl
-                    });
-
-                    if (!saveGalleryToStorage()) {
-                        savedGalleryItems = previousList;
-                        return;
-                    }
-
-                    renderSavedGallery();
-                };
-                reader.readAsDataURL(file);
-            });
-
-            if (captionInput) {
-                captionInput.value = '';
-            }
-            event.target.value = '';
-        }
-
-        function clearUploadedMedia() {
-            savedGalleryItems = [];
-            try {
-                localStorage.removeItem(GALLERY_STORAGE_KEY);
-            } catch (e) {}
-            renderSavedGallery();
-        }
-
         const scrollControllers = {};
 
-        function initInteractiveAutoScroll(trackId, wrapperId, initialSpeed = 0.7) {
+        function initInteractiveAutoScroll(trackId, wrapperId, initialSpeed = 1.1) {
             const track = document.getElementById(trackId);
             const wrapper = document.getElementById(wrapperId);
-            if (!track || !wrapper || scrollControllers[trackId]) return;
+            if (!track || !wrapper) return;
 
-            const originals = Array.from(track.children);
-            originals.forEach(item => {
-                const clone = item.cloneNode(true);
-                clone.setAttribute('aria-hidden', 'true');
-                clone.classList.add('scroll-clone');
-                track.appendChild(clone);
-            });
+            if (!scrollControllers[trackId]) {
+                const originals = Array.from(track.children);
+                originals.forEach(item => {
+                    const clone = item.cloneNode(true);
+                    clone.setAttribute('aria-hidden', 'true');
+                    clone.classList.add('scroll-clone');
+                    track.appendChild(clone);
+                });
 
-            const state = {
-                track,
-                wrapper,
-                offset: 0,
-                speed: initialSpeed,
-                userPaused: false,
-                hoverPaused: false
-            };
+                const state = {
+                    track,
+                    wrapper,
+                    offset: 0,
+                    speed: initialSpeed,
+                    userPaused: false,
+                    hoverPaused: false
+                };
 
-            wrapper.addEventListener('mouseenter', () => { state.hoverPaused = true; });
-            wrapper.addEventListener('mouseleave', () => { state.hoverPaused = false; });
+                wrapper.addEventListener('mouseenter', () => { state.hoverPaused = true; });
+                wrapper.addEventListener('mouseleave', () => { state.hoverPaused = false; });
 
-            scrollControllers[trackId] = state;
+                scrollControllers[trackId] = state;
 
-            function step() {
-                const halfWidth = track.scrollWidth / 2;
-                if (halfWidth > 0 && !state.userPaused && !state.hoverPaused) {
-                    state.offset += state.speed;
-                    if (state.offset >= halfWidth) {
-                        state.offset -= halfWidth;
+                function step() {
+                    const halfWidth = track.scrollWidth / 2;
+                    if (halfWidth > 0 && !state.userPaused && !state.hoverPaused) {
+                        state.offset += state.speed;
+                        if (state.offset >= halfWidth) {
+                            state.offset -= halfWidth;
+                        }
+                        track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
                     }
-                    track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
+                    requestAnimationFrame(step);
                 }
                 requestAnimationFrame(step);
             }
-            requestAnimationFrame(step);
         }
 
         function toggleAutoScroll(trackId, btnId) {
@@ -2463,7 +2437,7 @@
         function setAutoScrollSpeed(trackId, speedVal) {
             const state = scrollControllers[trackId];
             if (!state) return;
-            state.speed = parseFloat(speedVal) || 0.7;
+            state.speed = parseFloat(speedVal) || 1.1;
         }
 
         function updateRtiToggleLabel() {
@@ -2852,10 +2826,10 @@
 
         document.addEventListener('DOMContentLoaded', function () {
             restoreSavedOfficialPhotos();
-            loadSavedGallery();
-            initInteractiveAutoScroll('statsTrack', 'statsWrapper', 0.7);
-            initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 0.7);
-            initInteractiveAutoScroll('projectsTrack', 'projectsWrapper', 0.7);
+            renderGalleryItems();
+            initInteractiveAutoScroll('statsTrack', 'statsWrapper', 1.1);
+            initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 1.4);
+            initInteractiveAutoScroll('projectsTrack', 'projectsWrapper', 1.1);
 
             document.querySelectorAll('img').forEach(img => {
                 if (img.id === 'lightboxImg') return;
