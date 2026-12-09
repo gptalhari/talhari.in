@@ -554,7 +554,7 @@
             color: var(--muted-text);
         }
 
-        /* Gallery Cards inside Auto-Scroll */
+        /* Gallery Cards inside Auto-Scroll (No Image/Video Titles) */
         .auto-scroll-track .gallery-card {
             width: 270px;
             flex-shrink: 0;
@@ -597,14 +597,16 @@
             padding: 12px 14px;
             text-align: center;
             background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
-        .gallery-body h4 {
+        .gallery-type-label {
+            font-size: 0.84rem;
+            font-weight: 700;
             color: var(--primary);
-            font-size: 0.96rem;
-            font-weight: 800;
-            margin-bottom: 8px;
-            word-break: break-word;
         }
 
         .gallery-remove-tab {
@@ -612,9 +614,9 @@
             background-color: #dc2626;
             color: #ffffff;
             border: 1px solid #991b1b;
-            padding: 5px 14px;
+            padding: 5px 12px;
             border-radius: 16px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s ease, transform 0.15s ease;
@@ -1398,7 +1400,7 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery (Original File Names + Reliable Photo/Video Display) -->
+        <!-- 2. Auto-Scrolling Gallery (No Titles on Photos/Videos, Reliable Media Rendering) -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
                 <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
@@ -1419,10 +1421,10 @@
                 </div>
             </div>
             <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-mr">
-                फोटो व व्हिडिओंच्या मूळ फाईलचे नाव तसेच स्थिर राहते (बदलत नाही). खालील <strong>🗑️ Remove</strong> बटणावर क्लिक करून काढता येतो आणि नवीन फोटो/व्हिडिओ निवडल्यावर त्याच्या मूळ फाईलचे नाव येऊन तो अचूक दिसेल:
+                फोटो व व्हिडिओ आपोआप स्क्रोल होत आहेत. कोणत्याही फोटो किंवा व्हिडिओला नाव दिलेले नाही; खालील <strong>🗑️ Remove</strong> बटणावर क्लिक करून काढता येतो आणि नवीन फोटो/व्हिडिओ निवडल्यास तो सेव्ह होऊन नक्की दिसेल.
             </p>
             <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-en hidden">
-                Each photo and video displays its original file name consistently. Click <strong>🗑️ Remove</strong> to delete an item, or upload files to display their original file name and media reliably:
+                Photos and videos scroll automatically without titles. Click <strong>🗑️ Remove</strong> under any item to remove it; uploaded photos and videos are saved and reliably displayed.
             </p>
 
             <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
@@ -2208,7 +2210,7 @@
         let lastReceiptData = null;
 
         const OFFICIAL_STORAGE_PREFIX = 'gp_tallari_official_photo_';
-        const GALLERY_STORAGE_KEY = 'gp_tallari_gallery_items_v3';
+        const GALLERY_STORAGE_KEY = 'gp_tallari_gallery_items_v2';
         const sessionMediaStore = {};
 
         const OFFICIAL_ROLES = [
@@ -2219,12 +2221,6 @@
 
         const FALLBACK_PHOTOS = ['grampanchayat.jpeg', 'AROGY SHIBIR.jpeg', 'CC ROAD.jpeg', 'BIRTHDAY.jpeg'];
 
-        function stripFileExtension(fileName) {
-            if (!fileName) return 'untitled';
-            const lastDot = fileName.lastIndexOf('.');
-            return lastDot > 0 ? fileName.slice(0, lastDot) : fileName;
-        }
-
         function getDefaultGalleryItems() {
             const basePhotos = ['grampanchayat.jpeg', 'AROGY SHIBIR.jpeg', 'BIRTHDAY.jpeg', 'CC ROAD.jpeg'];
             const videoPosters = ['grampanchayat.jpeg', 'CC ROAD.jpeg', 'AROGY SHIBIR.jpeg', 'BIRTHDAY.jpeg'];
@@ -2232,19 +2228,18 @@
             let videoCounter = 1;
 
             for (let i = 1; i <= 40; i++) {
-                const isVideo = (i % 5 === 4);
+                const isVideo = (i % 5 === 4); // ८ व्हिडिओ व ३२ फोटो
                 const padded = String(i).padStart(2, '0');
                 if (isVideo) {
                     const vNum = String(videoCounter).padStart(2, '0');
-                    const vFile = `tallari_video_${vNum}.mp4`;
                     const poster = videoPosters[(videoCounter - 1) % videoPosters.length];
                     items.push({
                         id: `item_${padded}`,
                         type: 'video',
-                        src: vFile,
-                        fileName: stripFileExtension(vFile),
+                        src: `tallari_video_${vNum}.mp4`,
                         fallbackSrc: poster,
-                        poster: poster
+                        poster: poster,
+                        label: `व्हिडिओ ${padded}`
                     });
                     videoCounter++;
                 } else {
@@ -2253,8 +2248,8 @@
                         id: `item_${padded}`,
                         type: 'image',
                         src: photoSrc,
-                        fileName: stripFileExtension(photoSrc),
-                        fallbackSrc: 'grampanchayat.jpeg'
+                        fallbackSrc: 'grampanchayat.jpeg',
+                        label: `फोटो ${padded}`
                     });
                 }
             }
@@ -2269,10 +2264,7 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        GALLERY_ITEMS = parsed.map(item => ({
-                            ...item,
-                            fileName: item.fileName || stripFileExtension(item.src)
-                        }));
+                        GALLERY_ITEMS = parsed;
                         return;
                     }
                 }
@@ -2283,7 +2275,9 @@
         function persistGalleryItems() {
             try {
                 localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(GALLERY_ITEMS));
-            } catch (e) {}
+            } catch (e) {
+                // मोठी फाईल असल्यास localStorage कोटा संपू शकतो; मेमरी व सेशनमध्ये सुरक्षित राहते
+            }
         }
 
         function resetGalleryToDefault() {
@@ -2318,7 +2312,7 @@
 
             const fallbackImg = document.createElement('img');
             fallbackImg.src = item.poster || item.fallbackSrc || 'grampanchayat.jpeg';
-            fallbackImg.alt = item.fileName || '';
+            fallbackImg.alt = item.label || 'फोटो';
             fallbackImg.onerror = function () {
                 this.onerror = null;
                 this.src = 'grampanchayat.jpeg';
@@ -2362,7 +2356,7 @@
             } else {
                 const img = document.createElement('img');
                 img.src = activeSrc;
-                img.alt = item.fileName || '';
+                img.alt = '';
                 img.onerror = function () {
                     this.onerror = null;
                     this.src = fallbackPhoto;
@@ -2376,8 +2370,9 @@
             const body = document.createElement('div');
             body.className = 'gallery-body';
 
-            const nameHeading = document.createElement('h4');
-            nameHeading.textContent = item.fileName;
+            const labelSpan = document.createElement('span');
+            labelSpan.className = 'gallery-type-label';
+            labelSpan.textContent = item.label || (item.type === 'video' ? 'व्हिडिओ' : 'फोटो');
 
             const removeTab = document.createElement('button');
             removeTab.type = 'button';
@@ -2388,7 +2383,7 @@
                 removeGalleryItemById(item.id);
             });
 
-            body.appendChild(nameHeading);
+            body.appendChild(labelSpan);
             body.appendChild(removeTab);
 
             card.appendChild(mediaBox);
@@ -2476,7 +2471,8 @@
 
             files.forEach((file, idx) => {
                 const itemId = `item_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
-                const originalName = stripFileExtension(file.name);
+                const nextNum = String(GALLERY_ITEMS.length + idx + 1).padStart(2, '0');
+                const label = mediaType === 'video' ? `व्हिडिओ ${nextNum}` : `फोटो ${nextNum}`;
                 const objectUrl = URL.createObjectURL(file);
                 sessionMediaStore[itemId] = objectUrl;
 
@@ -2484,9 +2480,9 @@
                     id: itemId,
                     type: mediaType,
                     src: mediaType === 'image' ? 'grampanchayat.jpeg' : objectUrl,
-                    fileName: originalName,
                     fallbackSrc: 'grampanchayat.jpeg',
-                    poster: 'grampanchayat.jpeg'
+                    poster: 'grampanchayat.jpeg',
+                    label: label
                 };
 
                 GALLERY_ITEMS.push(newItem);
@@ -3016,8 +3012,8 @@
             const galleryCard = imgEl.closest('.gallery-card');
             const officialCard = imgEl.closest('.official-card');
             if (galleryCard) {
-                const h4 = galleryCard.querySelector('h4');
-                modalCaption.textContent = h4 ? h4.textContent : '';
+                const labelEl = galleryCard.querySelector('.gallery-type-label');
+                modalCaption.textContent = labelEl ? labelEl.textContent : '';
             } else if (officialCard) {
                 const roleEl = officialCard.querySelector('.official-role:not(.hidden)');
                 const nameEl = officialCard.querySelector('.official-name');
