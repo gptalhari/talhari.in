@@ -554,7 +554,7 @@
             color: var(--muted-text);
         }
 
-        /* Gallery Cards inside Auto-Scroll */
+        /* Gallery Cards inside Auto-Scroll (No Image/Video Titles) */
         .auto-scroll-track .gallery-card {
             width: 270px;
             flex-shrink: 0;
@@ -577,33 +577,36 @@
             box-shadow: var(--shadow-md);
         }
 
-        .gallery-card img,
-        .gallery-card video {
+        .gallery-media-box {
             width: 100%;
             height: 175px;
+            background-color: #0f172a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-media-box img,
+        .gallery-media-box video {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             display: block;
-            background-color: #0f172a;
         }
 
         .gallery-body {
             padding: 12px 14px;
             text-align: center;
             background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
-        .gallery-body h4 {
+        .gallery-type-label {
+            font-size: 0.84rem;
+            font-weight: 700;
             color: var(--primary);
-            font-size: 0.96rem;
-            font-weight: 800;
-            margin-bottom: 3px;
-            word-break: break-word;
-        }
-
-        .gallery-body p {
-            font-size: 0.8rem;
-            color: var(--muted-text);
-            margin-bottom: 8px;
         }
 
         .gallery-remove-tab {
@@ -611,9 +614,9 @@
             background-color: #dc2626;
             color: #ffffff;
             border: 1px solid #991b1b;
-            padding: 5px 14px;
+            padding: 5px 12px;
             border-radius: 16px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s ease, transform 0.15s ease;
@@ -1263,21 +1266,21 @@
 
         <div class="header-leaders">
             <div class="top-leader-box">
-                <img src="cm.jpeg" alt="मा. मुख्यमंत्री, महाराष्ट्र राज्य">
+                <img src="cm.jpeg" alt="मा. मुख्यमंत्री, महाराष्ट्र राज्य" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                 <div class="top-leader-title lang-mr">मा. मुख्यमंत्री</div>
                 <div class="top-leader-title lang-en hidden">Hon. Chief Minister</div>
                 <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
                 <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
             </div>
             <div class="top-leader-box">
-                <img src="dycm.jpeg" alt="मा. उपमुख्यमंत्री, महाराष्ट्र राज्य">
+                <img src="dycm.jpeg" alt="मा. उपमुख्यमंत्री, महाराष्ट्र राज्य" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                 <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
                 <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
                 <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
                 <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
             </div>
             <div class="top-leader-box">
-                <img src="gramvikas.jpeg" alt="मा. ग्रामविकास मंत्री, महाराष्ट्र राज्य">
+                <img src="gramvikas.jpeg" alt="मा. ग्रामविकास मंत्री, महाराष्ट्र राज्य" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                 <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
                 <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
                 <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
@@ -1338,7 +1341,7 @@
             </div>
 
             <div class="gp-hero-card">
-                <img src="grampanchayat.jpeg" alt="ग्रामपंचायत तल्लारी, ता. किनवट, जि. नांदेड">
+                <img src="grampanchayat.jpeg" alt="ग्रामपंचायत तल्लारी, ता. किनवट, जि. नांदेड" onerror="this.onerror=null;this.src='CC ROAD.jpeg';">
                 <div class="gp-hero-caption lang-mr">ग्रामपंचायत तल्लारी (ता. किनवट, जि. नांदेड - ४३१८०३)</div>
                 <div class="gp-hero-caption lang-en hidden">Tallari Surroundings (Tal. Kinwat, Dist. Nanded - 431803)</div>
             </div>
@@ -1397,7 +1400,7 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery (40 items + Auto Filename Caption + Remove Button) -->
+        <!-- 2. Auto-Scrolling Gallery (No Titles on Photos/Videos, Reliable Media Rendering) -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
                 <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
@@ -1418,10 +1421,10 @@
                 </div>
             </div>
             <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-mr">
-                ४० फोटो व व्हिडिओ स्क्रोल होत आहेत. प्रत्येक फोटो/व्हिडिओ खालील <strong>🗑️ Remove</strong> बटणावर क्लिक करून काढता येतो आणि नवीन फोटो/व्हिडिओ निवडल्यावर त्याचे नाव खाली आपोआप येईल:
+                फोटो व व्हिडिओ आपोआप स्क्रोल होत आहेत. कोणत्याही फोटो किंवा व्हिडिओला नाव दिलेले नाही; खालील <strong>🗑️ Remove</strong> बटणावर क्लिक करून काढता येतो आणि नवीन फोटो/व्हिडिओ निवडल्यास तो सेव्ह होऊन नक्की दिसेल.
             </p>
             <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 10px;" class="lang-en hidden">
-                40 photos and videos scroll automatically. Click the <strong>🗑️ Remove</strong> button under any item to remove it, and uploading adds items with their automatic filename:
+                Photos and videos scroll automatically without titles. Click <strong>🗑️ Remove</strong> under any item to remove it; uploaded photos and videos are saved and reliably displayed.
             </p>
 
             <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
@@ -1430,20 +1433,23 @@
 
             <div class="gallery-upload-strip">
                 <label class="btn" style="font-size: 0.84rem; padding: 7px 14px;">
-                    ➕ फोटो निवडा (नाव आपोआप येईल)
+                    ➕ फोटो निवडा
                     <input type="file" id="galleryPhotoInput" accept="image/*" multiple style="display: none;"
                            onchange="handleGalleryFileUpload(event, 'image')">
                 </label>
                 <label class="btn btn-accent" style="font-size: 0.84rem; padding: 7px 14px;">
-                    🎬 व्हिडिओ निवडा (नाव आपोआप येईल)
+                    🎬 व्हिडिओ निवडा
                     <input type="file" id="galleryVideoInput" accept="video/*" multiple style="display: none;"
                            onchange="handleGalleryFileUpload(event, 'video')">
                 </label>
+                <button type="button" class="clear-btn" style="padding: 7px 12px;" onclick="resetGalleryToDefault()">
+                    रीसेट गॅलरी
+                </button>
                 <span style="font-size: 0.82rem; color: var(--muted-text); font-weight: 600;" class="lang-mr">
-                    टीप: कोणत्याही फोटो किंवा व्हिडिओच्या खालील 🗑️ Remove बटणावर क्लिक केल्यास तो आयटम काढला जाईल.
+                    टीप: फाईल लोड न झाल्यास उपलब्ध फोटो आपोआप दिसेल; नवीन फोटो/व्हिडिओ सेव्ह राहतील.
                 </span>
                 <span style="font-size: 0.82rem; color: var(--muted-text); font-weight: 600;" class="lang-en hidden">
-                    Note: Clicking the 🗑️ Remove button under any photo or video removes that item.
+                    Note: Missing files fall back cleanly to available photos; uploaded items persist.
                 </span>
             </div>
         </section>
@@ -1551,7 +1557,7 @@
                 <div class="grid-3" style="margin-bottom: 0;">
                     <!-- 1. सरपंच -->
                     <div class="official-card">
-                        <img id="previewSarpanchImg" src="a.jpeg" data-default-src="a.jpeg" alt="सरपंच - सौ. जयश्री देविदास झळके">
+                        <img id="previewSarpanchImg" src="a.jpeg" data-default-src="a.jpeg" alt="सरपंच - सौ. जयश्री देविदास झळके" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">सरपंच</div>
                         <div class="official-role lang-en hidden">Sarpanch</div>
                         <div class="official-name">सौ. जयश्री देविदास झळके</div>
@@ -1569,7 +1575,7 @@
 
                     <!-- 2. ग्रामपंचायत अधिकारी -->
                     <div class="official-card">
-                        <img id="previewGramsevakImg" src="aa.jpeg" data-default-src="aa.jpeg" alt="ग्रामपंचायत अधिकारी - श्री अनिल बिलोलवार">
+                        <img id="previewGramsevakImg" src="aa.jpeg" data-default-src="aa.jpeg" alt="ग्रामपंचायत अधिकारी - श्री अनिल बिलोलवार" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div>
                         <div class="official-role lang-en hidden">GP Officer / Gramsevak</div>
                         <div class="official-name">श्री अनिल बिलोलवार</div>
@@ -1587,7 +1593,7 @@
 
                     <!-- 3. ऑपरेटर -->
                     <div class="official-card">
-                        <img id="previewOperatorImg" src="aaa.jpeg" data-default-src="aaa.jpeg" alt="ऑपरेटर - संदिप लक्ष्मण राठोड">
+                        <img id="previewOperatorImg" src="aaa.jpeg" data-default-src="aaa.jpeg" alt="ऑपरेटर - संदिप लक्ष्मण राठोड" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">ऑपरेटर (Operator)</div>
                         <div class="official-role lang-en hidden">Operator</div>
                         <div class="official-name">संदिप लक्ष्मण राठोड</div>
@@ -2049,7 +2055,7 @@
                     <h4>ऑनलाइन घरपट्टी व पाणीपट्टी भरणा</h4>
                     <p style="font-size: 0.85rem; margin: 8px 0;">डिजिटल पेमेंट द्वारे कर भरून पावती कार्यालयातून प्राप्त करावी.</p>
                     <div style="width: 150px; height: 150px; background: #e2e8f0; margin: 10px auto; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
-                        <img src="qrcode.jpg" alt="क्यू.आर.कोड - ग्रामपंचायत तल्लारी" style="width:150px; height:150px; object-fit:cover; border-radius:8px;">
+                        <img src="qrcode.jpg" alt="क्यू.आर.कोड - ग्रामपंचायत तल्लारी" style="width:150px; height:150px; object-fit:cover; border-radius:8px;" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                     </div>
                 </div>
             </div>
@@ -2204,107 +2210,169 @@
         let lastReceiptData = null;
 
         const OFFICIAL_STORAGE_PREFIX = 'gp_tallari_official_photo_';
+        const GALLERY_STORAGE_KEY = 'gp_tallari_gallery_items_v2';
+        const sessionMediaStore = {};
+
         const OFFICIAL_ROLES = [
             { roleKey: 'sarpanch', imgId: 'previewSarpanchImg', statusId: 'status-sarpanch' },
             { roleKey: 'gramsevak', imgId: 'previewGramsevakImg', statusId: 'status-gramsevak' },
             { roleKey: 'operator', imgId: 'previewOperatorImg', statusId: 'status-operator' }
         ];
 
-        // ४० आयटम्सची (फोटो व व्हिडिओ) यादी
-        const GALLERY_ITEMS_40 = [
-            { id: 'item_01', type: 'image', src: 'grampanchayat.jpeg', fileName: 'grampanchayat', label: 'फोटो ०१' },
-            { id: 'item_02', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'AROGY SHIBIR', label: 'फोटो ०२' },
-            { id: 'item_03', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'BIRTHDAY', label: 'फोटो ०३' },
-            { id: 'item_04', type: 'image', src: 'CC ROAD.jpeg', fileName: 'CC ROAD', label: 'फोटो ०४' },
-            { id: 'item_05', type: 'image', src: 'grampanchayat.jpeg', fileName: 'tallari_grampanchayat_office', label: 'फोटो ०५' },
-            { id: 'item_06', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'arogya_shibir_tallari', label: 'फोटो ०६' },
-            { id: 'item_07', type: 'image', src: 'CC ROAD.jpeg', fileName: 'cc_road_bandhkam', label: 'फोटो ०७' },
-            { id: 'item_08', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'gram_utsav_tallari', label: 'फोटो ०८' },
-            { id: 'item_09', type: 'video', src: 'tallari_video_01.mp4', poster: 'grampanchayat.jpeg', fileName: 'tallari_video_01', label: 'व्हिडिओ ०९' },
-            { id: 'item_10', type: 'image', src: 'grampanchayat.jpeg', fileName: 'jhalkawadi_wadi_parisar', label: 'फोटो १०' },
-            { id: 'item_11', type: 'image', src: 'CC ROAD.jpeg', fileName: 'nali_bandhkam_work', label: 'फोटो ११' },
-            { id: 'item_12', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'mahila_bal_arogya', label: 'फोटो १२' },
-            { id: 'item_13', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'samajik_karyakram', label: 'फोटो १३' },
-            { id: 'item_14', type: 'video', src: 'tallari_video_02.mp4', poster: 'CC ROAD.jpeg', fileName: 'tallari_video_02', label: 'व्हिडिओ १४' },
-            { id: 'item_15', type: 'image', src: 'grampanchayat.jpeg', fileName: 'segregation_shed_swachhta', label: 'फोटो १५' },
-            { id: 'item_16', type: 'image', src: 'CC ROAD.jpeg', fileName: 'tanda_vasti_cc_road', label: 'फोटो १६' },
-            { id: 'item_17', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'tapasani_shibir_kinwat', label: 'फोटो १७' },
-            { id: 'item_18', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'van_kshetra_samvardhan', label: 'फोटो १८' },
-            { id: 'item_19', type: 'video', src: 'tallari_video_03.mp4', poster: 'AROGY SHIBIR.jpeg', fileName: 'tallari_video_03', label: 'व्हिडिओ १९' },
-            { id: 'item_20', type: 'image', src: 'grampanchayat.jpeg', fileName: 'talathi_sajja_karyalay', label: 'फोटो २०' },
-            { id: 'item_21', type: 'image', src: 'CC ROAD.jpeg', fileName: 'antar_vasti_rasta', label: 'फोटो २१' },
-            { id: 'item_22', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'rog_nidan_shibir', label: 'फोटो २२' },
-            { id: 'item_23', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'zp_shala_anganwadi', label: 'फोटो २३' },
-            { id: 'item_24', type: 'video', src: 'tallari_video_04.mp4', poster: 'BIRTHDAY.jpeg', fileName: 'tallari_video_04', label: 'व्हिडिओ २४' },
-            { id: 'item_25', type: 'image', src: 'grampanchayat.jpeg', fileName: 'gram_sabha_baithak', label: 'फोटो २५' },
-            { id: 'item_26', type: 'image', src: 'CC ROAD.jpeg', fileName: 'pawsa_kalam_rasta', label: 'फोटो २६' },
-            { id: 'item_27', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'lasikaran_mohim', label: 'फोटो २७' },
-            { id: 'item_28', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'vruksharopan_upkram', label: 'फोटो २८' },
-            { id: 'item_29', type: 'video', src: 'tallari_video_05.mp4', poster: 'grampanchayat.jpeg', fileName: 'tallari_video_05', label: 'व्हिडिओ २९' },
-            { id: 'item_30', type: 'image', src: 'grampanchayat.jpeg', fileName: 'jal_jivan_mission_tank', label: 'फोटो ३०' },
-            { id: 'item_31', type: 'image', src: 'CC ROAD.jpeg', fileName: 'ghatare_swachhta_kam', label: 'फोटो ३१' },
-            { id: 'item_32', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'matru_bal_poshan', label: 'फोटो ३२' },
-            { id: 'item_33', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'shetkari_gat_charcha', label: 'फोटो ३३' },
-            { id: 'item_34', type: 'video', src: 'tallari_video_06.mp4', poster: 'CC ROAD.jpeg', fileName: 'tallari_video_06', label: 'व्हिडिओ ३४' },
-            { id: 'item_35', type: 'image', src: 'grampanchayat.jpeg', fileName: 'digital_grampanchayat_seva', label: 'फोटो ३५' },
-            { id: 'item_36', type: 'image', src: 'CC ROAD.jpeg', fileName: 'sarvajanik_shauchalay', label: 'फोटो ३६' },
-            { id: 'item_37', type: 'image', src: 'AROGY SHIBIR.jpeg', fileName: 'arogya_jagrukta_rally', label: 'फोटो ३७' },
-            { id: 'item_38', type: 'image', src: 'BIRTHDAY.jpeg', fileName: 'kinwat_taluka_parisar', label: 'फोटो ३८' },
-            { id: 'item_39', type: 'video', src: 'tallari_video_07.mp4', poster: 'AROGY SHIBIR.jpeg', fileName: 'tallari_video_07', label: 'व्हिडिओ ३९' },
-            { id: 'item_40', type: 'image', src: 'grampanchayat.jpeg', fileName: 'samruddha_panchayat_tallari', label: 'फोटो ४०' }
-        ];
+        const FALLBACK_PHOTOS = ['grampanchayat.jpeg', 'AROGY SHIBIR.jpeg', 'CC ROAD.jpeg', 'BIRTHDAY.jpeg'];
 
-        function stripFileExtension(fileName) {
-            if (!fileName) return 'untitled';
-            const lastDot = fileName.lastIndexOf('.');
-            return lastDot > 0 ? fileName.slice(0, lastDot) : fileName;
+        function getDefaultGalleryItems() {
+            const basePhotos = ['grampanchayat.jpeg', 'AROGY SHIBIR.jpeg', 'BIRTHDAY.jpeg', 'CC ROAD.jpeg'];
+            const videoPosters = ['grampanchayat.jpeg', 'CC ROAD.jpeg', 'AROGY SHIBIR.jpeg', 'BIRTHDAY.jpeg'];
+            const items = [];
+            let videoCounter = 1;
+
+            for (let i = 1; i <= 40; i++) {
+                const isVideo = (i % 5 === 4); // ८ व्हिडिओ व ३२ फोटो
+                const padded = String(i).padStart(2, '0');
+                if (isVideo) {
+                    const vNum = String(videoCounter).padStart(2, '0');
+                    const poster = videoPosters[(videoCounter - 1) % videoPosters.length];
+                    items.push({
+                        id: `item_${padded}`,
+                        type: 'video',
+                        src: `tallari_video_${vNum}.mp4`,
+                        fallbackSrc: poster,
+                        poster: poster,
+                        label: `व्हिडिओ ${padded}`
+                    });
+                    videoCounter++;
+                } else {
+                    const photoSrc = basePhotos[(i - 1) % basePhotos.length];
+                    items.push({
+                        id: `item_${padded}`,
+                        type: 'image',
+                        src: photoSrc,
+                        fallbackSrc: 'grampanchayat.jpeg',
+                        label: `फोटो ${padded}`
+                    });
+                }
+            }
+            return items;
         }
 
-        function removeGalleryItemById(itemId) {
-            const idx = GALLERY_ITEMS_40.findIndex(item => item.id === itemId);
-            if (idx === -1) return;
-            const removed = GALLERY_ITEMS_40[idx];
-            if (removed && typeof removed.src === 'string' && removed.src.startsWith('blob:')) {
-                try {
-                    URL.revokeObjectURL(removed.src);
-                } catch (e) {}
+        let GALLERY_ITEMS = [];
+
+        function loadGalleryItems() {
+            try {
+                const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        GALLERY_ITEMS = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            GALLERY_ITEMS = getDefaultGalleryItems();
+        }
+
+        function persistGalleryItems() {
+            try {
+                localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(GALLERY_ITEMS));
+            } catch (e) {
+                // मोठी फाईल असल्यास localStorage कोटा संपू शकतो; मेमरी व सेशनमध्ये सुरक्षित राहते
             }
-            GALLERY_ITEMS_40.splice(idx, 1);
+        }
+
+        function resetGalleryToDefault() {
+            try {
+                localStorage.removeItem(GALLERY_STORAGE_KEY);
+            } catch (e) {}
+            Object.keys(sessionMediaStore).forEach(k => delete sessionMediaStore[k]);
+            GALLERY_ITEMS = getDefaultGalleryItems();
             renderGalleryItems();
         }
 
-        function createGalleryCardElement(item) {
+        function resolveMediaSrc(item) {
+            if (sessionMediaStore[item.id]) {
+                return sessionMediaStore[item.id];
+            }
+            return item.src;
+        }
+
+        function removeGalleryItemById(itemId) {
+            const idx = GALLERY_ITEMS.findIndex(item => item.id === itemId);
+            if (idx === -1) return;
+            delete sessionMediaStore[itemId];
+            GALLERY_ITEMS.splice(idx, 1);
+            persistGalleryItems();
+            renderGalleryItems();
+        }
+
+        function replaceVideoWithFallbackImage(mediaBox, item) {
+            if (!mediaBox || mediaBox.dataset.fallbackApplied === '1') return;
+            mediaBox.dataset.fallbackApplied = '1';
+            mediaBox.innerHTML = '';
+
+            const fallbackImg = document.createElement('img');
+            fallbackImg.src = item.poster || item.fallbackSrc || 'grampanchayat.jpeg';
+            fallbackImg.alt = item.label || 'फोटो';
+            fallbackImg.onerror = function () {
+                this.onerror = null;
+                this.src = 'grampanchayat.jpeg';
+            };
+            fallbackImg.addEventListener('click', function () {
+                openLightbox(this);
+            });
+            mediaBox.appendChild(fallbackImg);
+        }
+
+        function createGalleryCardElement(item, index) {
             const card = document.createElement('div');
             card.className = 'gallery-card';
             card.dataset.itemId = item.id;
 
+            const mediaBox = document.createElement('div');
+            mediaBox.className = 'gallery-media-box';
+
+            const activeSrc = resolveMediaSrc(item);
+            const fallbackPhoto = item.fallbackSrc || FALLBACK_PHOTOS[index % FALLBACK_PHOTOS.length];
+
             if (item.type === 'video') {
                 const video = document.createElement('video');
-                video.src = item.src;
-                if (item.poster) {
-                    video.poster = item.poster;
-                }
+                video.src = activeSrc;
+                video.poster = item.poster || fallbackPhoto;
                 video.controls = true;
+                video.playsInline = true;
                 video.preload = 'metadata';
-                card.appendChild(video);
+
+                video.addEventListener('error', function () {
+                    replaceVideoWithFallbackImage(mediaBox, item);
+                });
+
+                video.addEventListener('loadedmetadata', function () {
+                    if (!video.videoWidth && !video.videoHeight) {
+                        replaceVideoWithFallbackImage(mediaBox, item);
+                    }
+                });
+
+                mediaBox.appendChild(video);
             } else {
                 const img = document.createElement('img');
-                img.src = item.src;
-                img.alt = item.fileName;
+                img.src = activeSrc;
+                img.alt = '';
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = fallbackPhoto;
+                };
                 img.addEventListener('click', function () {
                     openLightbox(this);
                 });
-                card.appendChild(img);
+                mediaBox.appendChild(img);
             }
 
             const body = document.createElement('div');
             body.className = 'gallery-body';
 
-            const nameHeading = document.createElement('h4');
-            nameHeading.textContent = item.fileName;
-
-            const subText = document.createElement('p');
-            subText.textContent = item.label || (item.type === 'video' ? 'व्हिडिओ' : 'फोटो');
+            const labelSpan = document.createElement('span');
+            labelSpan.className = 'gallery-type-label';
+            labelSpan.textContent = item.label || (item.type === 'video' ? 'व्हिडिओ' : 'फोटो');
 
             const removeTab = document.createElement('button');
             removeTab.type = 'button';
@@ -2315,16 +2383,17 @@
                 removeGalleryItemById(item.id);
             });
 
-            body.appendChild(nameHeading);
-            body.appendChild(subText);
+            body.appendChild(labelSpan);
             body.appendChild(removeTab);
+
+            card.appendChild(mediaBox);
             card.appendChild(body);
 
             return card;
         }
 
         function updateGalleryCountDisplay() {
-            const total = GALLERY_ITEMS_40.length;
+            const total = GALLERY_ITEMS.length;
             const mrEl = document.getElementById('galleryCountMr');
             const enEl = document.getElementById('galleryCountEn');
             if (mrEl) mrEl.textContent = total.toLocaleString('mr-IN');
@@ -2336,21 +2405,44 @@
             if (!track) return;
 
             track.innerHTML = '';
-            GALLERY_ITEMS_40.forEach(item => {
-                track.appendChild(createGalleryCardElement(item));
+            GALLERY_ITEMS.forEach((item, idx) => {
+                track.appendChild(createGalleryCardElement(item, idx));
             });
 
             const originals = Array.from(track.children);
-            originals.forEach(item => {
-                const clone = item.cloneNode(true);
+            originals.forEach((origCard, idx) => {
+                const targetId = origCard.dataset.itemId;
+                const itemData = GALLERY_ITEMS[idx];
+                const clone = origCard.cloneNode(true);
                 clone.setAttribute('aria-hidden', 'true');
                 clone.classList.add('scroll-clone');
-                const targetId = item.dataset.itemId;
-                clone.querySelectorAll('img').forEach(img => {
-                    img.addEventListener('click', function () {
+
+                const cloneMediaBox = clone.querySelector('.gallery-media-box');
+                const cloneVideo = clone.querySelector('video');
+                const cloneImg = clone.querySelector('img');
+
+                if (cloneVideo && itemData && cloneMediaBox) {
+                    cloneVideo.addEventListener('error', function () {
+                        replaceVideoWithFallbackImage(cloneMediaBox, itemData);
+                    });
+                    cloneVideo.addEventListener('loadedmetadata', function () {
+                        if (!cloneVideo.videoWidth && !cloneVideo.videoHeight) {
+                            replaceVideoWithFallbackImage(cloneMediaBox, itemData);
+                        }
+                    });
+                }
+
+                if (cloneImg) {
+                    const fallbackPhoto = (itemData && itemData.fallbackSrc) || FALLBACK_PHOTOS[idx % FALLBACK_PHOTOS.length];
+                    cloneImg.addEventListener('error', function () {
+                        this.onerror = null;
+                        this.src = fallbackPhoto;
+                    });
+                    cloneImg.addEventListener('click', function () {
                         openLightbox(this);
                     });
-                });
+                }
+
                 clone.querySelectorAll('.gallery-remove-tab').forEach(btn => {
                     if (targetId) {
                         btn.addEventListener('click', function (e) {
@@ -2359,6 +2451,7 @@
                         });
                     }
                 });
+
                 track.appendChild(clone);
             });
 
@@ -2374,24 +2467,50 @@
             const files = Array.from(event.target.files || []);
             if (!files.length) return;
 
-            files.forEach((file, idx) => {
-                const objectUrl = URL.createObjectURL(file);
-                const autoName = stripFileExtension(file.name);
-                const nextNumber = GALLERY_ITEMS_40.length + 1 + idx;
-                const badgeLabel = mediaType === 'video'
-                    ? `व्हिडिओ ${nextNumber}`
-                    : `फोटो ${nextNumber}`;
+            let processed = 0;
 
-                GALLERY_ITEMS_40.push({
-                    id: `item_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+            files.forEach((file, idx) => {
+                const itemId = `item_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+                const nextNum = String(GALLERY_ITEMS.length + idx + 1).padStart(2, '0');
+                const label = mediaType === 'video' ? `व्हिडिओ ${nextNum}` : `फोटो ${nextNum}`;
+                const objectUrl = URL.createObjectURL(file);
+                sessionMediaStore[itemId] = objectUrl;
+
+                const newItem = {
+                    id: itemId,
                     type: mediaType,
-                    src: objectUrl,
-                    fileName: autoName,
-                    label: badgeLabel
-                });
+                    src: mediaType === 'image' ? 'grampanchayat.jpeg' : objectUrl,
+                    fallbackSrc: 'grampanchayat.jpeg',
+                    poster: 'grampanchayat.jpeg',
+                    label: label
+                };
+
+                GALLERY_ITEMS.push(newItem);
+
+                const reader = new FileReader();
+                reader.onload = function (loadEvent) {
+                    const dataUrl = loadEvent.target && loadEvent.target.result;
+                    if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
+                        sessionMediaStore[itemId] = dataUrl;
+                        if (mediaType === 'image' && dataUrl.length < 1800000) {
+                            newItem.src = dataUrl;
+                        }
+                        persistGalleryItems();
+                    }
+                    processed++;
+                    if (processed === files.length) {
+                        renderGalleryItems();
+                    }
+                };
+                reader.onerror = function () {
+                    processed++;
+                    if (processed === files.length) {
+                        renderGalleryItems();
+                    }
+                };
+                reader.readAsDataURL(file);
             });
 
-            renderGalleryItems();
             event.target.value = '';
         }
 
@@ -2406,14 +2525,16 @@
                 const dataUrl = loadEvent.target && loadEvent.target.result;
                 if (!dataUrl || typeof dataUrl !== 'string') return;
 
+                imgEl.src = dataUrl;
                 try {
                     localStorage.setItem(OFFICIAL_STORAGE_PREFIX + roleKey, dataUrl);
-                    imgEl.src = dataUrl;
                     if (statusEl) {
                         statusEl.textContent = '✓ सेव्ह केलेला फोटो';
                     }
                 } catch (storageErr) {
-                    alert('फोटोचा आकार मोठा असल्याने ब्राउझर स्टोरेजमध्ये सेव्ह करता आला नाही. कृपया लहान आकाराचा फोटो निवडा.');
+                    if (statusEl) {
+                        statusEl.textContent = '✓ तात्पुरता फोटो';
+                    }
                 }
             };
             reader.readAsDataURL(file);
@@ -2462,13 +2583,15 @@
             if (!track || !wrapper) return;
 
             if (!scrollControllers[trackId]) {
-                const originals = Array.from(track.children);
-                originals.forEach(item => {
-                    const clone = item.cloneNode(true);
-                    clone.setAttribute('aria-hidden', 'true');
-                    clone.classList.add('scroll-clone');
-                    track.appendChild(clone);
-                });
+                if (trackId !== 'galleryTrack') {
+                    const originals = Array.from(track.children);
+                    originals.forEach(item => {
+                        const clone = item.cloneNode(true);
+                        clone.setAttribute('aria-hidden', 'true');
+                        clone.classList.add('scroll-clone');
+                        track.appendChild(clone);
+                    });
+                }
 
                 const state = {
                     track,
@@ -2883,15 +3006,14 @@
             const modalCaption = document.getElementById('lightboxCaption');
             if (!modal || !modalImg || !imgEl) return;
 
-            modalImg.src = imgEl.getAttribute('src');
+            modalImg.src = imgEl.currentSrc || imgEl.getAttribute('src');
             modalImg.alt = imgEl.getAttribute('alt') || 'फोटो';
 
             const galleryCard = imgEl.closest('.gallery-card');
             const officialCard = imgEl.closest('.official-card');
             if (galleryCard) {
-                const h4 = galleryCard.querySelector('h4');
-                const p = galleryCard.querySelector('p');
-                modalCaption.textContent = (h4 ? h4.textContent : '') + (p ? ' — ' + p.textContent : '');
+                const labelEl = galleryCard.querySelector('.gallery-type-label');
+                modalCaption.textContent = labelEl ? labelEl.textContent : '';
             } else if (officialCard) {
                 const roleEl = officialCard.querySelector('.official-role:not(.hidden)');
                 const nameEl = officialCard.querySelector('.official-name');
@@ -2916,13 +3038,14 @@
 
         document.addEventListener('DOMContentLoaded', function () {
             restoreSavedOfficialPhotos();
+            loadGalleryItems();
             renderGalleryItems();
             initInteractiveAutoScroll('statsTrack', 'statsWrapper', 1.1);
             initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 1.4);
             initInteractiveAutoScroll('projectsTrack', 'projectsWrapper', 1.1);
 
             document.querySelectorAll('img').forEach(img => {
-                if (img.id === 'lightboxImg') return;
+                if (img.id === 'lightboxImg' || img.closest('.gallery-card')) return;
                 img.addEventListener('click', function () {
                     openLightbox(this);
                 });
