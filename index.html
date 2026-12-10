@@ -62,25 +62,6 @@
             box-shadow: 0 1px 2px rgba(0,0,0,0.08);
         }
 
-        /* Top Campaign Badge Strip */
-        .top-campaign-banner {
-            background: transparent;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 8px 5% 4px;
-        }
-
-        .top-campaign-badge {
-            width: 82px;
-            height: 82px;
-            object-fit: contain;
-            background: transparent;
-            mix-blend-mode: multiply;
-            filter: none;
-            display: block;
-        }
-
         /* Top Government Bar */
         .top-bar {
             background: linear-gradient(90deg, #06283d, #0a3d62);
@@ -197,15 +178,19 @@
             align-items: center;
             gap: 4px;
             flex-shrink: 0;
+            background: transparent;
         }
 
         .emblem-badge-above {
-            width: 64px;
-            height: 64px;
+            width: 68px;
+            height: 68px;
             object-fit: contain;
-            background: transparent;
+            background-color: transparent !important;
+            background: transparent !important;
             mix-blend-mode: multiply;
-            filter: none;
+            filter: none !important;
+            border: none;
+            box-shadow: none;
             display: block;
         }
 
@@ -1202,11 +1187,6 @@
     </style>
 </head>
 <body>
-
-    <!-- Site Top Badge -->
-    <div class="top-campaign-banner">
-        <img src="badge.jpeg" alt="" class="top-campaign-badge" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-    </div>
 
     <!-- Photo Lightbox Modal -->
     <div id="photoLightbox" class="lightbox-modal" onclick="closeLightbox(event)">
