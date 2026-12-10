@@ -62,6 +62,25 @@
             box-shadow: 0 1px 2px rgba(0,0,0,0.08);
         }
 
+        /* Top Campaign Badge Strip */
+        .top-campaign-banner {
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px 5% 4px;
+        }
+
+        .top-campaign-badge {
+            width: 82px;
+            height: 82px;
+            object-fit: contain;
+            background: transparent;
+            mix-blend-mode: multiply;
+            filter: none;
+            display: block;
+        }
+
         /* Top Government Bar */
         .top-bar {
             background: linear-gradient(90deg, #06283d, #0a3d62);
@@ -172,22 +191,38 @@
             gap: 15px;
         }
 
+        .emblem-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .emblem-badge-above {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            background: transparent;
+            mix-blend-mode: multiply;
+            filter: none;
+            display: block;
+        }
+
         .emblem-placeholder {
-            width: 68px;
-            height: 68px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
-            border-radius: 50%;
+            background: transparent;
+            color: var(--primary);
+            border-radius: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
             text-align: center;
-            font-size: 0.76rem;
-            padding: 6px;
-            box-shadow: 0 6px 16px rgba(10, 61, 98, 0.22);
-            border: 2px solid #fef3c7;
-            flex-shrink: 0;
+            font-size: 0.84rem;
+            padding: 2px 6px;
+            box-shadow: none;
+            border: none;
+            line-height: 1.25;
         }
 
         .brand-text h1 {
@@ -1168,6 +1203,11 @@
 </head>
 <body>
 
+    <!-- Site Top Badge -->
+    <div class="top-campaign-banner">
+        <img src="badge.jpeg" alt="" class="top-campaign-badge" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+    </div>
+
     <!-- Photo Lightbox Modal -->
     <div id="photoLightbox" class="lightbox-modal" onclick="closeLightbox(event)">
         <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="बंद करा">&times;</button>
@@ -1195,8 +1235,11 @@
     <!-- Header -->
     <header>
         <div class="brand">
-            <div class="emblem-placeholder">
-                महाराष्ट्र<br>शासन
+            <div class="emblem-column">
+                <img src="badge.jpeg" alt="" class="emblem-badge-above" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="emblem-placeholder">
+                    महाराष्ट्र<br>शासन
+                </div>
             </div>
             <div class="brand-text">
                 <h1 class="lang-mr">ग्रामपंचायत तल्लारी (तल्हारी)</h1>
@@ -1917,12 +1960,12 @@
                     <h4>आवश्यक दाखले (RTS सेवा)</h4>
                     <p style="font-size: 0.9rem; margin-top: 8px;">नागरिकांना खालील दाखले ग्रामपंचायत कार्यालय किंवा आपले सरकार सेवा केंद्रामार्फत मिळतात:</p>
                     <ul style="margin-top: 8px;">
-                        <li>जन्म व मृत्यू दाखला (<a href="birth-death-form.pdf" target="_blank" download="birth-death-form.pdf">अर्ज नमुना PDF</a>)</li>
+                        <li>जन्म व मृत्यू दाखला (<a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">अर्ज नमुना PDF</a>)</li>
                         <li>विवाह नोंदणी प्रमाणपत्र</li>
-                        <li>रहिवासी दाखला व ना-हरकत प्रमाणपत्र (<a href="residence-noc-form.pdf" target="_blank" download="residence-noc-form.pdf">अर्ज नमुना PDF</a>)</li>
+                        <li>रहिवासी दाखला व ना-हरकत प्रमाणपत्र (<a href="residencenocform.pdf" target="_blank" download="residence-noc-form.pdf">अर्ज नमुना PDF</a>)</li>
                         <li>नमुना नंबर ८ चा उतारा (मालमत्ता नोंद) (<a href="namuna no.8.pdf" target="_blank" download="namuna no.8.pdf">नमुना PDF</a>)</li>
                         <li>दारिद्र्यरेषेखालील (BPL) दाखला</li>
-                        <li>माहितीचा अधिकार (RTI) अर्ज (<a href="rti-form.pdf" target="_blank" download="rti-form.pdf">अर्ज नमुना PDF</a>)</li>
+                        <li>माहितीचा अधिकार (RTI) अर्ज (<a href="rti.pdf" target="_blank" download="rti-form.pdf">अर्ज नमुना PDF</a>)</li>
                     </ul>
                 </div>
                 <div>
