@@ -641,14 +641,6 @@
             background: #dcfce7;
             padding: 2px 10px;
             border-radius: 12px;
-            margin-bottom: 10px;
-        }
-
-        .official-actions {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
         }
 
         /* Project Highlights Cards inside Auto-Scroll */
@@ -1467,16 +1459,10 @@
                 </div>
             </div>
 
-            <!-- सरपंच, ग्रामपंचायत अधिकारी व ऑपरेटर नावाखाली फोटो टाकण्याचा विभाग -->
+            <!-- सरपंच, ग्रामपंचायत अधिकारी व ऑपरेटर फोटो विभाग -->
             <div class="card" id="officialsPhotoSection" style="margin-bottom: 35px;">
                 <h3 class="lang-mr">📷 सरपंच, ग्रामपंचायत अधिकारी व ऑपरेटर फोटो</h3>
                 <h3 class="lang-en hidden">📷 Sarpanch, Gram Panchayat Officer & Operator Photos</h3>
-                <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 14px;" class="lang-mr">
-                    प्रत्येक नावाखालील <strong>फोटो टाका / बदला</strong> बटणावर क्लिक करून फोटो जोडा (ब्राउझरमध्ये सेव्ह राहील).
-                </p>
-                <p style="font-size: 0.9rem; color: var(--muted-text); margin-bottom: 14px;" class="lang-en hidden">
-                    Click <strong>Add / Change Photo</strong> below each name to set the photo (saved in browser).
-                </p>
 
                 <div class="grid-3" style="margin-bottom: 0;">
                     <!-- 1. सरपंच -->
@@ -1486,13 +1472,6 @@
                         <div class="official-role lang-en hidden">Sarpanch</div>
                         <div class="official-name">सौ. जयश्री देविदास झळके</div>
                         <div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div>
-                        <div class="official-actions">
-                            <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
-                                🖼️ फोटो टाका / बदला
-                                <input type="file" id="uploadSarpanchInput" accept="image/*" style="display: none;"
-                                       onchange="updateOfficialPhoto(event, 'previewSarpanchImg', 'sarpanch', 'status-sarpanch')">
-                            </label>
-                        </div>
                     </div>
 
                     <!-- 2. ग्रामपंचायत अधिकारी -->
@@ -1502,13 +1481,6 @@
                         <div class="official-role lang-en hidden">GP Officer / Gramsevak</div>
                         <div class="official-name">श्री अनिल बिलोलवार</div>
                         <div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div>
-                        <div class="official-actions">
-                            <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
-                                🖼️ फोटो टाका / बदला
-                                <input type="file" id="uploadGramsevakInput" accept="image/*" style="display: none;"
-                                       onchange="updateOfficialPhoto(event, 'previewGramsevakImg', 'gramsevak', 'status-gramsevak')">
-                            </label>
-                        </div>
                     </div>
 
                     <!-- 3. ऑपरेटर -->
@@ -1518,13 +1490,6 @@
                         <div class="official-role lang-en hidden">Operator</div>
                         <div class="official-name">संदिप लक्ष्मण राठोड</div>
                         <div class="official-save-badge" id="status-operator">मूळ फोटो</div>
-                        <div class="official-actions">
-                            <label class="btn" style="font-size: 0.82rem; padding: 6px 12px;">
-                                🖼️ फोटो टाका / बदला
-                                <input type="file" id="uploadOperatorInput" accept="image/*" style="display: none;"
-                                       onchange="updateOfficialPhoto(event, 'previewOperatorImg', 'operator', 'status-operator')">
-                            </label>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -2285,33 +2250,6 @@
 
                 track.appendChild(clone);
             });
-        }
-
-        function updateOfficialPhoto(event, targetImgId, roleKey, statusId) {
-            const file = event.target.files && event.target.files[0];
-            const imgEl = document.getElementById(targetImgId);
-            const statusEl = document.getElementById(statusId);
-            if (!file || !imgEl) return;
-
-            const reader = new FileReader();
-            reader.onload = function (loadEvent) {
-                const dataUrl = loadEvent.target && loadEvent.target.result;
-                if (!dataUrl || typeof dataUrl !== 'string') return;
-
-                imgEl.src = dataUrl;
-                try {
-                    localStorage.setItem(OFFICIAL_STORAGE_PREFIX + roleKey, dataUrl);
-                    if (statusEl) {
-                        statusEl.textContent = '✓ सेव्ह केलेला फोटो';
-                    }
-                } catch (storageErr) {
-                    if (statusEl) {
-                        statusEl.textContent = '✓ तात्पुरता फोटो';
-                    }
-                }
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
         }
 
         function restoreSavedOfficialPhotos() {
