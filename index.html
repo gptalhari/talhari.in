@@ -1492,8 +1492,6 @@
                                 <input type="file" id="uploadSarpanchInput" accept="image/*" style="display: none;"
                                        onchange="updateOfficialPhoto(event, 'previewSarpanchImg', 'sarpanch', 'status-sarpanch')">
                             </label>
-                            <button type="button" class="clear-btn" style="padding: 6px 10px;"
-                                    onclick="resetOfficialPhoto('previewSarpanchImg', 'sarpanch', 'status-sarpanch')">रीसेट</button>
                         </div>
                     </div>
 
@@ -1510,8 +1508,6 @@
                                 <input type="file" id="uploadGramsevakInput" accept="image/*" style="display: none;"
                                        onchange="updateOfficialPhoto(event, 'previewGramsevakImg', 'gramsevak', 'status-gramsevak')">
                             </label>
-                            <button type="button" class="clear-btn" style="padding: 6px 10px;"
-                                    onclick="resetOfficialPhoto('previewGramsevakImg', 'gramsevak', 'status-gramsevak')">रीसेट</button>
                         </div>
                     </div>
 
@@ -1528,8 +1524,6 @@
                                 <input type="file" id="uploadOperatorInput" accept="image/*" style="display: none;"
                                        onchange="updateOfficialPhoto(event, 'previewOperatorImg', 'operator', 'status-operator')">
                             </label>
-                            <button type="button" class="clear-btn" style="padding: 6px 10px;"
-                                    onclick="resetOfficialPhoto('previewOperatorImg', 'operator', 'status-operator')">रीसेट</button>
                         </div>
                     </div>
                 </div>
@@ -2318,22 +2312,6 @@
             };
             reader.readAsDataURL(file);
             event.target.value = '';
-        }
-
-        function resetOfficialPhoto(targetImgId, roleKey, statusId) {
-            const imgEl = document.getElementById(targetImgId);
-            const statusEl = document.getElementById(statusId);
-            if (!imgEl) return;
-
-            try {
-                localStorage.removeItem(OFFICIAL_STORAGE_PREFIX + roleKey);
-            } catch (e) {}
-
-            const defaultSrc = imgEl.getAttribute('data-default-src') || 'a.jpeg';
-            imgEl.src = defaultSrc;
-            if (statusEl) {
-                statusEl.textContent = 'मूळ फोटो';
-            }
         }
 
         function restoreSavedOfficialPhotos() {
