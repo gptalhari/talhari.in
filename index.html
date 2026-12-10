@@ -178,21 +178,24 @@
             align-items: center;
             gap: 4px;
             flex-shrink: 0;
-            background: transparent;
-            padding: 4px;
+            background: #ffffff;
+            padding: 6px 8px;
             border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .emblem-row-icons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .emblem-badge-above {
-            width: 72px;
-            height: 72px;
+            width: 44px;
+            height: 44px;
             object-fit: contain;
             background-color: #fcfdfe;
-            mix-blend-mode: multiply;
-            filter: none !important;
-            border: none;
-            box-shadow: none;
-            display: block;
             border-radius: 6px;
         }
 
@@ -205,11 +208,23 @@
             justify-content: center;
             font-weight: 800;
             text-align: center;
-            font-size: 0.84rem;
-            padding: 2px 6px;
-            box-shadow: none;
-            border: none;
-            line-height: 1.25;
+            font-size: 0.78rem;
+            padding: 1px 4px;
+            line-height: 1.2;
+        }
+
+        .sbm-inline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #166534;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-left: 6px;
         }
 
         .brand-text h1 {
@@ -576,7 +591,7 @@
             color: var(--muted-text);
         }
 
-        /* Gallery Cards inside Auto-Scroll (Clean Media Without Titles) */
+        /* Gallery Cards inside Auto-Scroll */
         .auto-scroll-track .gallery-card {
             width: 270px;
             flex-shrink: 0;
@@ -1218,7 +1233,23 @@
     <header>
         <div class="brand">
             <div class="emblem-column">
-                <img src="badge.jpeg" alt="" class="emblem-badge-above" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="emblem-row-icons">
+                    <!-- अशोक स्तंभ चिन्ह (Ashok Stambh Emblem) -->
+                    <svg width="42" height="50" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="अशोक स्तंभ">
+                        <path d="M22 14C22 9.5 26.5 6 32 6C37.5 6 42 9.5 42 14L44 20H20L22 14Z" fill="#0a3d62"/>
+                        <circle cx="27" cy="13" r="1.5" fill="#ffffff"/>
+                        <circle cx="37" cy="13" r="1.5" fill="#ffffff"/>
+                        <path d="M29 17H35" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="14" y="21" width="36" height="14" rx="3" fill="#155e8a"/>
+                        <circle cx="32" cy="28" r="4.5" stroke="#fcd34d" stroke-width="1.5"/>
+                        <circle cx="32" cy="28" r="1.3" fill="#fcd34d"/>
+                        <path d="M16 36H48L52 46H12L16 36Z" fill="#0a3d62"/>
+                        <rect x="10" y="47" width="44" height="5" rx="2" fill="#d96b13"/>
+                        <text x="32" y="63" text-anchor="middle" fill="#0a3d62" font-size="8.2" font-weight="800">सत्यमेव जयते</text>
+                    </svg>
+
+                    <img src="badge.jpeg" alt="" class="emblem-badge-above" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                </div>
                 <div class="emblem-placeholder">
                     महाराष्ट्र<br>शासन
                 </div>
@@ -1230,6 +1261,18 @@
                 <p class="lang-en hidden">Tal. Kinwat, Dist. Nanded, Maharashtra - 431803 (Census Code: 544364)</p>
                 <span class="abhiyan-tag lang-mr">मुख्यमंत्री समृद्ध पंचायतराज अभियान</span>
                 <span class="abhiyan-tag lang-en hidden">Mukhyamantri Samruddha Panchayat Raj Abhiyan</span>
+                <!-- स्वच्छ भारत मिशन (गांधीजींचा चष्मा लोगो) -->
+                <span class="sbm-inline-badge" title="स्वच्छ भारत मिशन">
+                    <svg width="28" height="12" viewBox="0 0 90 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="स्वच्छ भारत मिशन चष्मा">
+                        <circle cx="24" cy="18" r="11" stroke="#166534" stroke-width="3" fill="#ffffff"/>
+                        <circle cx="66" cy="18" r="11" stroke="#166534" stroke-width="3" fill="#ffffff"/>
+                        <path d="M35 16.5C40 13.5 50 13.5 55 16.5" stroke="#166534" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M13 16L5 12" stroke="#166534" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M77 16L85 12" stroke="#166534" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="lang-mr">स्वच्छ भारत मिशन</span>
+                    <span class="lang-en hidden">Swachh Bharat Mission</span>
+                </span>
             </div>
         </div>
 
@@ -1369,7 +1412,7 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery (32 Photos + 5 Videos = 37 Items, No Add/Remove/Titles) -->
+        <!-- 2. Auto-Scrolling Gallery -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
                 <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
@@ -1406,7 +1449,17 @@
                         <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
                     </div>
                     <div class="progress-item">
-                        <div class="progress-label"><span>वैयक्तिक शौचालय व स्वच्छता कव्हरेज</span><span>१००%</span></div>
+                        <div class="progress-label">
+                            <span>
+                                <svg width="24" height="10" viewBox="0 0 90 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 4px;">
+                                    <circle cx="24" cy="18" r="11" stroke="#1b8a4b" stroke-width="3" fill="none"/>
+                                    <circle cx="66" cy="18" r="11" stroke="#1b8a4b" stroke-width="3" fill="none"/>
+                                    <path d="M35 16.5C40 13.5 50 13.5 55 16.5" stroke="#1b8a4b" stroke-width="2.8" stroke-linecap="round"/>
+                                </svg>
+                                वैयक्तिक शौचालय व स्वच्छता कव्हरेज (स्वच्छ भारत मिशन)
+                            </span>
+                            <span>१००%</span>
+                        </div>
                         <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
                     </div>
                     <div class="progress-item">
@@ -1490,7 +1543,6 @@
                 <h3 class="lang-en hidden">📷 Sarpanch, Gram Panchayat Officer & Operator Photos</h3>
 
                 <div class="grid-3" style="margin-bottom: 0;">
-                    <!-- 1. सरपंच -->
                     <div class="official-card">
                         <img id="previewSarpanchImg" src="sarpanch.jpeg" data-default-src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">सरपंच</div>
@@ -1499,7 +1551,6 @@
                         <div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div>
                     </div>
 
-                    <!-- 2. ग्रामपंचायत अधिकारी -->
                     <div class="official-card">
                         <img id="previewGramsevakImg" src="sachiv.jpeg" data-default-src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div>
@@ -1508,7 +1559,6 @@
                         <div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div>
                     </div>
 
-                    <!-- 3. ऑपरेटर -->
                     <div class="official-card">
                         <img id="previewOperatorImg" src="operator.jpeg" data-default-src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">ऑपरेटर (Operator)</div>
@@ -1971,7 +2021,17 @@
 
         <!-- Environment & Grievance -->
         <section id="environment" class="card" style="margin-bottom: 35px;">
-            <h3 class="lang-mr">९. पर्यावरण, शाश्वत विकास आणि कृषी (प्रमुख पिके, हवामान व बाजारभाव)</h3>
+            <h3 class="lang-mr">
+                ९. पर्यावरण, शाश्वत विकास आणि कृषी (प्रमुख पिके, हवामान व बाजारभाव)
+                <span class="sbm-inline-badge">
+                    <svg width="26" height="11" viewBox="0 0 90 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="18" r="11" stroke="#166534" stroke-width="3" fill="#ffffff"/>
+                        <circle cx="66" cy="18" r="11" stroke="#166534" stroke-width="3" fill="#ffffff"/>
+                        <path d="M35 16.5C40 13.5 50 13.5 55 16.5" stroke="#166534" stroke-width="2.8" stroke-linecap="round"/>
+                    </svg>
+                    स्वच्छ भारत मिशन
+                </span>
+            </h3>
             <h3 class="lang-en hidden">9. Environment, Sustainability & Agriculture (Major Crops, Weather & Market Rates)</h3>
             <ul>
                 <li><strong>खरीप पिके:</strong> सोयाबीन, कापूस, हळद, ज्वारी, तूर, मका.</li>
@@ -2126,7 +2186,6 @@
 
         const FALLBACK_PHOTOS = ['grampanchayat.jpeg', 'AROGY SHIBIR.jpeg', 'CC ROAD.jpeg', 'BIRTHDAY.jpeg'];
 
-        // ३२ फोटो व ५ व्हिडिओ (एकूण ३७ आयटम्स)
         const GALLERY_MEDIA_ITEMS = [
             { type: 'image', src: 'grampanchayat.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'AROGY SHIBIR.jpeg', fallback: 'grampanchayat.jpeg' },
