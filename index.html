@@ -153,7 +153,7 @@
             display: none;
         }
 
-        /* Header Branding + Top Leader Strip */
+        /* Header Branding + Center Logo + Top Leader Strip */
         header {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             padding: 14px 5%;
@@ -163,13 +163,14 @@
             border-bottom: 4px solid var(--secondary);
             box-shadow: var(--shadow-sm);
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 20px;
         }
 
         .brand {
             display: flex;
             align-items: center;
             gap: 15px;
+            flex: 0 1 auto;
         }
 
         .emblem-column {
@@ -236,13 +237,13 @@
             font-weight: 700;
         }
 
-        /* Right Side Row: Samruddha Panchayat Raj Logo + Leaders */
-        .header-right-row {
+        /* पूर्ण पट्टीच्या मधोमध (Center) मुख्यमंत्री समृद्ध पंचायतराज अभियान लोगो */
+        .header-center-logo {
+            flex: 1 1 200px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
+            margin: 0 auto;
         }
 
         .samruddha-logo-box {
@@ -251,11 +252,11 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: linear-gradient(180deg, #ffffff 0%, #fffaf0 55%, #f0fdf4 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #fffaf0 60%, #f0fdf4 100%);
             border: 1.5px solid #f59e0b;
             border-radius: 12px;
-            padding: 8px 12px;
-            min-width: 148px;
+            padding: 8px 14px;
+            min-width: 152px;
             min-height: 118px;
             box-shadow: var(--shadow-sm);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -266,22 +267,25 @@
             box-shadow: var(--shadow-md);
         }
 
-        .samruddha-logo-svg {
-            width: 58px;
-            height: 58px;
+        .samruddha-logo-img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            border-radius: 8px;
             margin-bottom: 5px;
             display: block;
+            background-color: #ffffff;
         }
 
         .samruddha-logo-title {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 800;
             color: var(--primary);
             line-height: 1.25;
         }
 
         .samruddha-logo-sub {
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             font-weight: 700;
             color: var(--accent);
             line-height: 1.2;
@@ -294,6 +298,7 @@
             gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
+            flex: 0 1 auto;
         }
 
         .top-leader-box {
@@ -339,22 +344,35 @@
             margin-top: 1px;
         }
 
-        @media(max-width: 768px) {
+        @media(max-width: 900px) {
             header {
                 justify-content: center;
                 text-align: center;
             }
             .brand {
                 flex-direction: column;
-            }
-            .header-right-row {
                 width: 100%;
                 justify-content: center;
             }
+            .header-center-logo {
+                width: 100%;
+                justify-content: center;
+            }
+            .header-leaders {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media(max-width: 768px) {
             .samruddha-logo-box {
-                min-width: 132px;
-                min-height: 104px;
+                min-width: 136px;
+                min-height: 106px;
                 padding: 6px 10px;
+            }
+            .samruddha-logo-img {
+                width: 60px;
+                height: 60px;
             }
             .top-leader-box {
                 width: 98px;
@@ -1277,8 +1295,8 @@
     <header>
         <div class="brand">
             <div class="emblem-column">
-                <!-- (ashoka.jpeg नसेल तर badge.jpeg वर fallback) -->
-                <img src="ASHOK.jpeg" alt="" class="ashoka-emblem-svg" onerror="this.onerror=null;this.src='ASHOK.jpeg';">
+                <!-- अशोक स्तंभ फोटो -->
+                <img src="ASHOK.jpeg" alt="" class="ashoka-emblem-svg" onerror="this.onerror=null;this.src='badge.jpeg';">
                 <div class="emblem-placeholder">
                     महाराष्ट्र<br>शासन
                 </div>
@@ -1293,50 +1311,38 @@
             </div>
         </div>
 
-        <div class="header-right-row">
-            <!-- मुख्यमंत्री समृद्ध पंचायतराज अभियान लोगो (नेत्यांच्या फोटोच्या अलीकडे, सेंटरला) -->
+        <!-- पूर्ण पट्टीच्या मधोमध (Center) मुख्यमंत्री समृद्ध पंचायतराज अभियान JPEG लोगो -->
+        <div class="header-center-logo">
             <div class="samruddha-logo-box">
-                <svg class="samruddha-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="मुख्यमंत्री समृद्ध पंचायतराज अभियान लोगो">
-                    <circle cx="50" cy="50" r="45" fill="#fff7ed" stroke="#d96b13" stroke-width="3.5"/>
-                    <circle cx="50" cy="50" r="39" fill="none" stroke="#1b8a4b" stroke-width="1.5" stroke-dasharray="4 2"/>
-                    <circle cx="50" cy="34" r="10" fill="#f59e0b"/>
-                    <line x1="50" y1="17" x2="50" y2="21" stroke="#d96b13" stroke-width="2.5" stroke-linecap="round"/>
-                    <line x1="34" y1="22" x2="37" y2="25" stroke="#d96b13" stroke-width="2.5" stroke-linecap="round"/>
-                    <line x1="66" y1="22" x2="63" y2="25" stroke="#d96b13" stroke-width="2.5" stroke-linecap="round"/>
-                    <polygon points="24,56 50,39 76,56" fill="#0a3d62"/>
-                    <rect x="30" y="56" width="40" height="17" rx="2" fill="#ffffff" stroke="#0a3d62" stroke-width="2"/>
-                    <rect x="45" y="61" width="10" height="12" fill="#1b8a4b"/>
-                    <path d="M22 76 Q36 68 50 77 Q36 84 22 76 Z" fill="#1b8a4b"/>
-                    <path d="M78 76 Q64 68 50 77 Q64 84 78 76 Z" fill="#22a058"/>
-                </svg>
+                <img src="samruddha-abhiyan.jpeg" alt="" class="samruddha-logo-img" onerror="this.onerror=null;this.src='badge.jpeg';">
                 <div class="samruddha-logo-title lang-mr">मुख्यमंत्री समृद्ध<br>पंचायतराज अभियान</div>
                 <div class="samruddha-logo-title lang-en hidden">CM Samruddha<br>Panchayat Raj Abhiyan</div>
                 <div class="samruddha-logo-sub lang-mr">समृद्ध गाव • महाराष्ट्र</div>
                 <div class="samruddha-logo-sub lang-en hidden">Prosperous Village</div>
             </div>
+        </div>
 
-            <div class="header-leaders">
-                <div class="top-leader-box">
-                    <img src="cm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                    <div class="top-leader-title lang-mr">मा. मुख्यमंत्री</div>
-                    <div class="top-leader-title lang-en hidden">Hon. Chief Minister</div>
-                    <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
-                    <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
-                </div>
-                <div class="top-leader-box">
-                    <img src="dycm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                    <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
-                    <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
-                    <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
-                    <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
-                </div>
-                <div class="top-leader-box">
-                    <img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                    <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
-                    <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
-                    <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
-                    <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
-                </div>
+        <div class="header-leaders">
+            <div class="top-leader-box">
+                <img src="cm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. मुख्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Chief Minister</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="dycm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
             </div>
         </div>
     </header>
