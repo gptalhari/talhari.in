@@ -176,24 +176,20 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 4px;
             flex-shrink: 0;
-            background: transparent;
-            padding: 4px;
+            background: linear-gradient(180deg, #ffffff, #f8fafc);
+            padding: 6px 10px;
             border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
         }
 
-        .emblem-badge-above {
-            width: 72px;
-            height: 72px;
-            object-fit: contain;
-            background-color: #fcfdfe;
-            mix-blend-mode: multiply;
-            filter: none !important;
-            border: none;
-            box-shadow: none;
+        .ashoka-emblem-svg {
+            width: 52px;
+            height: 62px;
             display: block;
-            border-radius: 6px;
         }
 
         .emblem-placeholder {
@@ -205,11 +201,11 @@
             justify-content: center;
             font-weight: 800;
             text-align: center;
-            font-size: 0.84rem;
-            padding: 2px 6px;
+            font-size: 0.8rem;
+            padding: 0 4px;
             box-shadow: none;
             border: none;
-            line-height: 1.25;
+            line-height: 1.2;
         }
 
         .brand-text h1 {
@@ -236,6 +232,58 @@
             border-radius: 20px;
             font-size: 0.78rem;
             font-weight: 700;
+        }
+
+        /* Right Side Row: Samruddha Panchayat Raj Logo + Leaders */
+        .header-right-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .samruddha-logo-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #fffaf0 55%, #f0fdf4 100%);
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            padding: 8px 12px;
+            min-width: 148px;
+            min-height: 118px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .samruddha-logo-box:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .samruddha-logo-svg {
+            width: 58px;
+            height: 58px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .samruddha-logo-title {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.25;
+        }
+
+        .samruddha-logo-sub {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.2;
+            margin-top: 2px;
         }
 
         .header-leaders {
@@ -296,6 +344,15 @@
             }
             .brand {
                 flex-direction: column;
+            }
+            .header-right-row {
+                width: 100%;
+                justify-content: center;
+            }
+            .samruddha-logo-box {
+                min-width: 132px;
+                min-height: 104px;
+                padding: 6px 10px;
             }
             .top-leader-box {
                 width: 98px;
@@ -1218,7 +1275,35 @@
     <header>
         <div class="brand">
             <div class="emblem-column">
-                <img src="badge.jpeg" alt="" class="emblem-badge-above" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <!-- शासकीय अशोक स्तंभ (State Emblem of India) -->
+                <svg class="ashoka-emblem-svg" viewBox="0 0 120 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="अशोक स्तंभ">
+                    <!-- Top three visible lions silhouette/emblem -->
+                    <path d="M44 26 C44 16, 52 10, 60 10 C68 10, 76 16, 76 26 Z" fill="#1e293b"/>
+                    <circle cx="60" cy="8" r="4" fill="#1e293b"/>
+                    <path d="M27 42 C27 30, 35 24, 44 24 L48 42 Z" fill="#1e293b"/>
+                    <path d="M93 42 C93 30, 85 24, 76 24 L72 42 Z" fill="#1e293b"/>
+                    <rect x="34" y="38" width="52" height="22" rx="6" fill="#1e293b"/>
+                    <!-- Lion manes & features -->
+                    <circle cx="52" cy="24" r="2.2" fill="#ffffff"/>
+                    <circle cx="68" cy="24" r="2.2" fill="#ffffff"/>
+                    <circle cx="38" cy="34" r="2" fill="#ffffff"/>
+                    <circle cx="82" cy="34" r="2" fill="#ffffff"/>
+                    <!-- Abacus (आधार फलक) -->
+                    <rect x="20" y="60" width="80" height="26" rx="4" fill="#0a3d62"/>
+                    <rect x="24" y="64" width="72" height="18" rx="2" fill="#ffffff"/>
+                    <!-- Ashoka Chakra in center of abacus -->
+                    <circle cx="60" cy="73" r="6.5" fill="none" stroke="#0a3d62" stroke-width="1.6"/>
+                    <circle cx="60" cy="73" r="1.6" fill="#0a3d62"/>
+                    <!-- Galloping Horse (left) & Bull (right) -->
+                    <path d="M32 78 L38 71 L45 72 L48 78 L42 79 L36 79 Z" fill="#1e293b"/>
+                    <path d="M72 78 L75 70 L84 70 L87 76 L80 79 Z" fill="#1e293b"/>
+                    <!-- Lotus Bell Base (कमळ पीठ) -->
+                    <path d="M24 88 L96 88 L86 106 L34 106 Z" fill="#d96b13"/>
+                    <path d="M30 106 L90 106 L98 118 L22 118 Z" fill="#0a3d62"/>
+                    <!-- Satyameva Jayate ribbon -->
+                    <rect x="26" y="122" width="68" height="15" rx="3" fill="#f8fafc" stroke="#0a3d62" stroke-width="1.2"/>
+                    <text x="60" y="132" text-anchor="middle" font-size="7.2" font-weight="800" fill="#0a3d62">सत्यमेव जयते</text>
+                </svg>
                 <div class="emblem-placeholder">
                     महाराष्ट्र<br>शासन
                 </div>
@@ -1233,27 +1318,53 @@
             </div>
         </div>
 
-        <div class="header-leaders">
-            <div class="top-leader-box">
-                <img src="cm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                <div class="top-leader-title lang-mr">मा. मुख्यमंत्री</div>
-                <div class="top-leader-title lang-en hidden">Hon. Chief Minister</div>
-                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
-                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+        <div class="header-right-row">
+            <!-- मुख्यमंत्री समृद्ध पंचायतराज अभियान लोगो (नेत्यांच्या फोटोच्या अलीकडे, सेंटरला) -->
+            <div class="samruddha-logo-box">
+                <svg class="samruddha-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="मुख्यमंत्री समृद्ध पंचायतराज अभियान लोगो">
+                    <circle cx="50" cy="50" r="45" fill="#fff7ed" stroke="#d96b13" stroke-width="3.5"/>
+                    <circle cx="50" cy="50" r="39" fill="none" stroke="#1b8a4b" stroke-width="1.5" stroke-dasharray="4 2"/>
+                    <!-- Sun / Prosperity rays -->
+                    <circle cx="50" cy="34" r="10" fill="#f59e0b"/>
+                    <line x1="50" y1="17" x2="50" y2="21" stroke="#d96b13" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="34" y1="22" x2="37" y2="25" stroke="#d96b13" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="66" y1="22" x2="63" y2="25" stroke="#d96b13" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Village Panchayat Roof & Pillar -->
+                    <polygon points="24,56 50,39 76,56" fill="#0a3d62"/>
+                    <rect x="30" y="56" width="40" height="17" rx="2" fill="#ffffff" stroke="#0a3d62" stroke-width="2"/>
+                    <rect x="45" y="61" width="10" height="12" fill="#1b8a4b"/>
+                    <!-- Green leaves representing prosperity -->
+                    <path d="M22 76 Q36 68 50 77 Q36 84 22 76 Z" fill="#1b8a4b"/>
+                    <path d="M78 76 Q64 68 50 77 Q64 84 78 76 Z" fill="#22a058"/>
+                </svg>
+                <div class="samruddha-logo-title lang-mr">मुख्यमंत्री समृद्ध<br>पंचायतराज अभियान</div>
+                <div class="samruddha-logo-title lang-en hidden">CM Samruddha<br>Panchayat Raj Abhiyan</div>
+                <div class="samruddha-logo-sub lang-mr">समृद्ध गाव • महाराष्ट्र</div>
+                <div class="samruddha-logo-sub lang-en hidden">Prosperous Village</div>
             </div>
-            <div class="top-leader-box">
-                <img src="dycm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
-                <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
-                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
-                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
-            </div>
-            <div class="top-leader-box">
-                <img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
-                <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
-                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
-                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+
+            <div class="header-leaders">
+                <div class="top-leader-box">
+                    <img src="cm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                    <div class="top-leader-title lang-mr">मा. मुख्यमंत्री</div>
+                    <div class="top-leader-title lang-en hidden">Hon. Chief Minister</div>
+                    <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                    <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+                </div>
+                <div class="top-leader-box">
+                    <img src="dycm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                    <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
+                    <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
+                    <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                    <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+                </div>
+                <div class="top-leader-box">
+                    <img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                    <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
+                    <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
+                    <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                    <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+                </div>
             </div>
         </div>
     </header>
