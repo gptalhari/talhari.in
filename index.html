@@ -237,7 +237,7 @@
             font-weight: 700;
         }
 
-        /* पूर्ण पट्टीच्या मधोमध (Center) मुख्यमंत्री समृद्ध पंचायतराज अभियान लोगो */
+        /* पूर्ण पट्टीच्या मधोमध (Center) फक्त लोगो इमेज */
         .header-center-logo {
             flex: 1 1 200px;
             display: flex;
@@ -246,50 +246,19 @@
             margin: 0 auto;
         }
 
-        .samruddha-logo-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: linear-gradient(180deg, #ffffff 0%, #fffaf0 60%, #f0fdf4 100%);
-            border: 1.5px solid #f59e0b;
-            border-radius: 12px;
-            padding: 8px 14px;
-            min-width: 152px;
-            min-height: 118px;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .samruddha-logo-box:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
         .samruddha-logo-img {
-            width: 72px;
-            height: 72px;
+            width: 96px;
+            height: 96px;
             object-fit: contain;
-            border-radius: 8px;
-            margin-bottom: 5px;
             display: block;
-            background-color: #ffffff;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            transition: transform 0.2s ease;
         }
 
-        .samruddha-logo-title {
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1.25;
-        }
-
-        .samruddha-logo-sub {
-            font-size: 0.67rem;
-            font-weight: 700;
-            color: var(--accent);
-            line-height: 1.2;
-            margin-top: 2px;
+        .samruddha-logo-img:hover {
+            transform: translateY(-2px);
         }
 
         .header-leaders {
@@ -365,14 +334,9 @@
         }
 
         @media(max-width: 768px) {
-            .samruddha-logo-box {
-                min-width: 136px;
-                min-height: 106px;
-                padding: 6px 10px;
-            }
             .samruddha-logo-img {
-                width: 60px;
-                height: 60px;
+                width: 80px;
+                height: 80px;
             }
             .top-leader-box {
                 width: 98px;
@@ -1311,15 +1275,9 @@
             </div>
         </div>
 
-        <!-- पूर्ण पट्टीच्या मधोमध (Center) मुख्यमंत्री समृद्ध पंचायतराज अभियान JPEG लोगो -->
+        <!-- पूर्ण पट्टीच्या मधोमध (Center) फक्त लोगो इमेज -->
         <div class="header-center-logo">
-            <div class="samruddha-logo-box">
-                <img src="LOGO.jpg" alt="" class="samruddha-logo-img" onerror="this.onerror=null;this.src='badge.jpeg';">
-                <div class="samruddha-logo-title lang-mr">मुख्यमंत्री समृद्ध<br>पंचायतराज अभियान</div>
-                <div class="samruddha-logo-title lang-en hidden">CM Samruddha<br>Panchayat Raj Abhiyan</div>
-                <div class="samruddha-logo-sub lang-mr">समृद्ध गाव • महाराष्ट्र</div>
-                <div class="samruddha-logo-sub lang-en hidden">Prosperous Village</div>
-            </div>
+            <img src="LOGO.jpg" alt="" class="samruddha-logo-img" onerror="this.onerror=null;this.src='badge.jpeg';">
         </div>
 
         <div class="header-leaders">
