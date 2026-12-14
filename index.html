@@ -70,6 +70,48 @@
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
         }
 
+        /* Sub-tabs Bar & Panels */
+        .subtab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .subtab-btn {
+            background: #f1f5f9;
+            color: var(--primary-dark);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .subtab-btn:hover {
+            background: #e2e8f0;
+            border-color: var(--primary-light);
+        }
+
+        .subtab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
+        }
+
+        .subtab-panel {
+            display: none;
+        }
+
+        .subtab-panel.active {
+            display: block;
+        }
+
         /* Top Government Bar */
         .top-bar {
             background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 60%, #1e40af 100%);
@@ -247,7 +289,6 @@
             font-weight: 700;
         }
 
-        /* Center Logo */
         .header-center-logo {
             flex: 0 0 auto;
             display: flex;
@@ -627,7 +668,6 @@
             cursor: pointer;
         }
 
-        /* Quick Stats Cards inside Auto-Scroll */
         .auto-scroll-track .stat-card {
             min-width: 210px;
             max-width: 235px;
@@ -665,7 +705,6 @@
             color: var(--muted-text);
         }
 
-        /* Gallery Cards inside Auto-Scroll */
         .auto-scroll-track .gallery-card {
             width: 270px;
             flex-shrink: 0;
@@ -703,7 +742,6 @@
             display: block;
         }
 
-        /* Official Photo Cards */
         .official-card {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid var(--border);
@@ -755,7 +793,6 @@
             border-radius: 12px;
         }
 
-        /* Project Highlights Cards inside Auto-Scroll */
         .project-scroll-card {
             width: 332px;
             flex-shrink: 0;
@@ -803,7 +840,6 @@
             border-radius: 8px;
         }
 
-        /* Cards Grid */
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -854,7 +890,6 @@
             font-size: 0.95rem;
         }
 
-        /* Progress Bars */
         .progress-item {
             margin-bottom: 16px;
         }
@@ -882,7 +917,6 @@
             border-radius: 999px;
         }
 
-        /* Tables */
         .table-responsive {
             width: 100%;
             overflow-x: auto;
@@ -920,7 +954,6 @@
             background-color: #eff6ff;
         }
 
-        /* RTI 4(1)(b) Dropdown Styling */
         details.rti-dropdown {
             width: 100%;
         }
@@ -987,7 +1020,6 @@
             gap: 10px;
         }
 
-        /* Badges */
         .badge {
             padding: 4px 10px;
             border-radius: 999px;
@@ -998,7 +1030,6 @@
         .badge-ongoing { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
         .badge-planned { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
 
-        /* Forms */
         .form-group {
             margin-bottom: 15px;
         }
@@ -1102,7 +1133,6 @@
             transform: translateY(-1px);
         }
 
-        /* Token Receipt */
         .token-receipt {
             margin-top: 16px;
             padding: 16px;
@@ -1168,7 +1198,6 @@
             body.printing-token .token-actions { display: none !important; }
         }
 
-        /* Lightbox Modal */
         .lightbox-modal {
             display: none;
             position: fixed;
@@ -1222,7 +1251,6 @@
             font-weight: bold;
         }
 
-        /* Footer */
         footer {
             background: linear-gradient(180deg, var(--primary-dark) 0%, #090f24 100%);
             color: #cbd5e1;
@@ -1312,7 +1340,6 @@
     <header>
         <div class="brand">
             <div class="emblem-column">
-                <!-- अशोक स्तंभ फोटो -->
                 <img src="ASHOK.jpeg" alt="" class="ashoka-emblem-svg" onerror="this.onerror=null;this.src='badge.jpeg';">
                 <div class="emblem-placeholder">
                     महाराष्ट्र<br>शासन
@@ -1328,7 +1355,6 @@
             </div>
         </div>
 
-        <!-- पूर्ण पट्टीच्या मधोमध (Center) फक्त लोगो इमेज -->
         <div class="header-center-logo">
             <img src="LOGO.jpg" alt="" class="samruddha-logo-img" onerror="this.onerror=null;this.src='badge.jpeg';">
         </div>
@@ -1545,14 +1571,21 @@
             </div>
         </section>
 
-        <!-- About Gram Panchayat & Hierarchy -->
-        <section id="about">
+        <!-- About Gram Panchayat & Hierarchy (with Sub-tabs) -->
+        <section id="about" style="margin-bottom: 35px;">
             <h2 class="section-title">
                 <span class="lang-mr">२. ग्रामपंचायतीबद्दल, इतिहास व पदाधिकारी रचना</span>
                 <span class="lang-en hidden">2. About Gram Panchayat, History & Leadership</span>
             </h2>
-            <div class="grid-3">
-                <div class="card">
+
+            <div class="card">
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('about', 'about-info', this)">गावाची ओळख व भूगोल</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('about', 'about-officials', this)">पदाधिकारी, सदस्य व कर्मचारी</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('about', 'about-emergency', this)">आपत्कालीन संपर्क</button>
+                </div>
+
+                <div id="about-info" class="subtab-panel active">
                     <h3 class="lang-mr">गावाची ओळख, इतिहास व भूगोल</h3>
                     <h3 class="lang-en hidden">Village Profile, History & Geography</h3>
                     <p class="lang-mr"><strong>तल्हारी</strong> हे महाराष्ट्र राज्यातील नांदेड जिल्ह्यातील किनवट तालुक्यात वसलेले एक ग्रामीण महसुली गाव आहे. गावाचा पिनकोड <strong>४३१८०३</strong> असून जनगणना कोड <strong>५४४३६४</strong> आहे. तल्हारी ग्रामपंचायतीमध्ये <strong>तल्हारी</strong> व <strong>झळकवाडी</strong> या गावांचा समावेश आहे.</p>
@@ -1569,10 +1602,10 @@
                     <p><strong>ई-मेल:</strong> tallasigp@gmail.com</p>
                 </div>
 
-                <div class="card">
-                    <h3 class="lang-mr">पदाधिकारी, सदस्य व कर्मचारी</h3>
-                    <h3 class="lang-en hidden">Office Bearers, Members & Staff</h3>
-                    <ul>
+                <div id="about-officials" class="subtab-panel">
+                    <h3 class="lang-mr">पदाधिकारी, सदस्य, कर्मचारी व फोटो</h3>
+                    <h3 class="lang-en hidden">Office Bearers, Members, Staff & Photos</h3>
+                    <ul style="margin-bottom: 20px;">
                         <li><strong>सरपंच:</strong> सौ. जयश्री देविदास झळके (मो. ९०२२७२९९८१)</li>
                         <li><strong>उपसरपंच:</strong> श्री कैलास भावराव ढोले (प्रभाग ०१)</li>
                         <li><strong>ग्रामपंचायत अधिकारी / ग्रामसेवक:</strong> श्री अनिल बिलोलवार (मो. ९४२३१७८४४२)</li>
@@ -1582,9 +1615,35 @@
                         <li><strong>कर्मचारी व स्थानिक कार्यकर्ते:</strong> संदिप लक्ष्मण राठोड (ऑपरेटर), देविदास लिंबाजी ढोले (ग्रा.पं. सेवक), वैजनाथ गणेश राठोड (पा.पु. सेवक), विजय मंगीलाल राठोड (रोजगार सेवक)</li>
                         <li><strong>वरिष्ठ कार्यालय:</strong> गटविकास अधिकारी, पंचायत समिती किनवट / मुख्य कार्यकारी अधिकारी, जि.प. नांदेड.</li>
                     </ul>
+
+                    <div class="grid-3" style="margin-bottom: 0;">
+                        <div class="official-card">
+                            <img id="previewSarpanchImg" src="sarpanch.jpeg" data-default-src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                            <div class="official-role lang-mr">सरपंच</div>
+                            <div class="official-role lang-en hidden">Sarpanch</div>
+                            <div class="official-name">सौ. जयश्री देविदास झळके</div>
+                            <div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div>
+                        </div>
+
+                        <div class="official-card">
+                            <img id="previewGramsevakImg" src="sachiv.jpeg" data-default-src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                            <div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div>
+                            <div class="official-role lang-en hidden">GP Officer / Gramsevak</div>
+                            <div class="official-name">श्री अनिल बिलोलवार</div>
+                            <div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div>
+                        </div>
+
+                        <div class="official-card">
+                            <img id="previewOperatorImg" src="operator.jpeg" data-default-src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                            <div class="official-role lang-mr">ऑपरेटर (Operator)</div>
+                            <div class="official-role lang-en hidden">Operator</div>
+                            <div class="official-name">संदिप लक्ष्मण राठोड</div>
+                            <div class="official-save-badge" id="status-operator">मूळ फोटो</div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="card">
+                <div id="about-emergency" class="subtab-panel">
                     <h3 class="lang-mr">आपत्कालीन व महत्त्वाचे संपर्क</h3>
                     <h3 class="lang-en hidden">Emergency & Key Contacts</h3>
                     <ul>
@@ -1595,38 +1654,6 @@
                         <li><strong>अग्निशमन दल:</strong> १०१</li>
                         <li><strong>आपत्ती व्यवस्थापन कक्ष (नांदेड):</strong> १०७७</li>
                     </ul>
-                </div>
-            </div>
-
-            <!-- पदाधिकारी व प्रशासन -->
-            <div class="card" id="officialsPhotoSection" style="margin-bottom: 35px;">
-                <h3 class="lang-mr">📷 पदाधिकारी व प्रशासन</h3>
-                <h3 class="lang-en hidden">📷 Sarpanch, Gram Panchayat Officer & Operator Photos</h3>
-
-                <div class="grid-3" style="margin-bottom: 0;">
-                    <div class="official-card">
-                        <img id="previewSarpanchImg" src="sarpanch.jpeg" data-default-src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                        <div class="official-role lang-mr">सरपंच</div>
-                        <div class="official-role lang-en hidden">Sarpanch</div>
-                        <div class="official-name">सौ. जयश्री देविदास झळके</div>
-                        <div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div>
-                    </div>
-
-                    <div class="official-card">
-                        <img id="previewGramsevakImg" src="sachiv.jpeg" data-default-src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                        <div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div>
-                        <div class="official-role lang-en hidden">GP Officer / Gramsevak</div>
-                        <div class="official-name">श्री अनिल बिलोलवार</div>
-                        <div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div>
-                    </div>
-
-                    <div class="official-card">
-                        <img id="previewOperatorImg" src="operator.jpeg" data-default-src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                        <div class="official-role lang-mr">ऑपरेटर (Operator)</div>
-                        <div class="official-role lang-en hidden">Operator</div>
-                        <div class="official-name">संदिप लक्ष्मण राठोड</div>
-                        <div class="official-save-badge" id="status-operator">मूळ फोटो</div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1717,7 +1744,7 @@
                 </div>
             </div>
 
-            <div class="table-responsive">
+            <div class="table-responsive" style="margin-bottom: 35px;">
                 <table id="projectsTable">
                     <thead>
                         <tr>
@@ -1781,79 +1808,123 @@
             </div>
         </section>
 
-        <!-- Schemes & Notices -->
+        <!-- Schemes & Notices (with Sub-tabs) -->
         <div class="grid-2">
             <section id="schemes" class="card">
                 <h3 class="lang-mr">४. शासकीय योजना व लाभार्थी माहिती</h3>
                 <h3 class="lang-en hidden">4. Government Schemes & Beneficiaries</h3>
-                <ul>
-                    <li>
-                        <strong>प्रधानमंत्री आवास योजना (PMAY) घरकुल योजना:</strong> ३६८ लाभार्थी.
-                        <a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a>
-                    </li>
-                    <li>
-                        <strong>रमाई आवास योजना:</strong> ०८ लाभार्थी.
-                    </li>
-                    <li>
-                        <strong>शबरी आवास योजना:</strong> ३२ लाभार्थी.
-                    </li>
-                    <li>
-                        <strong>मोदी आवास योजना:</strong> २२ लाभार्थी.
-                    </li>
-                    <li>
-                        <strong>मनरेगा (MREGS):</strong> ४० लाभार्थी / कामे.
-                        <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a>
-                    </li>
-                    <li>
-                        <strong>उज्ज्वला योजना:</strong> ३२५ लाभार्थी.
-                    </li>
-                    <li>
-                        <strong>लाडकी बहीण योजना:</strong> ६०० लाभार्थी.
-                        <a href="https://sjsa.maharashtra.gov.in/" target="_blank">[सामाजिक न्याय विभाग]</a>
-                    </li>
-                </ul>
+
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('schemes', 'schemes-housing', this)">घरकुल योजना</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-welfare', this)">इतर कल्याणकारी योजना</button>
+                </div>
+
+                <div id="schemes-housing" class="subtab-panel active">
+                    <ul>
+                        <li>
+                            <strong>प्रधानमंत्री आवास योजना (PMAY) घरकुल योजना:</strong> ३६८ लाभार्थी.
+                            <a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a>
+                        </li>
+                        <li><strong>रमाई आवास योजना:</strong> ०८ लाभार्थी.</li>
+                        <li><strong>शबरी आवास योजना:</strong> ३२ लाभार्थी.</li>
+                        <li><strong>मोदी आवास योजना:</strong> २२ लाभार्थी.</li>
+                    </ul>
+                </div>
+
+                <div id="schemes-welfare" class="subtab-panel">
+                    <ul>
+                        <li>
+                            <strong>मनरेगा (MREGS):</strong> ४० लाभार्थी / कामे.
+                            <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a>
+                        </li>
+                        <li><strong>उज्ज्वला योजना:</strong> ३२५ लाभार्थी.</li>
+                        <li>
+                            <strong>लाडकी बहीण योजना:</strong> ६०० लाभार्थी.
+                            <a href="https://sjsa.maharashtra.gov.in/" target="_blank">[सामाजिक न्याय विभाग]</a>
+                        </li>
+                    </ul>
+                </div>
             </section>
 
             <section id="notices" class="card">
                 <h3 class="lang-mr">५. ग्रामसभा सूचना व डाउनलोड विभाग</h3>
                 <h3 class="lang-en hidden">5. Gram Sabha Notices & Downloads</h3>
-                <ul>
-                    <li>📌 <strong>ग्रामसभा सूचना:</strong> <a href="https://meetingonline.gov.in/" target="_blank">मासिक व विशेष ग्रामसभा नोटीस आणि इतिवृत्त नोंदी (Meeting Online)</a></li>
-                    <li>📌 <strong>कर भरणा आवाहन:</strong> घरपट्टी व पाणीपट्टी भरणा मोहीम.</li>
-                    <li>📄 <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
-                    <li>📄 <a href="residencenocform.pdf" target="_blank" download="residence-noc-form.pdf">रहिवासी व ना-हरकत प्रमाणपत्र (NOC) अर्ज नमुना (PDF)</a></li>
-                    <li>📄 <a href="rti.pdf" target="_blank" download="rti-form.pdf">माहितीचा अधिकार (RTI) अर्ज नमुना (PDF)</a></li>
-                    <li>📄 <a href="#rti-4-1-b" class="rti-trigger">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता (क्लिक करून पहा)</a></li>
-                </ul>
+
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('notices', 'notices-alerts', this)">ग्रामसभा व कर सूचना</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('notices', 'notices-downloads', this)">अर्ज नमुने व डाउनलोड</button>
+                </div>
+
+                <div id="notices-alerts" class="subtab-panel active">
+                    <ul>
+                        <li>📌 <strong>ग्रामसभा सूचना:</strong> <a href="https://meetingonline.gov.in/" target="_blank">मासिक व विशेष ग्रामसभा नोटीस आणि इतिवृत्त नोंदी (Meeting Online)</a></li>
+                        <li>📌 <strong>कर भरणा आवाहन:</strong> घरपट्टी व पाणीपट्टी भरणा मोहीम.</li>
+                    </ul>
+                </div>
+
+                <div id="notices-downloads" class="subtab-panel">
+                    <ul>
+                        <li>📄 <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="residencenocform.pdf" target="_blank" download="residence-noc-form.pdf">रहिवासी व ना-हरकत प्रमाणपत्र (NOC) अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="rti.pdf" target="_blank" download="rti-form.pdf">माहितीचा अधिकार (RTI) अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="#rti-4-1-b" class="rti-trigger">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता (क्लिक करून पहा)</a></li>
+                    </ul>
+                </div>
             </section>
         </div>
 
-        <!-- Infrastructure & Budget Transparency -->
+        <!-- Infrastructure & Budget Transparency (with Sub-tabs) -->
         <div class="grid-2">
             <section id="infrastructure" class="card">
                 <h3 class="lang-mr">६. ग्राम पायाभूत सुविधा व महत्त्व</h3>
                 <h3 class="lang-en hidden">6. Village Infrastructure & Significance</h3>
-                <ul>
-                    <li><strong>गावाचे महत्त्व:</strong> तल्हारी हे नैसर्गिक साधनसंपत्तीने समृद्ध ग्रामीण गाव असून शेती, वनसंपदा, पारंपरिक संस्कृती व सामाजिक एकोपा ही प्रमुख वैशिष्ट्ये आहेत. सर्वांगीण विकासासाठी शिक्षण, आरोग्य, पाणीपुरवठा, रस्ते व कृषी विकासाला प्राधान्य दिले जाते.</li>
-                    <li><strong>सिंचन सुविधा:</strong> विहीर, बोअरवेल व तलाव.</li>
-                    <li><strong>सहकारी संस्था व शेतकरी गट:</strong> सेवा सहकारी सोसायटी व ०३ शेतकरी गट.</li>
-                    <li><strong>शिक्षण व आरोग्य:</strong> जि.प. शाळा, अंगणवाडी व आरोग्य सुविधा.</li>
-                </ul>
+
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('infrastructure', 'infra-overview', this)">गावाचे महत्त्व व संस्था</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('infrastructure', 'infra-facilities', this)">सिंचन, शिक्षण व आरोग्य</button>
+                </div>
+
+                <div id="infra-overview" class="subtab-panel active">
+                    <ul>
+                        <li><strong>गावाचे महत्त्व:</strong> तल्हारी हे नैसर्गिक साधनसंपत्तीने समृद्ध ग्रामीण गाव असून शेती, वनसंपदा, पारंपरिक संस्कृती व सामाजिक एकोपा ही प्रमुख वैशिष्ट्ये आहेत. सर्वांगीण विकासासाठी शिक्षण, आरोग्य, पाणीपुरवठा, रस्ते व कृषी विकासाला प्राधान्य दिले जाते.</li>
+                        <li><strong>सहकारी संस्था व शेतकरी गट:</strong> सेवा सहकारी सोसायटी व ०३ शेतकरी गट.</li>
+                    </ul>
+                </div>
+
+                <div id="infra-facilities" class="subtab-panel">
+                    <ul>
+                        <li><strong>सिंचन सुविधा:</strong> विहीर, बोअरवेल व तलाव.</li>
+                        <li><strong>शिक्षण व आरोग्य:</strong> जि.प. शाळा, अंगणवाडी व आरोग्य सुविधा.</li>
+                    </ul>
+                </div>
             </section>
 
             <section id="finance" class="card">
                 <h3 class="lang-mr">७. अर्थसंकल्प व आर्थिक पारदर्शकता</h3>
                 <h3 class="lang-en hidden">7. Finance & Budget Transparency</h3>
-                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>निधी व आर्थिक नियोजन:</strong></p>
-                <ul>
-                    <li><strong>उत्पन्नाचे व निधीचे स्त्रोत:</strong> १५ वा वित्त आयोग, DPDC, PESA, ठक्कर बाप्पा आदिवासी विकास कार्यक्रम, समृद्ध योजना व कर वसुली.</li>
-                    <li><strong>खर्चाचे विभाजन:</strong></li>
-                    <li>• पाणीपुरवठा व स्वच्छता व्यवस्थापन: ३०%</li>
-                    <li>• रस्ते, गटारे व पायाभूत सुविधा: ४०%</li>
-                    <li>• शिक्षण, आरोग्य व महिला-बालकल्याण: १५%</li>
-                    <li>• दिवाबत्ती व कार्यालयीन प्रशासन: १५%</li>
-                </ul>
-                <a href="https://egramswaraj.gov.in/" target="_blank" class="btn" style="margin-top: 10px; font-size: 0.85rem;">eGramSwaraj वर लेखा तपशील पहा</a>
+
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('finance', 'finance-sources', this)">निधीचे स्त्रोत</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('finance', 'finance-allocation', this)">खर्चाचे विभाजन</button>
+                </div>
+
+                <div id="finance-sources" class="subtab-panel active">
+                    <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>निधी व आर्थिक नियोजन:</strong></p>
+                    <ul>
+                        <li><strong>उत्पन्नाचे व निधीचे स्त्रोत:</strong> १५ वा वित्त आयोग, DPDC, PESA, ठक्कर बाप्पा आदिवासी विकास कार्यक्रम, समृद्ध योजना व कर वसुली.</li>
+                    </ul>
+                    <a href="https://egramswaraj.gov.in/" target="_blank" class="btn" style="margin-top: 10px; font-size: 0.85rem;">eGramSwaraj वर लेखा तपशील पहा</a>
+                </div>
+
+                <div id="finance-allocation" class="subtab-panel">
+                    <ul>
+                        <li><strong>खर्चाचे विभाजन:</strong></li>
+                        <li>• पाणीपुरवठा व स्वच्छता व्यवस्थापन: ३०%</li>
+                        <li>• रस्ते, गटारे व पायाभूत सुविधा: ४०%</li>
+                        <li>• शिक्षण, आरोग्य व महिला-बालकल्याण: १५%</li>
+                        <li>• दिवाबत्ती व कार्यालयीन प्रशासन: १५%</li>
+                    </ul>
+                </div>
             </section>
         </div>
 
@@ -2044,33 +2115,44 @@
             </details>
         </section>
 
-        <!-- Citizen Services & Online Payment -->
+        <!-- Citizen Services & Online Payment (with Sub-tabs) -->
         <section id="services" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">८. नागरिक सेवा, दाखले आणि ऑनलाइन कर भरणा</h3>
             <h3 class="lang-en hidden">8. Citizen Services, Certificates & Tax Payment</h3>
-            <div class="grid-3" style="margin-bottom: 0;">
-                <div>
-                    <h4>आवश्यक दाखले (RTS सेवा)</h4>
-                    <p style="font-size: 0.9rem; margin-top: 8px;">नागरिकांना खालील दाखले ग्रामपंचायत कार्यालय किंवा आपले सरकार सेवा केंद्रामार्फत मिळतात:</p>
-                    <ul style="margin-top: 8px;">
-                        <li>जन्म व मृत्यू दाखला (<a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">अर्ज नमुना PDF</a>)</li>
-                        <li>विवाह नोंदणी प्रमाणपत्र</li>
-                        <li>रहिवासी दाखला व ना-हरकत प्रमाणपत्र (<a href="residencenocform.pdf" target="_blank" download="residence-noc-form.pdf">अर्ज नमुना PDF</a>)</li>
-                        <li>नमुना नंबर ८ चा उतारा (मालमत्ता नोंद) (<a href="namuna no.8.pdf" target="_blank" download="namuna no.8.pdf">नमुना PDF</a>)</li>
-                        <li>दारिद्र्यरेषेखालील (BPL) दाखला</li>
-                        <li>माहितीचा अधिकार (RTI) अर्ज (<a href="rti.pdf" target="_blank" download="rti-form.pdf">अर्ज नमुना PDF</a>)</li>
-                    </ul>
+
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('services', 'services-rts', this)">दाखले व शासकीय पोर्टल्स</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('services', 'services-tax', this)">ऑनलाइन कर भरणा (QR)</button>
+            </div>
+
+            <div id="services-rts" class="subtab-panel active">
+                <div class="grid-2" style="margin-bottom: 0;">
+                    <div>
+                        <h4>आवश्यक दाखले (RTS सेवा)</h4>
+                        <p style="font-size: 0.9rem; margin-top: 8px;">नागरिकांना खालील दाखले ग्रामपंचायत कार्यालय किंवा आपले सरकार सेवा केंद्रामार्फत मिळतात:</p>
+                        <ul style="margin-top: 8px;">
+                            <li>जन्म व मृत्यू दाखला (<a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">अर्ज नमुना PDF</a>)</li>
+                            <li>विवाह नोंदणी प्रमाणपत्र</li>
+                            <li>रहिवासी दाखला व ना-हरकत प्रमाणपत्र (<a href="residencenocform.pdf" target="_blank" download="residence-noc-form.pdf">अर्ज नमुना PDF</a>)</li>
+                            <li>नमुना नंबर ८ चा उतारा (मालमत्ता नोंद) (<a href="namuna no.8.pdf" target="_blank" download="namuna no.8.pdf">नमुना PDF</a>)</li>
+                            <li>दारिद्र्यरेषेखालील (BPL) दाखला</li>
+                            <li>माहितीचा अधिकार (RTI) अर्ज (<a href="rti.pdf" target="_blank" download="rti-form.pdf">अर्ज नमुना PDF</a>)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>महत्त्वाचे शासकीय पोर्टल्स</h4>
+                        <ul style="margin-top: 8px;">
+                            <li><a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank">आपले सरकार सेवा पोर्टल</a></li>
+                            <li><a href="https://crsorgi.gov.in/" target="_blank">जन्म व मृत्यू नोंदणी प्रणाली (CRS)</a></li>
+                            <li><a href="https://bhulekh.mahabhumi.gov.in/" target="_blank">महाभूलेख (७/१२ व ८अ उतारा)</a></li>
+                            <li><a href="https://mahadbt.maharashtra.gov.in/" target="_blank">महाडीबीटी (MahaDBT) शिष्यवृत्ती व कृषी योजना</a></li>
+                        </ul>
+                    </div>
                 </div>
-                <div>
-                    <h4>महत्त्वाचे शासकीय पोर्टल्स</h4>
-                    <ul style="margin-top: 8px;">
-                        <li><a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank">आपले सरकार सेवा पोर्टल</a></li>
-                        <li><a href="https://crsorgi.gov.in/" target="_blank">जन्म व मृत्यू नोंदणी प्रणाली (CRS)</a></li>
-                        <li><a href="https://bhulekh.mahabhumi.gov.in/" target="_blank">महाभूलेख (७/१२ व ८अ उतारा)</a></li>
-                        <li><a href="https://mahadbt.maharashtra.gov.in/" target="_blank">महाडीबीटी (MahaDBT) शिष्यवृत्ती व कृषी योजना</a></li>
-                    </ul>
-                </div>
-                <div style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1.5px dashed var(--primary); text-align: center;">
+            </div>
+
+            <div id="services-tax" class="subtab-panel">
+                <div style="background: #f8fafc; padding: 18px; border-radius: 12px; border: 1.5px dashed var(--primary); text-align: center; max-width: 420px; margin: 0 auto;">
                     <h4>ऑनलाइन घरपट्टी व पाणीपट्टी भरणा</h4>
                     <p style="font-size: 0.85rem; margin: 8px 0;">डिजिटल पेमेंट द्वारे कर भरून पावती कार्यालयातून प्राप्त करावी.</p>
                     <div style="width: 150px; height: 150px; background: #e2e8f0; margin: 10px auto; display: flex; align-items: center; justify-content: center; border-radius: 10px; overflow: hidden;">
@@ -2080,100 +2162,113 @@
             </div>
         </section>
 
-        <!-- Environment & Grievance -->
+        <!-- Environment & Grievance (with Sub-tabs) -->
         <section id="environment" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">९. पर्यावरण, शाश्वत विकास आणि कृषी (प्रमुख पिके, हवामान व बाजारभाव)</h3>
             <h3 class="lang-en hidden">9. Environment, Sustainability & Agriculture (Major Crops, Weather & Market Rates)</h3>
-            <ul>
-                <li><strong>खरीप पिके:</strong> सोयाबीन, कापूस, हळद, ज्वारी, तूर, मका.</li>
-                <li><strong>रब्बी पिके:</strong> हरभरा (चना), गहू, करडी.</li>
-                <li><strong>सिंचन व कृषी संस्था:</strong> विहीर, बोअरवेल, तलाव; सेवा सहकारी सोसायटी व ०३ शेतकरी गट.</li>
-                <li><strong>पर्यावरण व स्वच्छता:</strong> वनक्षेत्र संवर्धन (१,६२३ हे.), घनकचरा व सांडपाणी व्यवस्थापन, Segregation Shed व वृक्षारोपण.</li>
-                <li>
-                    <strong>कृषी सल्ला — सोयाबीन, कापूस, हळद, ज्वारी, तूर व रब्बी पिकांसाठी बाजारभाव व हवामान अपडेट्स:</strong>
-                    <div class="agri-links-wrap">
-                        <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background-color: #1e3a8a;">📊 MSAMB पणन मंडळ (महाराष्ट्र बाजारभाव)</a>
-                        <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #c2410c;">📈 Agmarknet (सोयाबीन, कापूस, हळद, तूर दर)</a>
-                        <a href="https://enam.gov.in/web/" target="_blank" class="agri-link-btn" style="background-color: #0f766e;">🌾 eNAM राष्ट्रीय कृषी बाजार (नांदेड / महाराष्ट्र)</a>
-                        <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #0369a1;">🌦️ IMD हवामान विभाग (हवामान अंदाज)</a>
-                        <a href="https://krishi.maharashtra.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #166534;">🌱 कृषी विभाग, महाराष्ट्र शासन</a>
-                    </div>
-                </li>
-            </ul>
+
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('environment', 'env-crops', this)">पिके व पर्यावरण</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('environment', 'env-market', this)">बाजारभाव व हवामान</button>
+            </div>
+
+            <div id="env-crops" class="subtab-panel active">
+                <ul>
+                    <li><strong>खरीप पिके:</strong> सोयाबीन, कापूस, हळद, ज्वारी, तूर, मका.</li>
+                    <li><strong>रब्बी पिके:</strong> हरभरा (चना), गहू, करडी.</li>
+                    <li><strong>सिंचन व कृषी संस्था:</strong> विहीर, बोअरवेल, तलाव; सेवा सहकारी सोसायटी व ०३ शेतकरी गट.</li>
+                    <li><strong>पर्यावरण व स्वच्छता:</strong> वनक्षेत्र संवर्धन (१,६२३ हे.), घनकचरा व सांडपाणी व्यवस्थापन, Segregation Shed व वृक्षारोपण.</li>
+                </ul>
+            </div>
+
+            <div id="env-market" class="subtab-panel">
+                <p style="margin-bottom: 8px;"><strong>कृषी सल्ला — सोयाबीन, कापूस, हळद, ज्वारी, तूर व रब्बी पिकांसाठी बाजारभाव व हवामान अपडेट्स:</strong></p>
+                <div class="agri-links-wrap">
+                    <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background-color: #1e3a8a;">📊 MSAMB पणन मंडळ (महाराष्ट्र बाजारभाव)</a>
+                    <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #c2410c;">📈 Agmarknet (सोयाबीन, कापूस, हळद, तूर दर)</a>
+                    <a href="https://enam.gov.in/web/" target="_blank" class="agri-link-btn" style="background-color: #0f766e;">🌾 eNAM राष्ट्रीय कृषी बाजार (नांदेड / महाराष्ट्र)</a>
+                    <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #0369a1;">🌦️ IMD हवामान विभाग (हवामान अंदाज)</a>
+                    <a href="https://krishi.maharashtra.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #166534;">🌱 कृषी विभाग, महाराष्ट्र शासन</a>
+                </div>
+            </div>
         </section>
 
         <section id="grievance" class="card">
             <h3 class="lang-mr">१०. नागरिक तक्रार निवारण, अभिप्राय (Feedback) व स्वयंसेवक सहभाग</h3>
             <h3 class="lang-en hidden">10. Citizen Grievance Redressal, Feedback & Collaboration</h3>
-            <div class="grid-2" style="margin-bottom: 0;">
-                <div>
-                    <form id="grievanceForm" action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitGrievanceWithToken(event)">
-                        <input type="hidden" name="token_id" id="grievanceTokenInput">
-                        <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत तल्हारी">
-                        <input type="hidden" name="_captcha" value="false">
 
-                        <div class="form-group">
-                            <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
-                            <input type="text" name="name" id="grievanceName" required placeholder="उदा. रमेश पाटील">
-                        </div>
-                        <div class="form-group">
-                            <label>मोबाईल क्रमांक / Mobile Number *</label>
-                            <input type="tel" name="mobile" id="grievanceMobile" required placeholder="१० अंकी मोबाईल नंबर">
-                        </div>
-                        <div class="form-group">
-                            <label>प्रकार निवडा / Category *</label>
-                            <select name="category" id="grievanceCategory">
-                                <option value="तक्रार - पाणीपुरवठा / स्वच्छता / दिवाबत्ती">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
-                                <option value="गावाच्या विकासासाठी सूचना / अभिप्राय">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
-                                <option value="स्वयंसेवक सहभाग">स्वयंसेवक बना (अभियानात सहभाग)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>सविस्तर तपशील / Message *</label>
-                            <textarea name="message" id="grievanceMessage" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
-                        </div>
-                        <button type="submit" class="btn" id="grievanceSubmitBtn">ऑनलाइन नोंदवा / Submit</button>
-                    </form>
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('grievance', 'grievance-form-panel', this)">ऑनलाइन तक्रार फॉर्म</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('grievance', 'grievance-contact-panel', this)">संपर्क व एस्कलेशन</button>
+            </div>
 
-                    <div id="tokenSummaryCard" class="token-receipt" style="display: none;">
-                        <div class="token-header">
-                            <strong>✅ तक्रार नोंदणी पावती व सारांश</strong>
-                            <span class="token-badge" id="displayTokenId"></span>
-                        </div>
-                        <div class="token-row"><strong>ग्रामपंचायत:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</div>
-                        <div class="token-row"><strong>नोंदणी दिनांक व वेळ:</strong> <span id="displayTokenTime"></span></div>
-                        <div class="token-row"><strong>नागरिकाचे नाव:</strong> <span id="displayTokenName"></span></div>
-                        <div class="token-row"><strong>मोबाईल क्रमांक:</strong> <span id="displayTokenMobile"></span></div>
-                        <div class="token-row"><strong>प्रकार:</strong> <span id="displayTokenCategory"></span></div>
-                        <div class="token-row"><strong>तक्रार तपशील:</strong> <span id="displayTokenMessage"></span></div>
-                        <div class="token-status" id="displayTokenEmailStatus"></div>
+            <div id="grievance-form-panel" class="subtab-panel active">
+                <form id="grievanceForm" action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitGrievanceWithToken(event)">
+                    <input type="hidden" name="token_id" id="grievanceTokenInput">
+                    <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत तल्हारी">
+                    <input type="hidden" name="_captcha" value="false">
 
-                        <div class="token-actions">
-                            <button type="button" class="btn" onclick="printTokenReceipt()">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
-                            <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">💾 पावती डाउनलोड करा (.TXT)</button>
-                        </div>
+                    <div class="form-group">
+                        <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
+                        <input type="text" name="name" id="grievanceName" required placeholder="उदा. रमेश पाटील">
+                    </div>
+                    <div class="form-group">
+                        <label>मोबाईल क्रमांक / Mobile Number *</label>
+                        <input type="tel" name="mobile" id="grievanceMobile" required placeholder="१० अंकी मोबाईल नंबर">
+                    </div>
+                    <div class="form-group">
+                        <label>प्रकार निवडा / Category *</label>
+                        <select name="category" id="grievanceCategory">
+                            <option value="तक्रार - पाणीपुरवठा / स्वच्छता / दिवाबत्ती">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
+                            <option value="गावाच्या विकासासाठी सूचना / अभिप्राय">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
+                            <option value="स्वयंसेवक सहभाग">स्वयंसेवक बना (अभियानात सहभाग)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>सविस्तर तपशील / Message *</label>
+                        <textarea name="message" id="grievanceMessage" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" id="grievanceSubmitBtn">ऑनलाइन नोंदवा / Submit</button>
+                </form>
+
+                <div id="tokenSummaryCard" class="token-receipt" style="display: none;">
+                    <div class="token-header">
+                        <strong>✅ तक्रार नोंदणी पावती व सारांश</strong>
+                        <span class="token-badge" id="displayTokenId"></span>
+                    </div>
+                    <div class="token-row"><strong>ग्रामपंचायत:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</div>
+                    <div class="token-row"><strong>नोंदणी दिनांक व वेळ:</strong> <span id="displayTokenTime"></span></div>
+                    <div class="token-row"><strong>नागरिकाचे नाव:</strong> <span id="displayTokenName"></span></div>
+                    <div class="token-row"><strong>मोबाईल क्रमांक:</strong> <span id="displayTokenMobile"></span></div>
+                    <div class="token-row"><strong>प्रकार:</strong> <span id="displayTokenCategory"></span></div>
+                    <div class="token-row"><strong>तक्रार तपशील:</strong> <span id="displayTokenMessage"></span></div>
+                    <div class="token-status" id="displayTokenEmailStatus"></div>
+
+                    <div class="token-actions">
+                        <button type="button" class="btn" onclick="printTokenReceipt()">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
+                        <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">💾 पावती डाउनलोड करा (.TXT)</button>
                     </div>
                 </div>
+            </div>
 
-                <div>
-                    <h4>संपर्क व कार्यालयीन पत्ता</h4>
-                    <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, तल्हारी</strong><br>
-                    मु. तल्हारी, ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३</p>
-                    <p><strong>अधिकृत ई-मेल:</strong> <a href="mailto:tallasigp@gmail.com">tallasigp@gmail.com</a></p>
-                    <p><strong>कार्यालयीन वेळ:</strong> सकाळी ९:४५ ते सायं. ५:४५</p>
-                    <p><strong>तक्रार निवारण एस्कलेशन:</strong><br>
-                    १. स्तर १: ग्रामपंचायत अधिकारी / सरपंच (७ दिवसांत निराकरण)<br>
-                    २. स्तर २: गटविकास अधिकारी, पंचायत समिती किनवट</p>
-                    <br>
-                    <h4>महत्त्वाचे शासकीय दुवे</h4>
-                    <div class="social-tabs-wrap">
-                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #1d4ed8;">
-                            📘 Facebook
-                        </a>
-                        <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #c2410c, #be185d, #6d28d9);">
-                            📸 Instagram
-                        </a>
-                    </div>
+            <div id="grievance-contact-panel" class="subtab-panel">
+                <h4>संपर्क व कार्यालयीन पत्ता</h4>
+                <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, तल्हारी</strong><br>
+                मु. तल्हारी, ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३</p>
+                <p><strong>अधिकृत ई-मेल:</strong> <a href="mailto:tallasigp@gmail.com">tallasigp@gmail.com</a></p>
+                <p><strong>कार्यालयीन वेळ:</strong> सकाळी ९:४५ ते सायं. ५:४५</p>
+                <p style="margin-top: 8px;"><strong>तक्रार निवारण एस्कलेशन:</strong><br>
+                १. स्तर १: ग्रामपंचायत अधिकारी / सरपंच (७ दिवसांत निराकरण)<br>
+                २. स्तर २: गटविकास अधिकारी, पंचायत समिती किनवट</p>
+                <br>
+                <h4>महत्त्वाचे शासकीय दुवे</h4>
+                <div class="social-tabs-wrap">
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #1d4ed8;">
+                        📘 Facebook
+                    </a>
+                    <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #c2410c, #be185d, #6d28d9);">
+                        📸 Instagram
+                    </a>
                 </div>
             </div>
         </section>
@@ -2274,6 +2369,26 @@
             { type: 'image', src: 'CLAEAN ROAD.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'CERTIFICATE CAMP..jpeg', fallback: 'grampanchayat.jpeg' }
         ];
+
+        function openSubTab(sectionId, panelId, btnEl) {
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+
+            section.querySelectorAll('.subtab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            section.querySelectorAll('.subtab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const targetPanel = document.getElementById(panelId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+            if (btnEl) {
+                btnEl.classList.add('active');
+            }
+        }
 
         function replaceVideoWithFallbackImage(mediaBox, item, index) {
             if (!mediaBox || mediaBox.dataset.fallbackApplied === '1') return;
