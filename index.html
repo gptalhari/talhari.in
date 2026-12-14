@@ -7,22 +7,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0a3d62;
-            --primary-light: #155e8a;
-            --secondary: #d96b13;
-            --accent: #1b8a4b;
-            --green-dark: #0f3d22;
-            --gold: #f59e0b;
-            --light-bg: #eef3f8;
-            --surface: #ffffff;
-            --surface-soft: #f8fafc;
-            --dark-text: #0f172a;
-            --muted-text: #475569;
+            /* HD Terracotta-Indigo-Teal Theme Palette */
+            --primary: #1e3a8a;          /* Deep Royal Indigo */
+            --primary-dark: #172554;     /* Midnight Navy */
+            --primary-light: #2563eb;    /* Crisp Azure */
+            --secondary: #c2410c;        /* Rich Terracotta Saffron */
+            --secondary-light: #ea580c;  /* Warm Ember */
+            --accent: #0f766e;           /* Deep Emerald Teal */
+            --accent-light: #0d9488;     /* Fresh Teal */
+            --gold: #d97706;             /* Warm Amber Gold */
+
+            --light-bg: #f4f6fa;         /* Clean HD Warm Slate */
+            --surface: #ffffff;          /* Pure Crisp Card Surface */
+            --surface-soft: #f8fafc;     /* Soft Elevated Panel */
+            --dark-text: #0f172a;        /* High-Contrast Ink */
+            --muted-text: #475569;       /* Balanced Secondary Text */
             --white: #ffffff;
-            --border: #cbd5e1;
-            --shadow-sm: 0 4px 14px rgba(10, 61, 98, 0.06);
-            --shadow-md: 0 10px 26px rgba(10, 61, 98, 0.11);
-            --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
+            --border: #cbd5e1;           /* Subtle Structural Border */
+            --border-strong: #94a3b8;
+
+            --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 10px 25px rgba(23, 37, 84, 0.10);
+            --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
         }
 
         *, *::before, *::after {
@@ -38,33 +44,35 @@
 
         body {
             background:
-                radial-gradient(circle at top right, rgba(21, 94, 138, 0.07), transparent 42%),
-                radial-gradient(circle at bottom left, rgba(27, 138, 75, 0.07), transparent 42%),
-                var(--light-bg);
+                radial-gradient(circle at 88% 4%, rgba(194, 65, 12, 0.07), transparent 36%),
+                radial-gradient(circle at 10% 92%, rgba(15, 118, 110, 0.08), transparent 40%),
+                linear-gradient(180deg, #f8fafc 0%, var(--light-bg) 100%);
             color: var(--dark-text);
             line-height: 1.65;
+            font-variant-numeric: tabular-nums;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             text-rendering: optimizeLegibility;
         }
 
         img, video {
             cursor: pointer;
             image-rendering: -webkit-optimize-contrast;
-            filter: contrast(1.03) saturate(1.04);
+            filter: contrast(1.04) saturate(1.06);
         }
 
         mark.search-highlight {
-            background: linear-gradient(120deg, #fde047, #facc15);
+            background: linear-gradient(120deg, #fde68a, #fbbf24);
             color: #0f172a;
-            padding: 1px 4px;
+            padding: 1px 5px;
             border-radius: 4px;
             font-weight: 700;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
         }
 
         /* Top Government Bar */
         .top-bar {
-            background: linear-gradient(90deg, #06283d, #0a3d62);
+            background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 60%, #1e40af 100%);
             color: var(--white);
             padding: 9px 2.5%;
             display: flex;
@@ -73,18 +81,19 @@
             font-size: 0.85rem;
             flex-wrap: wrap;
             gap: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.12);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
         }
 
         .top-links a {
             color: #e2e8f0;
             text-decoration: none;
             margin-right: 16px;
+            font-weight: 500;
             transition: color 0.2s ease;
         }
 
         .top-links a:hover {
-            color: #fcd34d;
+            color: #fde68a;
         }
 
         .lang-search {
@@ -95,29 +104,29 @@
         }
 
         .lang-btn {
-            background: linear-gradient(135deg, var(--secondary), #f59e0b);
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
             color: var(--white);
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.22);
             padding: 6px 14px;
-            border-radius: 6px;
+            border-radius: 7px;
             cursor: pointer;
             font-weight: 700;
             font-size: 0.84rem;
-            box-shadow: 0 2px 8px rgba(217, 107, 19, 0.3);
+            box-shadow: 0 3px 10px rgba(194, 65, 12, 0.28);
             transition: transform 0.2s ease, filter 0.2s ease;
         }
 
         .lang-btn:hover {
             transform: translateY(-1px);
-            filter: brightness(1.05);
+            filter: brightness(1.06);
         }
 
         .clear-btn {
-            background-color: #334155;
+            background-color: rgba(15, 23, 42, 0.72);
             color: var(--white);
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 6px 11px;
-            border-radius: 6px;
+            border-radius: 7px;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.82rem;
@@ -125,38 +134,40 @@
         }
 
         .clear-btn:hover {
-            background-color: #1e293b;
+            background-color: #0f172a;
         }
 
         .search-box {
             padding: 6px 12px;
-            border-radius: 6px;
-            border: 1px solid rgba(255,255,255,0.25);
-            background-color: rgba(255,255,255,0.96);
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background-color: #ffffff;
             color: var(--dark-text);
             font-size: 0.85rem;
             min-width: 220px;
             outline: none;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .search-box:focus {
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28);
         }
 
         .search-status-bar {
-            background-color: #fffbeb;
-            border-bottom: 1px solid #fde68a;
-            color: #92400e;
-            padding: 7px 2.5%;
+            background: linear-gradient(90deg, #fffbeb, #fef3c7);
+            border-bottom: 1px solid #fcd34d;
+            color: #78350f;
+            padding: 8px 2.5%;
             font-size: 0.88rem;
             font-weight: 600;
             display: none;
         }
 
-        /* Header Branding + Center Logo + Top Leader Strip (रुंदी वाढवलेली पट्टी व मोठा लोगो) */
+        /* Header Branding + Center Logo + Top Leader Strip */
         header {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            padding: 12px 1.8%;
+            padding: 13px 1.8%;
             width: 100%;
             display: flex;
             justify-content: space-between;
@@ -170,7 +181,7 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             flex: 0 0 auto;
         }
 
@@ -181,10 +192,10 @@
             justify-content: center;
             gap: 3px;
             flex-shrink: 0;
-            background: linear-gradient(180deg, #ffffff, #f8fafc);
-            padding: 5px 7px;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            padding: 6px 8px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
             box-shadow: var(--shadow-sm);
         }
 
@@ -207,14 +218,12 @@
             text-align: center;
             font-size: 0.7rem;
             padding: 0 2px;
-            box-shadow: none;
-            border: none;
             line-height: 1.15;
         }
 
         .brand-text h1 {
-            color: var(--primary);
-            font-size: 1.32rem;
+            color: var(--primary-dark);
+            font-size: 1.34rem;
             font-weight: 800;
             line-height: 1.2;
             letter-spacing: -0.2px;
@@ -222,7 +231,7 @@
 
         .brand-text p {
             color: var(--muted-text);
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 600;
         }
 
@@ -231,20 +240,20 @@
             margin-top: 4px;
             background: linear-gradient(135deg, #fff7ed, #ffedd5);
             border: 1px solid #fdba74;
-            color: #b45309;
-            padding: 2px 9px;
+            color: var(--secondary);
+            padding: 2px 10px;
             border-radius: 20px;
             font-size: 0.7rem;
             font-weight: 700;
         }
 
-        /* पट्टीच्या मधोमध मोठ्या आकाराचा लोगो */
+        /* Center Logo */
         .header-center-logo {
             flex: 0 0 auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 4px;
+            padding: 0 6px;
         }
 
         .samruddha-logo-img {
@@ -253,13 +262,11 @@
             object-fit: contain;
             display: block;
             background: transparent;
-            border: none;
-            box-shadow: none;
-            transition: transform 0.2s ease;
+            transition: transform 0.22s ease;
         }
 
         .samruddha-logo-img:hover {
-            transform: scale(1.03);
+            transform: scale(1.04);
         }
 
         .header-leaders {
@@ -277,26 +284,27 @@
             align-items: center;
             justify-content: space-between;
             text-align: center;
-            background: linear-gradient(180deg, #ffffff, #f1f5f9);
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
             border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 5px 5px;
+            border-radius: 11px;
+            padding: 6px 5px;
             width: 92px;
             min-height: 120px;
             box-shadow: var(--shadow-sm);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .top-leader-box:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
         }
 
         .top-leader-box img {
             width: 62px;
             height: 72px;
             object-fit: cover;
-            border-radius: 7px;
+            border-radius: 8px;
             border: 2px solid var(--primary);
             background-color: #e2e8f0;
             margin-bottom: 3px;
@@ -305,7 +313,7 @@
         .top-leader-title {
             font-size: 0.65rem;
             font-weight: 700;
-            color: var(--primary);
+            color: var(--primary-dark);
             line-height: 1.15;
         }
 
@@ -374,13 +382,13 @@
 
         /* Navigation */
         nav {
-            background: rgba(10, 61, 98, 0.97);
-            backdrop-filter: blur(10px);
+            background: rgba(23, 37, 84, 0.96);
+            backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 4px 16px rgba(6, 40, 61, 0.18);
-            border-bottom: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         nav ul {
@@ -395,13 +403,13 @@
 
         nav ul li a {
             display: block;
-            color: var(--white);
+            color: #f8fafc;
             text-decoration: none;
             padding: 11px 8px;
             font-size: 0.8rem;
             font-weight: 600;
             white-space: nowrap;
-            transition: background-color 0.25s ease, color 0.25s ease;
+            transition: background-color 0.22s ease, color 0.22s ease;
         }
 
         nav ul li a:hover {
@@ -411,7 +419,7 @@
 
         /* News Ticker */
         .ticker-wrap {
-            background: linear-gradient(90deg, #e2e8f0, #f1f5f9);
+            background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 50%, #fff7ed 100%);
             padding: 8px 2.5%;
             display: flex;
             align-items: center;
@@ -419,15 +427,15 @@
         }
 
         .ticker-title {
-            background: linear-gradient(135deg, #c0392b, #e11d48);
-            color: white;
-            padding: 3px 11px;
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            color: #ffffff;
+            padding: 3px 12px;
             font-size: 0.84rem;
             font-weight: 700;
-            border-radius: 4px;
+            border-radius: 5px;
             margin-right: 15px;
             white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(192, 57, 43, 0.25);
+            box-shadow: 0 2px 6px rgba(194, 65, 12, 0.25);
         }
 
         marquee {
@@ -440,7 +448,7 @@
         .hero {
             position: relative;
             background:
-                linear-gradient(125deg, rgba(6, 36, 59, 0.94), rgba(11, 46, 26, 0.92), rgba(16, 86, 46, 0.88)),
+                linear-gradient(125deg, rgba(23, 37, 84, 0.94), rgba(30, 58, 138, 0.90), rgba(15, 118, 110, 0.88)),
                 url('badge.jpeg') center/cover no-repeat;
             color: var(--white);
             padding: 48px 3% 58px;
@@ -452,7 +460,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 80% 20%, rgba(250, 204, 21, 0.12), transparent 45%);
+            background: radial-gradient(circle at 82% 20%, rgba(251, 191, 36, 0.14), transparent 46%);
             pointer-events: none;
         }
 
@@ -482,25 +490,25 @@
             font-weight: 800;
             margin-bottom: 12px;
             line-height: 1.3;
-            text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
         }
 
         .hero p {
             font-size: 1.03rem;
             margin-bottom: 18px;
-            color: #f0fdf4;
+            color: #eff6ff;
         }
 
         .suvichar-box {
-            background: rgba(15, 23, 42, 0.45);
-            backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(10px);
             display: inline-block;
             padding: 11px 22px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             font-size: 0.95rem;
             margin-bottom: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
         }
 
         .hero-cta-row {
@@ -512,11 +520,11 @@
         }
 
         .gp-hero-card {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
-            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.38);
+            border-radius: 16px;
             padding: 12px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             text-align: center;
             box-shadow: var(--shadow-lg);
         }
@@ -525,10 +533,10 @@
             width: 100%;
             height: 250px;
             object-fit: cover;
-            border-radius: 10px;
+            border-radius: 11px;
             display: block;
-            background-color: var(--green-dark);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+            background-color: var(--primary-dark);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
         }
 
         .gp-hero-caption {
@@ -542,11 +550,11 @@
         .container {
             max-width: 1380px;
             margin: 0 auto;
-            padding: 32px 3%;
+            padding: 34px 3%;
         }
 
         .section-title {
-            color: var(--primary);
+            color: var(--primary-dark);
             font-size: 1.5rem;
             font-weight: 800;
             border-left: 5px solid var(--secondary);
@@ -566,11 +574,11 @@
             overflow-y: hidden;
             scrollbar-width: thin;
             width: 100%;
-            border-radius: 12px;
-            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 14px;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
             border: 1px solid var(--border);
             padding: 16px 12px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
             box-shadow: var(--shadow-sm);
         }
 
@@ -591,7 +599,7 @@
         .scroll-control-btn {
             background-color: #ffffff;
             color: var(--dark-text);
-            border: 1px solid #94a3b8;
+            border: 1px solid var(--border-strong);
             padding: 4px 11px;
             border-radius: 20px;
             font-size: 0.8rem;
@@ -599,7 +607,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
             line-height: 1.3;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
         }
 
         .scroll-control-btn:hover {
@@ -609,9 +617,9 @@
         }
 
         .scroll-speed-select {
-            background-color: var(--white);
+            background-color: #ffffff;
             color: var(--dark-text);
-            border: 1px solid #94a3b8;
+            border: 1px solid var(--border-strong);
             padding: 4px 9px;
             border-radius: 20px;
             font-size: 0.78rem;
@@ -630,17 +638,18 @@
         .stat-card {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
             text-align: center;
             box-shadow: var(--shadow-sm);
             border: 1px solid #e2e8f0;
             border-top: 4px solid var(--primary);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
         }
 
         .stat-card:hover {
             transform: translateY(-3px);
             box-shadow: var(--shadow-md);
+            border-top-color: var(--secondary);
         }
 
         .stat-card h3 {
@@ -656,7 +665,7 @@
             color: var(--muted-text);
         }
 
-        /* Gallery Cards inside Auto-Scroll (Clean Media Without Titles) */
+        /* Gallery Cards inside Auto-Scroll */
         .auto-scroll-track .gallery-card {
             width: 270px;
             flex-shrink: 0;
@@ -664,8 +673,8 @@
 
         .gallery-card {
             background: var(--white);
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
             overflow: hidden;
             box-shadow: var(--shadow-sm);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -697,8 +706,8 @@
         /* Official Photo Cards */
         .official-card {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
             padding: 18px 14px;
             text-align: center;
             box-shadow: var(--shadow-sm);
@@ -714,24 +723,24 @@
             width: 118px;
             height: 134px;
             object-fit: cover;
-            border-radius: 10px;
+            border-radius: 11px;
             border: 2.5px solid var(--primary);
             background-color: #e2e8f0;
             margin: 0 auto 10px;
             display: block;
-            box-shadow: 0 4px 10px rgba(10, 61, 98, 0.14);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
         }
 
         .official-role {
             font-weight: 800;
-            color: var(--primary);
+            color: var(--primary-dark);
             font-size: 0.98rem;
         }
 
         .official-name {
             font-size: 0.94rem;
             font-weight: 700;
-            color: #1e293b;
+            color: var(--dark-text);
             margin: 4px 0 8px;
         }
 
@@ -739,8 +748,9 @@
             display: inline-block;
             font-size: 0.76rem;
             font-weight: 700;
-            color: #166534;
-            background: #dcfce7;
+            color: #115e59;
+            background: #ccfbf1;
+            border: 1px solid #5eead4;
             padding: 2px 10px;
             border-radius: 12px;
         }
@@ -750,9 +760,9 @@
             width: 332px;
             flex-shrink: 0;
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border);
             border-left: 5px solid var(--accent);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 16px;
             box-shadow: var(--shadow-sm);
             display: flex;
@@ -778,7 +788,7 @@
         }
 
         .project-scroll-card h4 {
-            color: var(--primary);
+            color: var(--primary-dark);
             font-size: 1rem;
             font-weight: 700;
             line-height: 1.4;
@@ -788,9 +798,9 @@
             font-size: 0.85rem;
             font-weight: 600;
             color: #334155;
-            background: #eef2f6;
+            background: #f1f5f9;
             padding: 7px 10px;
-            border-radius: 7px;
+            border-radius: 8px;
         }
 
         /* Cards Grid */
@@ -815,18 +825,19 @@
         .card {
             background: var(--surface);
             padding: 24px;
-            border-radius: 12px;
+            border-radius: 14px;
             box-shadow: var(--shadow-sm);
             border: 1px solid #e2e8f0;
-            transition: box-shadow 0.25s ease;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .card:hover {
             box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
         }
 
         .card h3 {
-            color: var(--primary);
+            color: var(--primary-dark);
             margin-bottom: 14px;
             font-size: 1.18rem;
             font-weight: 800;
@@ -854,6 +865,7 @@
             font-size: 0.92rem;
             font-weight: 700;
             margin-bottom: 6px;
+            color: var(--dark-text);
         }
 
         .progress-bar {
@@ -861,12 +873,12 @@
             height: 12px;
             border-radius: 999px;
             overflow: hidden;
-            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
+            background: linear-gradient(90deg, var(--primary), var(--accent-light));
             border-radius: 999px;
         }
 
@@ -874,8 +886,9 @@
         .table-responsive {
             width: 100%;
             overflow-x: auto;
-            border-radius: 10px;
+            border-radius: 12px;
             box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
         }
 
         table {
@@ -894,7 +907,7 @@
         }
 
         th {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
             color: var(--white);
             font-weight: 700;
         }
@@ -904,7 +917,7 @@
         }
 
         tr:hover td {
-            background-color: #f0f9ff;
+            background-color: #eff6ff;
         }
 
         /* RTI 4(1)(b) Dropdown Styling */
@@ -919,7 +932,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            color: var(--primary);
+            color: var(--primary-dark);
             font-size: 1.15rem;
             font-weight: 800;
             padding: 4px 0;
@@ -964,7 +977,7 @@
             border: 1px solid var(--border);
             border-left: 4px solid var(--primary);
             padding: 12px 16px;
-            border-radius: 8px;
+            border-radius: 9px;
             margin-bottom: 16px;
             font-size: 0.9rem;
             display: flex;
@@ -981,9 +994,9 @@
             font-size: 0.78rem;
             font-weight: 700;
         }
-        .badge-done { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .badge-ongoing { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-        .badge-planned { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+        .badge-done { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+        .badge-ongoing { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .badge-planned { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
 
         /* Forms */
         .form-group {
@@ -1002,16 +1015,17 @@
             width: 100%;
             padding: 10px 12px;
             border: 1px solid var(--border);
-            border-radius: 7px;
+            border-radius: 8px;
             font-size: 0.95rem;
             background-color: #ffffff;
+            color: var(--dark-text);
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.12);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
         }
 
         .btn {
@@ -1019,13 +1033,13 @@
             color: var(--white);
             border: none;
             padding: 10px 20px;
-            border-radius: 7px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
             font-size: 0.95rem;
             display: inline-block;
             text-decoration: none;
-            box-shadow: 0 3px 10px rgba(10, 61, 98, 0.2);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
             transition: transform 0.2s ease, filter 0.2s ease;
         }
 
@@ -1035,8 +1049,8 @@
         }
 
         .btn-accent {
-            background: linear-gradient(135deg, var(--accent), #22a058);
-            box-shadow: 0 3px 10px rgba(27, 138, 75, 0.24);
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
         }
 
         .social-tabs-wrap {
@@ -1056,7 +1070,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            box-shadow: 0 3px 9px rgba(15, 23, 42, 0.15);
             transition: transform 0.2s ease, filter 0.2s ease;
         }
 
@@ -1075,12 +1089,12 @@
         .agri-link-btn {
             font-size: 0.82rem;
             padding: 6px 12px;
-            border-radius: 6px;
+            border-radius: 7px;
             color: #ffffff;
             text-decoration: none;
             font-weight: 700;
             display: inline-block;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
             transition: transform 0.2s ease;
         }
 
@@ -1092,10 +1106,10 @@
         .token-receipt {
             margin-top: 16px;
             padding: 16px;
-            border-radius: 10px;
-            background-color: #f0fdf4;
-            border: 2px solid #22c55e;
-            color: #0f172a;
+            border-radius: 12px;
+            background-color: #f0fdfa;
+            border: 2px solid var(--accent-light);
+            color: var(--dark-text);
         }
 
         .token-header {
@@ -1104,13 +1118,13 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
-            border-bottom: 1px dashed #86efac;
+            border-bottom: 1px dashed #5eead4;
             padding-bottom: 10px;
             margin-bottom: 10px;
         }
 
         .token-badge {
-            background-color: var(--green-dark);
+            background-color: var(--accent);
             color: #ffffff;
             padding: 4px 12px;
             border-radius: 20px;
@@ -1127,7 +1141,7 @@
         .token-status {
             margin-top: 10px;
             font-size: 0.84rem;
-            color: #166534;
+            color: #115e59;
             font-weight: 600;
         }
 
@@ -1159,8 +1173,8 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(9, 13, 22, 0.92);
-            backdrop-filter: blur(6px);
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
             z-index: 9999;
             align-items: center;
             justify-content: center;
@@ -1176,11 +1190,11 @@
             max-width: 92vw;
             max-height: 78vh;
             object-fit: contain;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 3px solid var(--white);
             background: #ffffff;
             cursor: default;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
         }
 
         .lightbox-caption {
@@ -1196,7 +1210,7 @@
             position: fixed;
             top: 18px;
             right: 24px;
-            background: #c0392b;
+            background: var(--secondary);
             color: #ffffff;
             border: none;
             width: 40px;
@@ -1210,7 +1224,7 @@
 
         /* Footer */
         footer {
-            background: linear-gradient(180deg, #0f172a 0%, #070d19 100%);
+            background: linear-gradient(180deg, var(--primary-dark) 0%, #090f24 100%);
             color: #cbd5e1;
             padding: 42px 3% 22px;
             margin-top: 44px;
@@ -1249,12 +1263,12 @@
         }
 
         footer ul li a:hover {
-            color: #fcd34d;
+            color: #fde68a;
         }
 
         .copyright {
             text-align: center;
-            border-top: 1px solid #334155;
+            border-top: 1px solid rgba(148, 163, 184, 0.28);
             padding-top: 20px;
             font-size: 0.85rem;
         }
@@ -1400,7 +1414,7 @@
                     <span class="lang-en hidden">"Clean Village, Beautiful Village — The true identity of our progress."</span>
                 </div>
                 <div class="hero-cta-row">
-                    <a href="#gallery" class="btn" style="background: #ffffff; color: var(--green-dark);">
+                    <a href="#gallery" class="btn" style="background: #ffffff; color: var(--primary-dark);">
                         🖼️ <span class="lang-mr">छायाचित्रे व व्हिडिओ पहा</span><span class="lang-en hidden">View Photo & Video Gallery</span>
                     </a>
                     <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">
@@ -1469,7 +1483,7 @@
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery (32 Photos + 5 Videos = 37 Items, No Add/Remove/Titles) -->
+        <!-- 2. Auto-Scrolling Gallery -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
                 <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
@@ -1590,7 +1604,6 @@
                 <h3 class="lang-en hidden">📷 Sarpanch, Gram Panchayat Officer & Operator Photos</h3>
 
                 <div class="grid-3" style="margin-bottom: 0;">
-                    <!-- 1. सरपंच -->
                     <div class="official-card">
                         <img id="previewSarpanchImg" src="sarpanch.jpeg" data-default-src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">सरपंच</div>
@@ -1599,7 +1612,6 @@
                         <div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div>
                     </div>
 
-                    <!-- 2. ग्रामपंचायत अधिकारी -->
                     <div class="official-card">
                         <img id="previewGramsevakImg" src="sachiv.jpeg" data-default-src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div>
@@ -1608,7 +1620,6 @@
                         <div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div>
                     </div>
 
-                    <!-- 3. ऑपरेटर -->
                     <div class="official-card">
                         <img id="previewOperatorImg" src="operator.jpeg" data-default-src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                         <div class="official-role lang-mr">ऑपरेटर (Operator)</div>
@@ -2059,11 +2070,11 @@
                         <li><a href="https://mahadbt.maharashtra.gov.in/" target="_blank">महाडीबीटी (MahaDBT) शिष्यवृत्ती व कृषी योजना</a></li>
                     </ul>
                 </div>
-                <div style="background: #f8fafc; padding: 15px; border-radius: 10px; border: 1.5px dashed var(--primary); text-align: center;">
+                <div style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1.5px dashed var(--primary); text-align: center;">
                     <h4>ऑनलाइन घरपट्टी व पाणीपट्टी भरणा</h4>
                     <p style="font-size: 0.85rem; margin: 8px 0;">डिजिटल पेमेंट द्वारे कर भरून पावती कार्यालयातून प्राप्त करावी.</p>
-                    <div style="width: 150px; height: 150px; background: #e2e8f0; margin: 10px auto; display: flex; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden;">
-                        <img src="qrcode.jpg" alt="" style="width:150px; height:150px; object-fit:cover; border-radius:8px;" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                    <div style="width: 150px; height: 150px; background: #e2e8f0; margin: 10px auto; display: flex; align-items: center; justify-content: center; border-radius: 10px; overflow: hidden;">
+                        <img src="qrcode.jpg" alt="" style="width:150px; height:150px; object-fit:cover; border-radius:10px;" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                     </div>
                 </div>
             </div>
@@ -2081,11 +2092,11 @@
                 <li>
                     <strong>कृषी सल्ला — सोयाबीन, कापूस, हळद, ज्वारी, तूर व रब्बी पिकांसाठी बाजारभाव व हवामान अपडेट्स:</strong>
                     <div class="agri-links-wrap">
-                        <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background-color: #0b4f6c;">📊 MSAMB पणन मंडळ (महाराष्ट्र बाजारभाव)</a>
-                        <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #e67e22;">📈 Agmarknet (सोयाबीन, कापूस, हळद, तूर दर)</a>
-                        <a href="https://enam.gov.in/web/" target="_blank" class="agri-link-btn" style="background-color: #27ae60;">🌾 eNAM राष्ट्रीय कृषी बाजार (नांदेड / महाराष्ट्र)</a>
-                        <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #0284c7;">🌦️ IMD हवामान विभाग (हवामान अंदाज)</a>
-                        <a href="https://krishi.maharashtra.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #15803d;">🌱 कृषी विभाग, महाराष्ट्र शासन</a>
+                        <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background-color: #1e3a8a;">📊 MSAMB पणन मंडळ (महाराष्ट्र बाजारभाव)</a>
+                        <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #c2410c;">📈 Agmarknet (सोयाबीन, कापूस, हळद, तूर दर)</a>
+                        <a href="https://enam.gov.in/web/" target="_blank" class="agri-link-btn" style="background-color: #0f766e;">🌾 eNAM राष्ट्रीय कृषी बाजार (नांदेड / महाराष्ट्र)</a>
+                        <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #0369a1;">🌦️ IMD हवामान विभाग (हवामान अंदाज)</a>
+                        <a href="https://krishi.maharashtra.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #166534;">🌱 कृषी विभाग, महाराष्ट्र शासन</a>
                     </div>
                 </li>
             </ul>
@@ -2156,10 +2167,10 @@
                     <br>
                     <h4>महत्त्वाचे शासकीय दुवे</h4>
                     <div class="social-tabs-wrap">
-                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #1877f2;">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #1d4ed8;">
                             📘 Facebook
                         </a>
-                        <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);">
+                        <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #c2410c, #be185d, #6d28d9);">
                             📸 Instagram
                         </a>
                     </div>
@@ -2226,7 +2237,6 @@
 
         const FALLBACK_PHOTOS = ['grampanchayat.jpeg', 'AROGY SHIBIR.jpeg', 'CC ROAD.jpeg', 'BIRTHDAY.jpeg'];
 
-        // ३२ फोटो व ५ व्हिडिओ (एकूण ३७ आयटम्स)
         const GALLERY_MEDIA_ITEMS = [
             { type: 'image', src: 'grampanchayat.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'AROGY SHIBIR.jpeg', fallback: 'grampanchayat.jpeg' },
@@ -2245,7 +2255,7 @@
             { type: 'video', src: 'ZPPS.mp4', poster: 'ZPPS.mp4', fallback: 'YASHOGATHA.mp4' },
             { type: 'image', src: 'SEGRIGATIONSHED.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'SHIV SWARAJY DIN.jpeg', fallback: 'grampanchayat.jpeg' },
-            { type: 'image', src: ' VRUKSHLAGWAD.jpeg', fallback: 'BIRTHDAY.jpeg' },
+            { type: 'image', src: 'VRUKSHLAGWAD.jpeg', fallback: 'BIRTHDAY.jpeg' },
             { type: 'image', src: 'BIRTHDAY.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
             { type: 'image', src: 'WALLCOMPUND.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
             { type: 'image', src: 'ZPPS.jpeg', fallback: 'BIRTHDAY.jpeg' },
