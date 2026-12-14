@@ -915,6 +915,155 @@
             filter: brightness(1.06);
         }
 
+        /* Certificate Inline Action & Form Styles */
+        .cert-list {
+            list-style: none !important;
+            padding-left: 0 !important;
+        }
+
+        .cert-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 11px 14px;
+            margin-bottom: 12px !important;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cert-item:hover {
+            border-color: #94a3b8;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cert-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cert-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.96rem;
+        }
+
+        .cert-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .cert-pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #eff6ff;
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+            padding: 5px 11px;
+            border-radius: 7px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .cert-pdf-btn:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .cert-online-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .cert-online-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .cert-inline-form-box {
+            display: none;
+            margin-top: 12px;
+            padding: 15px;
+            background: #ffffff;
+            border: 1.5px solid #5eead4;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cert-inline-form-box.open {
+            display: block;
+        }
+
+        .cert-form-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 7px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .cert-form-topbar strong {
+            color: var(--accent);
+            font-size: 0.92rem;
+        }
+
+        .cert-form-close {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 2px 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cert-form-close:hover {
+            background: #e2e8f0;
+        }
+
+        .cert-grid-fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 10px;
+        }
+
+        .cert-inline-form-box .form-group {
+            margin-bottom: 10px;
+        }
+
+        .cert-inline-form-box .form-group label {
+            font-size: 0.82rem;
+            margin-bottom: 3px;
+        }
+
+        .cert-inline-form-box .form-group input,
+        .cert-inline-form-box .form-group select,
+        .cert-inline-form-box .form-group textarea {
+            padding: 8px 10px;
+            font-size: 0.88rem;
+        }
+
         .progress-item {
             margin-bottom: 16px;
         }
@@ -1209,9 +1358,9 @@
 
         @media print {
             body.printing-token * { visibility: hidden; }
-            body.printing-token #tokenSummaryCard,
-            body.printing-token #tokenSummaryCard * { visibility: visible; }
-            body.printing-token #tokenSummaryCard {
+            body.printing-token .printing-active-receipt,
+            body.printing-token .printing-active-receipt * { visibility: visible; }
+            body.printing-token .printing-active-receipt {
                 position: fixed;
                 left: 0;
                 top: 0;
@@ -1446,8 +1595,8 @@
         <span class="ticker-title lang-mr">ताज्या सूचना</span>
         <span class="ticker-title lang-en hidden">Latest Alerts</span>
         <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
-            <span class="lang-mr">• मुख्यमंत्री समृद्ध पंचायतराज अभियानांतर्गत ग्रामपंचायत तल्हारी डिजिटल उपक्रम • तल्हारी ग्रामपंचायतीमध्ये तल्हारी व झळकवाडी गावांचा समावेश • कार्यालयीन वेळ: सकाळी ९:४५ ते सायं. ५:४५ • घरपट्टी व पाणीपट्टी वेळेवर भरून गावाच्या विकासात सहकार्य करावे • जन्म-मृत्यू व विवाह नोंदणीसाठी ऑनलाइन अर्ज सुविधा उपलब्ध.</span>
-            <span class="lang-en hidden">• Gram Panchayat Talhari Digital Initiative under Mukhyamantri Samruddha Panchayat Raj Abhiyan • Talhari Gram Panchayat includes Talhari and Jhalkawadi • Office Hours: 9:45 AM to 5:45 PM • Pay Property & Water Tax on time to support village development • Online certificates via Aaple Sarkar.</span>
+            <span class="lang-mr">• मुख्यमंत्री समृद्ध पंचायतराज अभियानांतर्गत ग्रामपंचायत तल्हारी डिजिटल उपक्रम • तल्हारी ग्रामपंचायतीमध्ये तल्हारी व झळकवाडी गावांचा समावेश • कार्यालयीन वेळ: सकाळी ९:४५ ते सायं. ५:४५ • घरपट्टी व पाणीपट्टी वेळेवर भरून गावाच्या विकासात सहकार्य करावे • जन्म-मृत्यू, विवाह नोंदणी, नमुना नं. ८ व BPL दाखल्यासाठी थेट ऑनलाइन अर्ज सुविधा उपलब्ध.</span>
+            <span class="lang-en hidden">• Gram Panchayat Talhari Digital Initiative under Mukhyamantri Samruddha Panchayat Raj Abhiyan • Talhari Gram Panchayat includes Talhari and Jhalkawadi • Office Hours: 9:45 AM to 5:45 PM • Pay Property & Water Tax on time to support village development • Online certificate applications available directly on the portal.</span>
         </marquee>
     </div>
 
@@ -1894,6 +2043,9 @@
                 <div id="notices-downloads" class="subtab-panel">
                     <ul>
                         <li>📄 <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="marriageform.pdf" target="_blank" download="marriage-registration-form.pdf">विवाह नोंदणी प्रमाणपत्र अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="namuna no.8.pdf" target="_blank" download="namuna no.8.pdf">नमुना नंबर ८ चा उतारा नमुना (PDF)</a></li>
+                        <li>📄 <a href="bplform.pdf" target="_blank" download="bpl-certificate-form.pdf">दारिद्र्यरेषेखालील (BPL) दाखला अर्ज नमुना (PDF)</a></li>
                         <li>📄 <a href="residencenocform.pdf" target="_blank" download="residence-noc-form.pdf">रहिवासी व ना-हरकत प्रमाणपत्र (NOC) अर्ज नमुना (PDF)</a></li>
                         <li>📄 <a href="rti.pdf" target="_blank" download="rti-form.pdf">माहितीचा अधिकार (RTI) अर्ज नमुना (PDF)</a></li>
                         <li>📄 <a href="#rti-4-1-b" class="rti-trigger">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता (क्लिक करून पहा)</a></li>
@@ -2144,7 +2296,7 @@
             </details>
         </section>
 
-        <!-- Citizen Services & Online Payment (with Sub-tabs) -->
+        <!-- Citizen Services & Online Payment (with Sub-tabs & Detailed Inline Online Certificate Forms) -->
         <section id="services" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">८. नागरिक सेवा, दाखले आणि ऑनलाइन कर भरणा</h3>
             <h3 class="lang-en hidden">8. Citizen Services, Certificates & Tax Payment</h3>
@@ -2157,17 +2309,326 @@
             <div id="services-rts" class="subtab-panel active">
                 <div class="grid-2" style="margin-bottom: 0;">
                     <div>
-                        <h4>आवश्यक दाखले (RTS सेवा)</h4>
-                        <p style="font-size: 0.9rem; margin-top: 8px;">नागरिकांना खालील दाखले ग्रामपंचायत कार्यालय किंवा आपले सरकार सेवा केंद्रामार्फत मिळतात:</p>
-                        <ul style="margin-top: 8px;">
-                            <li>जन्म व मृत्यू दाखला (<a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">अर्ज नमुना PDF</a>)</li>
-                            <li>विवाह नोंदणी प्रमाणपत्र</li>
-                            <li>रहिवासी दाखला व ना-हरकत प्रमाणपत्र (<a href="residencenocform.pdf" target="_blank" download="residence-noc-form.pdf">अर्ज नमुना PDF</a>)</li>
-                            <li>नमुना नंबर ८ चा उतारा (मालमत्ता नोंद) (<a href="namuna no.8.pdf" target="_blank" download="namuna no.8.pdf">नमुना PDF</a>)</li>
-                            <li>दारिद्र्यरेषेखालील (BPL) दाखला</li>
-                            <li>माहितीचा अधिकार (RTI) अर्ज (<a href="rti.pdf" target="_blank" download="rti-form.pdf">अर्ज नमुना PDF</a>)</li>
+                        <h4>आवश्यक दाखले (RTS सेवा — PDF डाउनलोड व तपशीलवार ऑनलाइन अर्ज)</h4>
+                        <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 12px;">प्रत्येक दाखल्यासाठी आवश्यक माहिती व कागदपत्रांच्या तपशीलासहित अर्ज फॉर्म दिलेला आहे. नमुना PDF डाउनलोड करा किंवा संबंधित दाखल्यासमोर <strong>"ऑनलाइन अर्ज करा"</strong> वर क्लिक करा:</p>
+
+                        <ul class="cert-list">
+                            <!-- 1. Birth & Death Certificate -->
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">१. जन्म व मृत्यू दाखला</span>
+                                    <div class="cert-actions">
+                                        <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-birthdeath', this)">📝 ऑनलाइन अर्ज करा</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-birthdeath" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar">
+                                        <strong>जन्म / मृत्यू दाखला — ऑनलाइन अर्ज</strong>
+                                        <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-birthdeath')">✕ बंद करा</button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
+                                        <strong>आवश्यक माहिती व कागदपत्रे:</strong> अर्जदाराचे ओळखपत्र (आधार/मतदान कार्ड), जन्म/मृत्यू दिनांक व ठिकाण, आई-वडिलांचे/नातेवाईकांचे नाव व रुग्णालय/वैद्यकीय पुरावा तपशील.
+                                    </p>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'जन्म / मृत्यू दाखला')">
+                                        <input type="hidden" name="certificate_type" value="जन्म / मृत्यू दाखला">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - जन्म / मृत्यू दाखला">
+                                        <input type="hidden" name="_captcha" value="false">
+
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group">
+                                                <label>दाखल्याचा प्रकार *</label>
+                                                <select name="sub_type" required>
+                                                    <option value="जन्म दाखला (Birth Certificate)">जन्म दाखला (Birth Certificate)</option>
+                                                    <option value="मृत्यू दाखला (Death Certificate)">मृत्यू दाखला (Death Certificate)</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>अर्जदाराचे पूर्ण नाव *</label>
+                                                <input type="text" name="applicant_name" required placeholder="अर्जदाराचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मोबाईल क्रमांक *</label>
+                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>अर्जदाराचे ओळखपत्र (आधार / मतदान क्र.) *</label>
+                                                <input type="text" name="applicant_id_proof" required placeholder="उदा. आधार शेवटचे ४ अंक / मतदान क्र.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>संबंधित व्यक्तीचे पूर्ण नाव *</label>
+                                                <input type="text" name="person_name" required placeholder="बाळाचे / मृत व्यक्तीचे नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>जन्म / मृत्यू दिनांक *</label>
+                                                <input type="date" name="event_date" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>आई / वडील / पती-पत्नीचे नाव *</label>
+                                                <input type="text" name="parent_spouse_name" required placeholder="संबंधित नातेवाईकाचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>जन्म / मृत्यू ठिकाण व वॉर्ड क्र. *</label>
+                                                <input type="text" name="place_address" required placeholder="उदा. तल्हारी / रुग्णालय, प्रभाग ०१">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>जोडलेले पुरावे / कागदपत्रांचा तपशील (उदा. रुग्णालय दाखला, ओळखपत्र)</label>
+                                            <input type="text" name="attached_docs_info" placeholder="कोणते पुरावे सोबत देत आहात / कार्यालयात सादर करणार आहात ते लिहा">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>कागदपत्र / पुरावा फाइल (ऐच्छिक)</label>
+                                            <input type="file" name="proof_file" accept=".pdf,.jpg,.jpeg,.png">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>इतर माहिती / शेरा</label>
+                                            <textarea name="remarks" rows="2" placeholder="नोंदणीबाबत अतिरिक्त माहिती असल्यास येथे लिहा..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+
+                            <!-- 2. Marriage Registration Certificate -->
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">२. विवाह नोंदणी प्रमाणपत्र</span>
+                                    <div class="cert-actions">
+                                        <a href="marriageform.pdf" target="_blank" download="marriage-registration-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-marriage', this)">📝 ऑनलाइन अर्ज करा</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-marriage" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar">
+                                        <strong>विवाह नोंदणी प्रमाणपत्र — ऑनलाइन अर्ज</strong>
+                                        <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-marriage')">✕ बंद करा</button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
+                                        <strong>विवाह प्रमाणपत्रासाठी आवश्यक तपशील:</strong> वर व वधूचे पूर्ण नाव, जन्मतारीख/वय, विवाह दिनांक व ठिकाण, वर-वधू व साक्षीदारांचे ओळखपत्र क्रमांक आणि विवाह पुरावा (लग्नपत्रिका/फोटो/साक्षीदार) तपशील.
+                                    </p>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'विवाह नोंदणी प्रमाणपत्र')">
+                                        <input type="hidden" name="certificate_type" value="विवाह नोंदणी प्रमाणपत्र">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - विवाह नोंदणी प्रमाणपत्र">
+                                        <input type="hidden" name="_captcha" value="false">
+
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group">
+                                                <label>वराचे (पतीचे) पूर्ण नाव *</label>
+                                                <input type="text" name="husband_name" required placeholder="पतीचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>वधूचे (पत्नीचे) विवाहपूर्व नाव *</label>
+                                                <input type="text" name="wife_name" required placeholder="पत्नीचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>वर-वधू ओळखपत्र क्र. (आधार/मतदान/पॅन) *</label>
+                                                <input type="text" name="couple_id_proof" required placeholder="वर व वधूचे ओळखपत्र तपशील">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>विवाह दिनांक *</label>
+                                                <input type="date" name="marriage_date" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>विवाह ठिकाण *</label>
+                                                <input type="text" name="marriage_place" required placeholder="विवाह संपन्न झाल्याचे ठिकाण">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मोबाईल क्रमांक *</label>
+                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>सध्याचा पत्ता / प्रभाग क्र. *</label>
+                                                <input type="text" name="address" required placeholder="मु. तल्हारी / झळकवाडी">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>साक्षीदारांची नावे व ओळखपत्र तपशील *</label>
+                                                <input type="text" name="witnesses_info" required placeholder="साक्षीदार १ व २ यांची नावे व ओळखपत्र">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>विवाह पुरावा / कागदपत्रांचा तपशील (उदा. लग्नपत्रिका, वय/रहिवासी पुरावा, फोटो)</label>
+                                            <input type="text" name="marriage_proof_docs" required placeholder="कोणते पुरावे सोबत आहेत ते नमूद करा">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>आवश्यक कागदपत्र / लग्नपत्रिका / ओळखपत्र फाइल (ऐच्छिक)</label>
+                                            <input type="file" name="marriage_files" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>इतर तपशील / शेरा</label>
+                                            <textarea name="remarks" rows="2" placeholder="विवाह नोंदणीसंदर्भात इतर माहिती असल्यास लिहा..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+
+                            <!-- 3. Namuna No. 8 Extract -->
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">३. नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)</span>
+                                    <div class="cert-actions">
+                                        <a href="namuna no.8.pdf" target="_blank" download="namuna no.8.pdf" class="cert-pdf-btn">📄 नमुना PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-namuna8', this)">📝 ऑनलाइन अर्ज करा</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-namuna8" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar">
+                                        <strong>नमुना नंबर ८ चा उतारा — ऑनलाइन अर्ज</strong>
+                                        <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-namuna8')">✕ बंद करा</button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
+                                        <strong>नमुना नं. ८ साठी आवश्यक माहिती:</strong> संबंधित व्यक्तीने <strong>ओळखपत्रासोबत मालमत्ता क्रमांक</strong> नमूद करणे आवश्यक आहे; तसेच प्रभाग क्रमांक, मोबाईल नंबर व उताऱ्याचे कारण भरावे.
+                                    </p>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'नमुना नंबर ८ चा उतारा')">
+                                        <input type="hidden" name="certificate_type" value="नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - नमुना नंबर ८ उतारा">
+                                        <input type="hidden" name="_captcha" value="false">
+
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group">
+                                                <label>मालमत्ता धारकाचे पूर्ण नाव *</label>
+                                                <input type="text" name="owner_name" required placeholder="मालकाचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>अर्जदाराचे नाव (वेगळे असल्यास)</label>
+                                                <input type="text" name="applicant_name" placeholder="अर्जदाराचे नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मालमत्ता / घर क्रमांक *</label>
+                                                <input type="text" name="property_no" required placeholder="उदा. घर क्र. १२५ / मिळकत क्र.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>ओळखपत्र प्रकार व क्रमांक *</label>
+                                                <input type="text" name="id_proof_with_property" required placeholder="उदा. आधार / मतदान कार्ड क्र.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मोबाईल क्रमांक *</label>
+                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>प्रभाग / वॉर्ड क्रमांक *</label>
+                                                <select name="ward_no" required>
+                                                    <option value="प्रभाग ०१">प्रभाग ०१</option>
+                                                    <option value="प्रभाग ०२">प्रभाग ०२</option>
+                                                    <option value="प्रभाग ०३">प्रभाग ०३</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>उताऱ्याचे कारण *</label>
+                                                <input type="text" name="purpose" required placeholder="उदा. घरकुल / बँक कर्ज / फेरफार">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>ओळखपत्र फाइल जोडा (ऐच्छिक — आधार / मतदान / पॅन)</label>
+                                            <input type="file" name="id_proof_file" accept=".pdf,.jpg,.jpeg,.png">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>इतर माहिती / कर भरणा तपशील</label>
+                                            <textarea name="remarks" rows="2" placeholder="मागील घरपट्टी पावती क्रमांक किंवा इतर तपशील..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+
+                            <!-- 4. BPL Certificate -->
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">४. दारिद्र्यरेषेखालील (BPL) दाखला</span>
+                                    <div class="cert-actions">
+                                        <a href="bplform.pdf" target="_blank" download="bpl-certificate-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-bpl', this)">📝 ऑनलाइन अर्ज करा</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-bpl" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar">
+                                        <strong>दारिद्र्यरेषेखालील (BPL) दाखला — ऑनलाइन अर्ज</strong>
+                                        <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-bpl')">✕ बंद करा</button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
+                                        <strong>BPL दाखल्यासाठी आवश्यक माहिती:</strong> कुटुंब प्रमुखाचे/अर्जदाराचे नाव, BPL यादी/सर्व्हे क्रमांक, रेशन कार्ड क्रमांक, ओळखपत्र क्रमांक आणि दाखल्याचे कारण नमूद करणे आवश्यक आहे.
+                                    </p>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'दारिद्र्यरेषेखालील (BPL) दाखला')">
+                                        <input type="hidden" name="certificate_type" value="दारिद्र्यरेषेखालील (BPL) दाखला">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - BPL दाखला">
+                                        <input type="hidden" name="_captcha" value="false">
+
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group">
+                                                <label>कुटुंब प्रमुखाचे / अर्जदाराचे पूर्ण नाव *</label>
+                                                <input type="text" name="applicant_name" required placeholder="अर्जदाराचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मोबाईल क्रमांक *</label>
+                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>BPL सर्व्हे क्रमांक / यादी क्र. *</label>
+                                                <input type="text" name="bpl_number" required placeholder="BPL यादी क्रमांक">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>रेशन कार्ड क्रमांक *</label>
+                                                <input type="text" name="ration_card" required placeholder="पिवळे / केशरी रेशन कार्ड क्र.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>ओळखपत्र क्रमांक (आधार / मतदान कार्ड) *</label>
+                                                <input type="text" name="bpl_id_proof" required placeholder="ओळखपत्र तपशील">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>प्रभाग / वॉर्ड क्रमांक *</label>
+                                                <select name="ward_no" required>
+                                                    <option value="प्रभाग ०१">प्रभाग ०१</option>
+                                                    <option value="प्रभाग ०२">प्रभाग ०२</option>
+                                                    <option value="प्रभाग ०३">प्रभाग ०३</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>दाखल्याचे कारण *</label>
+                                                <input type="text" name="purpose" required placeholder="उदा. शासकीय योजना / शिष्यवृत्ती">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>रेशन कार्ड / BPL / ओळखपत्र फाइल (ऐच्छिक)</label>
+                                            <input type="file" name="bpl_files" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>इतर तपशील</label>
+                                            <textarea name="remarks" rows="2" placeholder="गावाचे नाव (तल्हारी / झळकवाडी) व इतर आवश्यक माहिती..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+
+                            <!-- Other PDF Forms -->
+                            <li class="cert-item" style="border-left-color: var(--muted-text);">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">५. रहिवासी दाखला व ना-हरकत प्रमाणपत्र (NOC)</span>
+                                    <div class="cert-actions">
+                                        <a href="residencenocform.pdf" target="_blank" download="residence-noc-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="cert-item" style="border-left-color: var(--muted-text);">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">६. माहितीचा अधिकार (RTI) अर्ज</span>
+                                    <div class="cert-actions">
+                                        <a href="rti.pdf" target="_blank" download="rti-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                    </div>
+                                </div>
+                            </li>
                         </ul>
                     </div>
+
                     <div>
                         <h4>महत्त्वाचे शासकीय पोर्टल्स</h4>
                         <ul style="margin-top: 8px;">
@@ -2274,7 +2735,7 @@
                     <div class="token-status" id="displayTokenEmailStatus"></div>
 
                     <div class="token-actions">
-                        <button type="button" class="btn" onclick="printTokenReceipt()">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
+                        <button type="button" class="btn" onclick="printTokenReceipt('tokenSummaryCard')">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
                         <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">💾 पावती डाउनलोड करा (.TXT)</button>
                     </div>
                 </div>
@@ -2351,6 +2812,7 @@
         let currentLang = 'mr';
         const GRIEVANCE_EMAIL = 'tallasigp@gmail.com';
         let lastReceiptData = null;
+        const certReceiptStore = {};
 
         const OFFICIAL_STORAGE_PREFIX = 'gp_talhari_official_photo_';
         const OFFICIAL_ROLES = [
@@ -2417,6 +2879,172 @@
             if (btnEl) {
                 btnEl.classList.add('active');
             }
+        }
+
+        function toggleCertForm(boxId, btnEl) {
+            const targetBox = document.getElementById(boxId);
+            if (!targetBox) return;
+
+            const isAlreadyOpen = targetBox.classList.contains('open');
+
+            document.querySelectorAll('.cert-inline-form-box').forEach(box => {
+                box.classList.remove('open');
+            });
+
+            if (!isAlreadyOpen) {
+                targetBox.classList.add('open');
+                targetBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function closeCertForm(boxId) {
+            const targetBox = document.getElementById(boxId);
+            if (targetBox) {
+                targetBox.classList.remove('open');
+            }
+        }
+
+        function generateCertTokenId() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return `GPTL-CERT-${yyyy}${mm}${dd}-${rand}`;
+        }
+
+        function downloadCertReceipt(tokenId) {
+            const data = certReceiptStore[tokenId];
+            if (!data) return;
+
+            const lines = [
+                '============================================================',
+                'ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३',
+                'ऑनलाइन प्रमाणपत्र / दाखला अर्ज पावती',
+                '============================================================',
+                `अर्ज टोकन क्रमांक (Token ID) : ${data.tokenId}`,
+                `अर्ज दिनांक व वेळ           : ${data.time}`,
+                `प्रमाणपत्राचा प्रकार         : ${data.certType}`,
+                ...data.fields.map(f => `${f.label} : ${f.value}`),
+                `प्राप्तकर्ता कार्यालय ई-मेल : ${GRIEVANCE_EMAIL}`,
+                '============================================================'
+            ];
+
+            const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${data.tokenId}-Arj-Pavti.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        async function submitInlineCertForm(event, certTitle) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('.cert-submit-btn');
+            const receiptSlot = form.querySelector('.cert-receipt-slot');
+            const tokenInput = form.querySelector('.cert-token-input');
+            const subjectInput = form.querySelector('.cert-subject-input');
+
+            const tokenId = generateCertTokenId();
+            const nowText = new Date().toLocaleString('mr-IN', {
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            });
+
+            if (tokenInput) tokenInput.value = tokenId;
+            if (subjectInput) subjectInput.value = `[${tokenId}] [तल्हारी दाखला अर्ज] ${certTitle}`;
+
+            const collectedFields = [];
+            form.querySelectorAll('.form-group').forEach(group => {
+                const labelEl = group.querySelector('label');
+                const inputEl = group.querySelector('input:not([type="file"]), select, textarea');
+                if (labelEl && inputEl && inputEl.value.trim()) {
+                    collectedFields.push({
+                        label: labelEl.textContent.replace('*', '').trim(),
+                        value: inputEl.value.trim()
+                    });
+                }
+            });
+
+            form.querySelectorAll('input[type="file"]').forEach(fileInput => {
+                const labelEl = fileInput.closest('.form-group')?.querySelector('label');
+                if (fileInput.files && fileInput.files.length > 0) {
+                    const fileNames = Array.from(fileInput.files).map(f => f.name).join(', ');
+                    collectedFields.push({
+                        label: (labelEl ? labelEl.textContent.replace('*', '').trim() : 'जोडलेली फाइल'),
+                        value: fileNames
+                    });
+                }
+            });
+
+            certReceiptStore[tokenId] = {
+                tokenId,
+                time: nowText,
+                certType: certTitle,
+                fields: collectedFields
+            };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'अर्ज सबमिट होत आहे...';
+            }
+
+            let statusMsg = '';
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                const result = await response.json();
+
+                if (response.ok && (result.success === 'true' || result.success === true)) {
+                    statusMsg = `तुमचा ऑनलाइन अर्ज यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ग्रामपंचायत ई-मेलवर पाठवला आहे. कृपया संदर्भ क्रमांकासाठी हा Token ID जतन करा.`;
+                    form.reset();
+                } else {
+                    statusMsg = `अर्ज नोंदवला आहे; ई-मेल कन्फर्मेशनसाठी ${GRIEVANCE_EMAIL} तपासा.`;
+                }
+            } catch (err) {
+                statusMsg = `नेटवर्क तपासणी आवश्यक: ${GRIEVANCE_EMAIL} वर अर्ज पाठवताना अडचण आल्यास पुन्हा प्रयत्न करा.`;
+            } finally {
+                if (receiptSlot) {
+                    const receiptId = `cert-receipt-${tokenId}`;
+                    const rowsHtml = collectedFields.map(f =>
+                        `<div class="token-row"><strong>${f.label}:</strong> ${f.value}</div>`
+                    ).join('');
+
+                    receiptSlot.innerHTML = `
+                        <div id="${receiptId}" class="token-receipt">
+                            <div class="token-header">
+                                <strong>✅ ऑनलाइन दाखला अर्ज पावती</strong>
+                                <span class="token-badge">टोकन: ${tokenId}</span>
+                            </div>
+                            <div class="token-row"><strong>ग्रामपंचायत:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</div>
+                            <div class="token-row"><strong>प्रमाणपत्राचा प्रकार:</strong> ${certTitle}</div>
+                            <div class="token-row"><strong>नोंदणी दिनांक व वेळ:</strong> ${nowText}</div>
+                            ${rowsHtml}
+                            <div class="token-status">${statusMsg}</div>
+                            <div class="token-actions">
+                                <button type="button" class="btn" onclick="printTokenReceipt('${receiptId}')">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
+                                <button type="button" class="btn btn-accent" onclick="downloadCertReceipt('${tokenId}')">💾 पावती डाउनलोड करा (.TXT)</button>
+                            </div>
+                        </div>
+                    `;
+                    receiptSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '✅ ऑनलाइन अर्ज सबमिट करा';
+                }
+            }
+
+            return false;
         }
 
         function replaceVideoWithFallbackImage(mediaBox, item, index) {
@@ -2660,14 +3288,20 @@
             return `GPTL-${yyyy}${mm}${dd}-${rand}`;
         }
 
-        function printTokenReceipt() {
-            const summaryCard = document.getElementById('tokenSummaryCard');
+        function printTokenReceipt(targetId) {
+            const summaryCard = document.getElementById(targetId || 'tokenSummaryCard');
             if (!summaryCard || summaryCard.style.display === 'none') return;
 
+            document.querySelectorAll('.printing-active-receipt').forEach(el => {
+                el.classList.remove('printing-active-receipt');
+            });
+
+            summaryCard.classList.add('printing-active-receipt');
             document.body.classList.add('printing-token');
             window.print();
             setTimeout(() => {
                 document.body.classList.remove('printing-token');
+                summaryCard.classList.remove('printing-active-receipt');
             }, 300);
         }
 
