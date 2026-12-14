@@ -163,13 +163,13 @@
             border-bottom: 4px solid var(--secondary);
             box-shadow: var(--shadow-sm);
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 16px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
             flex: 0 1 auto;
         }
 
@@ -213,7 +213,7 @@
 
         .brand-text h1 {
             color: var(--primary);
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             font-weight: 800;
             line-height: 1.25;
             letter-spacing: -0.2px;
@@ -221,7 +221,7 @@
 
         .brand-text p {
             color: var(--muted-text);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
         }
 
@@ -239,7 +239,7 @@
 
         /* पूर्ण पट्टीच्या मधोमध (Center) फक्त लोगो इमेज */
         .header-center-logo {
-            flex: 1 1 200px;
+            flex: 0 1 120px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -247,8 +247,8 @@
         }
 
         .samruddha-logo-img {
-            width: 135px;
-            height: 135px;
+            width: 112px;
+            height: 112px;
             object-fit: contain;
             display: block;
             background: transparent;
@@ -263,8 +263,8 @@
 
         .header-leaders {
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: stretch;
+            gap: 8px;
             flex-wrap: wrap;
             justify-content: center;
             flex: 0 1 auto;
@@ -278,8 +278,8 @@
             background: linear-gradient(180deg, #ffffff, #f1f5f9);
             border: 1px solid #cbd5e1;
             border-radius: 10px;
-            padding: 7px 9px;
-            width: 114px;
+            padding: 6px 7px;
+            width: 102px;
             box-shadow: var(--shadow-sm);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -290,8 +290,8 @@
         }
 
         .top-leader-box img {
-            width: 66px;
-            height: 76px;
+            width: 58px;
+            height: 68px;
             object-fit: cover;
             border-radius: 7px;
             border: 2px solid var(--primary);
@@ -300,20 +300,20 @@
         }
 
         .top-leader-title {
-            font-size: 0.73rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: var(--primary);
             line-height: 1.2;
         }
 
         .top-leader-sub {
-            font-size: 0.66rem;
+            font-size: 0.63rem;
             color: var(--muted-text);
             line-height: 1.15;
-            margin-top: 1px;
+            margin-top: 2px;
         }
 
-        @media(max-width: 900px) {
+        @media(max-width: 1100px) {
             header {
                 justify-content: center;
                 text-align: center;
@@ -335,16 +335,16 @@
 
         @media(max-width: 768px) {
             .samruddha-logo-img {
-                width: 108px;
-                height: 108px;
+                width: 96px;
+                height: 96px;
             }
             .top-leader-box {
-                width: 98px;
+                width: 92px;
                 padding: 5px;
             }
             .top-leader-box img {
-                width: 56px;
-                height: 64px;
+                width: 52px;
+                height: 60px;
             }
         }
 
@@ -1296,11 +1296,25 @@
                 <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
             </div>
             <div class="top-leader-box">
+                <img src="dycm2.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
                 <img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                 <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
                 <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
                 <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
                 <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="mos_gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. राज्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Minister of State</div>
+                <div class="top-leader-sub lang-mr">ग्रामविकास विभाग</div>
+                <div class="top-leader-sub lang-en hidden">Rural Dev. Dept.</div>
             </div>
         </div>
     </header>
