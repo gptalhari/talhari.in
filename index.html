@@ -890,6 +890,31 @@
             font-size: 0.95rem;
         }
 
+        .scheme-links-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+        }
+
+        .scheme-action-link {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 7px;
+            color: #ffffff;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .scheme-action-link:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
         .progress-item {
             margin-bottom: 16px;
         }
@@ -1823,7 +1848,10 @@
                     <ul>
                         <li>
                             <strong>प्रधानमंत्री आवास योजना (PMAY) घरकुल योजना:</strong> ३६८ लाभार्थी.
-                            <a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a>
+                            <div class="scheme-links-row">
+                                <a href="https://pmayg.dord.gov.in/netiay/advancesearch.aspx" target="_blank" rel="noopener noreferrer" class="scheme-action-link" style="background-color: #1e3a8a;">🔍 लाभार्थी यादी / नाव शोधा (PMAY-G Search)</a>
+                                <a href="https://report.pmayg.dord.gov.in/netiay/PhysicalProgressReport/PhysicalProgresReport_SPPMAYG.aspx" target="_blank" rel="noopener noreferrer" class="scheme-action-link" style="background-color: #0f766e;">📊 भौतिक प्रगती अहवाल (Physical Progress Report)</a>
+                            </div>
                         </li>
                         <li><strong>रमाई आवास योजना:</strong> ०८ लाभार्थी.</li>
                         <li><strong>शबरी आवास योजना:</strong> ३२ लाभार्थी.</li>
