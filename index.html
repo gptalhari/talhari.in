@@ -66,7 +66,7 @@
         .top-bar {
             background: linear-gradient(90deg, #06283d, #0a3d62);
             color: var(--white);
-            padding: 9px 5%;
+            padding: 9px 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -147,7 +147,7 @@
             background-color: #fffbeb;
             border-bottom: 1px solid #fde68a;
             color: #92400e;
-            padding: 7px 5%;
+            padding: 7px 4%;
             font-size: 0.88rem;
             font-weight: 600;
             display: none;
@@ -156,21 +156,21 @@
         /* Header Branding + Center Logo + Top Leader Strip */
         header {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            padding: 14px 5%;
+            padding: 12px 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-bottom: 4px solid var(--secondary);
             box-shadow: var(--shadow-sm);
-            flex-wrap: wrap;
-            gap: 16px;
+            flex-wrap: nowrap;
+            gap: 12px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 14px;
-            flex: 0 1 auto;
+            gap: 12px;
+            flex: 0 0 auto;
         }
 
         .emblem-column {
@@ -178,18 +178,18 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 3px;
             flex-shrink: 0;
             background: linear-gradient(180deg, #ffffff, #f8fafc);
-            padding: 6px 10px;
+            padding: 5px 8px;
             border-radius: 10px;
             border: 1px solid #e2e8f0;
             box-shadow: var(--shadow-sm);
         }
 
         .ashoka-emblem-svg {
-            width: 58px;
-            height: 68px;
+            width: 50px;
+            height: 58px;
             object-fit: contain;
             display: block;
             border-radius: 6px;
@@ -204,51 +204,51 @@
             justify-content: center;
             font-weight: 800;
             text-align: center;
-            font-size: 0.8rem;
-            padding: 0 4px;
+            font-size: 0.72rem;
+            padding: 0 2px;
             box-shadow: none;
             border: none;
-            line-height: 1.2;
+            line-height: 1.15;
         }
 
         .brand-text h1 {
             color: var(--primary);
-            font-size: 1.55rem;
+            font-size: 1.4rem;
             font-weight: 800;
-            line-height: 1.25;
+            line-height: 1.2;
             letter-spacing: -0.2px;
         }
 
         .brand-text p {
             color: var(--muted-text);
-            font-size: 0.88rem;
+            font-size: 0.8rem;
             font-weight: 600;
         }
 
         .abhiyan-tag {
             display: inline-block;
-            margin-top: 5px;
+            margin-top: 4px;
             background: linear-gradient(135deg, #fff7ed, #ffedd5);
             border: 1px solid #fdba74;
             color: #b45309;
-            padding: 2px 12px;
+            padding: 2px 10px;
             border-radius: 20px;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 700;
         }
 
         /* पूर्ण पट्टीच्या मधोमध (Center) फक्त लोगो इमेज */
         .header-center-logo {
-            flex: 0 1 120px;
+            flex: 0 0 auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto;
+            padding: 0 4px;
         }
 
         .samruddha-logo-img {
-            width: 112px;
-            height: 112px;
+            width: 88px;
+            height: 88px;
             object-fit: contain;
             display: block;
             background: transparent;
@@ -264,22 +264,24 @@
         .header-leaders {
             display: flex;
             align-items: stretch;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
-            flex: 0 1 auto;
+            gap: 6px;
+            flex-wrap: nowrap;
+            justify-content: flex-end;
+            flex: 0 0 auto;
         }
 
         .top-leader-box {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: space-between;
             text-align: center;
             background: linear-gradient(180deg, #ffffff, #f1f5f9);
             border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 6px 7px;
-            width: 102px;
+            border-radius: 9px;
+            padding: 5px 5px;
+            width: 86px;
+            min-height: 106px;
             box-shadow: var(--shadow-sm);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -290,67 +292,72 @@
         }
 
         .top-leader-box img {
-            width: 58px;
-            height: 68px;
+            width: 50px;
+            height: 58px;
             object-fit: cover;
-            border-radius: 7px;
+            border-radius: 6px;
             border: 2px solid var(--primary);
             background-color: #e2e8f0;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .top-leader-title {
-            font-size: 0.7rem;
+            font-size: 0.64rem;
             font-weight: 700;
             color: var(--primary);
-            line-height: 1.2;
+            line-height: 1.15;
         }
 
         .top-leader-sub {
-            font-size: 0.63rem;
+            font-size: 0.58rem;
             color: var(--muted-text);
-            line-height: 1.15;
-            margin-top: 2px;
+            line-height: 1.1;
+            margin-top: 1px;
         }
 
-        @media(max-width: 1100px) {
+        @media(max-width: 1180px) {
             header {
+                flex-wrap: wrap;
                 justify-content: center;
                 text-align: center;
             }
             .brand {
-                flex-direction: column;
-                width: 100%;
+                flex: 1 1 auto;
                 justify-content: center;
             }
             .header-center-logo {
-                width: 100%;
-                justify-content: center;
+                flex: 0 1 auto;
             }
             .header-leaders {
                 width: 100%;
+                flex-wrap: wrap;
                 justify-content: center;
             }
         }
 
         @media(max-width: 768px) {
+            .brand {
+                flex-direction: column;
+                width: 100%;
+            }
             .samruddha-logo-img {
-                width: 96px;
-                height: 96px;
+                width: 82px;
+                height: 82px;
             }
             .top-leader-box {
-                width: 92px;
-                padding: 5px;
+                width: 84px;
+                min-height: 102px;
+                padding: 4px;
             }
             .top-leader-box img {
-                width: 52px;
-                height: 60px;
+                width: 48px;
+                height: 56px;
             }
         }
 
         /* Navigation */
         nav {
-            background: rgba(10, 61, 98, 0.96);
+            background: rgba(10, 61, 98, 0.97);
             backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
@@ -363,16 +370,20 @@
             list-style: none;
             display: flex;
             flex-wrap: wrap;
-            padding: 0 5%;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2.5%;
+            gap: 0;
         }
 
         nav ul li a {
             display: block;
             color: var(--white);
             text-decoration: none;
-            padding: 12px 13px;
-            font-size: 0.88rem;
+            padding: 11px 8px;
+            font-size: 0.8rem;
             font-weight: 600;
+            white-space: nowrap;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -384,7 +395,7 @@
         /* News Ticker */
         .ticker-wrap {
             background: linear-gradient(90deg, #e2e8f0, #f1f5f9);
-            padding: 8px 5%;
+            padding: 8px 4%;
             display: flex;
             align-items: center;
             border-bottom: 1px solid var(--border);
@@ -412,10 +423,10 @@
         .hero {
             position: relative;
             background:
-                linear-gradient(125deg, rgba(10, 61, 98, 0.92), rgba(15, 61, 34, 0.88), rgba(27, 138, 75, 0.82)),
+                linear-gradient(125deg, rgba(6, 36, 59, 0.94), rgba(11, 46, 26, 0.92), rgba(16, 86, 46, 0.88)),
                 url('badge.jpeg') center/cover no-repeat;
             color: var(--white);
-            padding: 50px 5%;
+            padding: 48px 4% 58px;
             border-bottom: 4px solid var(--gold);
             overflow: hidden;
         }
@@ -424,7 +435,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 80% 20%, rgba(250, 204, 21, 0.14), transparent 45%);
+            background: radial-gradient(circle at 80% 20%, rgba(250, 204, 21, 0.12), transparent 45%);
             pointer-events: none;
         }
 
@@ -444,32 +455,43 @@
                 grid-template-columns: 1fr;
                 text-align: center;
             }
+            .hero-cta-row {
+                justify-content: center;
+            }
         }
 
         .hero h2 {
-            font-size: 2.1rem;
+            font-size: 2.05rem;
             font-weight: 800;
             margin-bottom: 12px;
             line-height: 1.3;
-            text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+            text-shadow: 0 2px 12px rgba(0,0,0,0.35);
         }
 
         .hero p {
-            font-size: 1.05rem;
+            font-size: 1.03rem;
             margin-bottom: 18px;
             color: #f0fdf4;
         }
 
         .suvichar-box {
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(15, 23, 42, 0.45);
             backdrop-filter: blur(8px);
             display: inline-block;
             padding: 11px 22px;
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.35);
             font-size: 0.95rem;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 6px;
         }
 
         .gp-hero-card {
@@ -503,7 +525,7 @@
         .container {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 32px 5%;
+            padding: 32px 4%;
         }
 
         .section-title {
@@ -1173,7 +1195,7 @@
         footer {
             background: linear-gradient(180deg, #0f172a 0%, #070d19 100%);
             color: #cbd5e1;
-            padding: 42px 5% 22px;
+            padding: 42px 4% 22px;
             margin-top: 44px;
             border-top: 4px solid var(--secondary);
         }
@@ -1267,7 +1289,7 @@
             </div>
             <div class="brand-text">
                 <h1 class="lang-mr">ग्रामपंचायत तल्हारी</h1>
-                <h1 class="lang-en hidden">Gram Panchayat Tallari</h1>
+                <h1 class="lang-en hidden">Gram Panchayat Talhari</h1>
                 <p class="lang-mr">ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३ (जनगणना कोड: ५४४३६४)</p>
                 <p class="lang-en hidden">Tal. Kinwat, Dist. Nanded, Maharashtra - 431803 (Census Code: 544364)</p>
                 <span class="abhiyan-tag lang-mr">मुख्यमंत्री समृद्ध पंचायतराज अभियान</span>
@@ -1296,7 +1318,7 @@
                 <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
             </div>
             <div class="top-leader-box">
-                <img src="sunetra.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <img src="dycm2.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
                 <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
                 <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
                 <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
@@ -1304,14 +1326,14 @@
             </div>
             <div class="top-leader-box">
                 <img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                <div class="top-leader-title lang-mr">मा.मंत्री ग्रामविकास विभाग </div>
+                <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
                 <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
                 <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
                 <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
             </div>
             <div class="top-leader-box">
-                <img src="mantri.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                <div class="top-leader-title lang-mr">मा.राज्यमंत्री ग्रामविकास विभाग</div>
+                <img src="mos_gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. राज्यमंत्री</div>
                 <div class="top-leader-title lang-en hidden">Hon. Minister of State</div>
                 <div class="top-leader-sub lang-mr">ग्रामविकास विभाग</div>
                 <div class="top-leader-sub lang-en hidden">Rural Dev. Dept.</div>
@@ -1324,16 +1346,16 @@
         <ul>
             <li><a href="#home" class="lang-mr">मुख्यपृष्ठ</a><a href="#home" class="lang-en hidden">Home</a></li>
             <li><a href="#about" class="lang-mr">ग्रामपंचायतीबद्दल</a><a href="#about" class="lang-en hidden">About GP</a></li>
-            <li><a href="#gallery" class="lang-mr">छायाचित्रे व व्हिडिओ</a><a href="#gallery" class="lang-en hidden">Photo & Video Gallery</a></li>
-            <li><a href="#dashboard" class="lang-mr">प्रगती डॅशबोर्ड</a><a href="#dashboard" class="lang-en hidden">Progress Dashboard</a></li>
+            <li><a href="#gallery" class="lang-mr">छायाचित्रे व व्हिडिओ</a><a href="#gallery" class="lang-en hidden">Gallery</a></li>
+            <li><a href="#dashboard" class="lang-mr">प्रगती डॅशबोर्ड</a><a href="#dashboard" class="lang-en hidden">Dashboard</a></li>
             <li><a href="#projects" class="lang-mr">विकास कामे</a><a href="#projects" class="lang-en hidden">Projects</a></li>
             <li><a href="#schemes" class="lang-mr">योजना व लाभार्थी</a><a href="#schemes" class="lang-en hidden">Schemes</a></li>
             <li><a href="#notices" class="lang-mr">ग्रामसभा व सूचना</a><a href="#notices" class="lang-en hidden">Notices</a></li>
-            <li><a href="#finance" class="lang-mr">अर्थसंकल्प व पारदर्शकता</a><a href="#finance" class="lang-en hidden">Budget & Finance</a></li>
+            <li><a href="#finance" class="lang-mr">अर्थसंकल्प व पारदर्शकता</a><a href="#finance" class="lang-en hidden">Finance</a></li>
             <li><a href="#rti-4-1-b" class="rti-trigger lang-mr">RTI ४(१)(ख)</a><a href="#rti-4-1-b" class="rti-trigger lang-en hidden">RTI 4(1)(b)</a></li>
-            <li><a href="#services" class="lang-mr">नागरिक सेवा</a><a href="#services" class="lang-en hidden">Citizen Services</a></li>
-            <li><a href="#environment" class="lang-mr">पर्यावरण व कृषी</a><a href="#environment" class="lang-en hidden">Environment & Agri</a></li>
-            <li><a href="#grievance" class="lang-mr">तक्रार व संपर्क</a><a href="#grievance" class="lang-en hidden">Grievance & Contact</a></li>
+            <li><a href="#services" class="lang-mr">नागरिक सेवा</a><a href="#services" class="lang-en hidden">Services</a></li>
+            <li><a href="#environment" class="lang-mr">पर्यावरण व कृषी</a><a href="#environment" class="lang-en hidden">Env & Agri</a></li>
+            <li><a href="#grievance" class="lang-mr">तक्रार व संपर्क</a><a href="#grievance" class="lang-en hidden">Contact</a></li>
         </ul>
     </nav>
 
@@ -1343,7 +1365,7 @@
         <span class="ticker-title lang-en hidden">Latest Alerts</span>
         <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
             <span class="lang-mr">• मुख्यमंत्री समृद्ध पंचायतराज अभियानांतर्गत ग्रामपंचायत तल्हारी डिजिटल उपक्रम • तल्हारी ग्रामपंचायतीमध्ये तल्हारी व झळकवाडी गावांचा समावेश • कार्यालयीन वेळ: सकाळी ९:४५ ते सायं. ५:४५ • घरपट्टी व पाणीपट्टी वेळेवर भरून गावाच्या विकासात सहकार्य करावे • जन्म-मृत्यू व विवाह नोंदणीसाठी ऑनलाइन अर्ज सुविधा उपलब्ध.</span>
-            <span class="lang-en hidden">• Gram Panchayat Tallari Digital Initiative under Mukhyamantri Samruddha Panchayat Raj Abhiyan • Tallari Gram Panchayat includes Tallari and Jhalkawadi • Office Hours: 9:45 AM to 5:45 PM • Pay Property & Water Tax on time to support village development • Online certificates via Aaple Sarkar.</span>
+            <span class="lang-en hidden">• Gram Panchayat Talhari Digital Initiative under Mukhyamantri Samruddha Panchayat Raj Abhiyan • Talhari Gram Panchayat includes Talhari and Jhalkawadi • Office Hours: 9:45 AM to 5:45 PM • Pay Property & Water Tax on time to support village development • Online certificates via Aaple Sarkar.</span>
         </marquee>
     </div>
 
@@ -1352,7 +1374,7 @@
         <div class="hero-inner">
             <div>
                 <h2 class="lang-mr">ग्रामपंचायत तल्हारी मध्ये आपले सहर्ष स्वागत आहे!</h2>
-                <h2 class="lang-en hidden">Welcome to Gram Panchayat Tallari!</h2>
+                <h2 class="lang-en hidden">Welcome to Gram Panchayat Talhari!</h2>
                 <p class="lang-mr">"स्मार्ट व्हिलेज, एम्पावर्ड पीपल" — पारदर्शक कारभार, शाश्वत विकास आणि लोकसहभागातून समृद्ध गावाची निर्मिती.</p>
                 <p class="lang-en hidden">"Smart Village, Empowered People" — Building a prosperous village through transparent governance, sustainable development, and citizen participation.</p>
                 <div class="suvichar-box">
@@ -1360,8 +1382,8 @@
                     <span class="lang-mr">"स्वच्छ गाव, सुंदर गाव — हीच आपल्या प्रगतीची खरी ओळख."</span>
                     <span class="lang-en hidden">"Clean Village, Beautiful Village — The true identity of our progress."</span>
                 </div>
-                <div>
-                    <a href="#gallery" class="btn" style="background: #ffffff; color: var(--green-dark); margin-right: 8px;">
+                <div class="hero-cta-row">
+                    <a href="#gallery" class="btn" style="background: #ffffff; color: var(--green-dark);">
                         🖼️ <span class="lang-mr">छायाचित्रे व व्हिडिओ पहा</span><span class="lang-en hidden">View Photo & Video Gallery</span>
                     </a>
                     <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">
@@ -1373,7 +1395,7 @@
             <div class="gp-hero-card">
                 <img src="grampanchayat.jpeg" alt="" onerror="this.onerror=null;this.src='CC ROAD.jpeg';">
                 <div class="gp-hero-caption lang-mr">ग्रामपंचायत तल्हारी (ता. किनवट, जि. नांदेड - ४३१८०३)</div>
-                <div class="gp-hero-caption lang-en hidden">Tallari Surroundings (Tal. Kinwat, Dist. Nanded - 431803)</div>
+                <div class="gp-hero-caption lang-en hidden">Talhari Surroundings (Tal. Kinwat, Dist. Nanded - 431803)</div>
             </div>
         </div>
     </section>
@@ -1434,7 +1456,7 @@
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
                 <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
-                    🖼️ तल्हारी  गाव छायाचित्रे व व्हिडिओ गॅलरी
+                    🖼️ तल्हारी गाव छायाचित्रे व व्हिडिओ गॅलरी
                 </h3>
                 <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
                     🖼️ Talhari Photos & Videos Gallery
@@ -1502,10 +1524,10 @@
                 <div class="card">
                     <h3 class="lang-mr">गावाची ओळख, इतिहास व भूगोल</h3>
                     <h3 class="lang-en hidden">Village Profile, History & Geography</h3>
-                    <p class="lang-mr"><strong>तल्हारी </strong> हे महाराष्ट्र राज्यातील नांदेड जिल्ह्यातील किनवट तालुक्यात वसलेले एक ग्रामीण महसुली गाव आहे. गावाचा पिनकोड <strong>४३१८०३</strong> असून जनगणना कोड <strong>५४४३६४</strong> आहे. तल्लारी ग्रामपंचायतीमध्ये <strong>तल्लारी</strong> व <strong>झळकवाडी</strong> या गावांचा समावेश आहे.</p>
-                    <p class="lang-en hidden"><strong>Tallari</strong> is a rural revenue village in Kinwat taluka of Nanded district, Maharashtra, with pincode <strong>431803</strong> and census code <strong>544364</strong>. Tallari Gram Panchayat comprises <strong>Tallari</strong> and <strong>Jhalkawadi</strong>.</p>
+                    <p class="lang-mr"><strong>तल्हारी</strong> हे महाराष्ट्र राज्यातील नांदेड जिल्ह्यातील किनवट तालुक्यात वसलेले एक ग्रामीण महसुली गाव आहे. गावाचा पिनकोड <strong>४३१८०३</strong> असून जनगणना कोड <strong>५४४३६४</strong> आहे. तल्हारी ग्रामपंचायतीमध्ये <strong>तल्हारी</strong> व <strong>झळकवाडी</strong> या गावांचा समावेश आहे.</p>
+                    <p class="lang-en hidden"><strong>Talhari</strong> is a rural revenue village in Kinwat taluka of Nanded district, Maharashtra, with pincode <strong>431803</strong> and census code <strong>544364</strong>. Talhari Gram Panchayat comprises <strong>Talhari</strong> and <strong>Jhalkawadi</strong>.</p>
                     <br>
-                    <p class="lang-mr"><strong>थोडक्यात इतिहास:</strong> किनवट तालुक्यातील जुन्या ग्रामीण वस्त्यांपैकी एक असलेले तल्लारी पारंपरिक शेती, पशुपालन व निसर्गाशी निगडित आहे. सामाजिक जीवनात शेती, ग्रामदैवत, सण-उत्सव, रूढी-परंपरा व सामूहिक सहकार्याला महत्त्व आहे. स्थापनेचा नेमका कालखंड, पूर्वीचे नाव किंवा ऐतिहासिक घटनांची अधिकृत लेखी नोंद उपलब्ध नसल्याने त्याबाबत निश्चित दावा करता येत नाही.</p>
+                    <p class="lang-mr"><strong>थोडक्यात इतिहास:</strong> किनवट तालुक्यातील जुन्या ग्रामीण वस्त्यांपैकी एक असलेले तल्हारी पारंपरिक शेती, पशुपालन व निसर्गाशी निगडित आहे. सामाजिक जीवनात शेती, ग्रामदैवत, सण-उत्सव, रूढी-परंपरा व सामूहिक सहकार्याला महत्त्व आहे. स्थापनेचा नेमका कालखंड, पूर्वीचे नाव किंवा ऐतिहासिक घटनांची अधिकृत लेखी नोंद उपलब्ध नसल्याने त्याबाबत निश्चित दावा करता येत नाही.</p>
                     <p class="lang-en hidden"><strong>Brief History:</strong> An old settlement in Kinwat taluka rooted in agriculture, animal husbandry, and nature, valuing village deities, festivals, traditions, and collective cooperation. Exact founding period, former name, or historical events lack official written records.</p>
                     <br>
                     <p class="lang-mr"><strong>भौगोलिक वैशिष्ट्ये:</strong> एकूण क्षेत्रफळ <strong>२०८४.१० हेक्टर (२०.८४ चौ.कि.मी.)</strong> असून <strong>१,६२३ हेक्टर</strong> वनक्षेत्र (२०११ जनगणना) आहे. उन्हाळा उष्ण, पावसाळ्यात पाऊस व हिवाळ्यात थंड हवामान असते.</p>
@@ -1521,12 +1543,12 @@
                     <h3 class="lang-en hidden">Office Bearers, Members & Staff</h3>
                     <ul>
                         <li><strong>सरपंच:</strong> सौ. जयश्री देविदास झळके (मो. ९०२२७२९९८१)</li>
-                        <li><strong>उपसरपंच:</strong> श्री कैलास भावराव ढोले(प्रभाग ०१)</li>
+                        <li><strong>उपसरपंच:</strong> श्री कैलास भावराव ढोले (प्रभाग ०१)</li>
                         <li><strong>ग्रामपंचायत अधिकारी / ग्रामसेवक:</strong> श्री अनिल बिलोलवार (मो. ९४२३१७८४४२)</li>
-                        <li><strong>सदस्य (प्रभाग ०१):</strong> श्री कैलास भावराव ढोले(उपसरपंच)</li>
+                        <li><strong>सदस्य (प्रभाग ०१):</strong> श्री कैलास भावराव ढोले (उपसरपंच)</li>
                         <li><strong>सदस्य (प्रभाग ०२):</strong> श्री गोविंद शंकरगौड रेड्डीवार, सौ. रुक्माबाई लक्ष्मण खोकले, सौ. इंताबाई लक्ष्मण राठोड, श्री विठ्ठल भावराव वानोळे</li>
                         <li><strong>सदस्य (प्रभाग ०३):</strong> सौ. कलाबाई नारायण झळके, श्री मारोती माधव हुरदुके, सौ. सुनिता संतोष राठोड</li>
-                        <li><strong>कर्मचारी व स्थानिक कार्यकर्ते:</strong> संदिप लक्ष्मण राठोड (ऑपरेटर), देविदास लिंबाजी ढोले ( ग्रा.पं.सेवक), वैजनाथ गणेश राठोड ( पा.पु.सेवक), विजय मंगीलाल राठोड (रोजगार सेवक)</li>
+                        <li><strong>कर्मचारी व स्थानिक कार्यकर्ते:</strong> संदिप लक्ष्मण राठोड (ऑपरेटर), देविदास लिंबाजी ढोले (ग्रा.पं. सेवक), वैजनाथ गणेश राठोड (पा.पु. सेवक), विजय मंगीलाल राठोड (रोजगार सेवक)</li>
                         <li><strong>वरिष्ठ कार्यालय:</strong> गटविकास अधिकारी, पंचायत समिती किनवट / मुख्य कार्यकारी अधिकारी, जि.प. नांदेड.</li>
                     </ul>
                 </div>
@@ -1846,7 +1868,7 @@
                                     </th>
                                     <th>
                                         <span class="lang-mr">ग्रामपंचायत तल्हारी चा तपशील</span>
-                                        <span class="lang-en hidden">Gram Panchayat Tallari Details</span>
+                                        <span class="lang-en hidden">Gram Panchayat Talhari Details</span>
                                     </th>
                                 </tr>
                             </thead>
@@ -1855,8 +1877,8 @@
                                     <td><strong>१ / 1</strong></td>
                                     <td><strong class="lang-mr">संस्थेचा तपशील, कार्ये व कर्तव्ये</strong><strong class="lang-en hidden">Particulars of Organisation, Functions & Duties</strong></td>
                                     <td>
-                                        <div class="lang-mr">- <strong>संस्थेचे नाव:</strong> ग्रामपंचायत कार्यालय तल्हारी , ता. किनवट, जि. नांदेड - ४३१८०३ (जनगणना कोड ५४४३६४; समावेश: तल्लारी व झळकवाडी).<br>- <strong>स्थापना व कायदा:</strong> महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ अंतर्गत स्थापित स्थानिक स्वराज्य संस्था.<br>- <strong>मुख्य कार्ये:</strong> गावाचा सर्वांगीण विकास, पाणीपुरवठा, स्वच्छता व दिवाबत्ती व्यवस्था, जन्म-मृत्यू व विवाह नोंदणी, मालमत्ता कर आकारणी व वसुली, तसेच केंद्र व राज्य शासनाच्या विविध विकास योजनांची अंमलबजावणी करणे.</div>
-                                        <div class="lang-en hidden">- <strong>Organisation Name:</strong> Gram Panchayat Office Talhari, Tal. Kinwat, Dist. Nanded - 431803 (Census Code 544364; includes Tallari and Jhalkawadi).<br>- <strong>Establishment & Act:</strong> Local self-government body established under the Maharashtra Village Panchayats Act, 1959.<br>- <strong>Key Functions:</strong> Overall development, water supply, sanitation and street lighting, birth, death and marriage registration, property tax assessment and collection, and implementation of welfare schemes.</div>
+                                        <div class="lang-mr">- <strong>संस्थेचे नाव:</strong> ग्रामपंचायत कार्यालय तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ (जनगणना कोड ५४४३६४; समावेश: तल्हारी व झळकवाडी).<br>- <strong>स्थापना व कायदा:</strong> महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ अंतर्गत स्थापित स्थानिक स्वराज्य संस्था.<br>- <strong>मुख्य कार्ये:</strong> गावाचा सर्वांगीण विकास, पाणीपुरवठा, स्वच्छता व दिवाबत्ती व्यवस्था, जन्म-मृत्यू व विवाह नोंदणी, मालमत्ता कर आकारणी व वसुली, तसेच केंद्र व राज्य शासनाच्या विविध विकास योजनांची अंमलबजावणी करणे.</div>
+                                        <div class="lang-en hidden">- <strong>Organisation Name:</strong> Gram Panchayat Office Talhari, Tal. Kinwat, Dist. Nanded - 431803 (Census Code 544364; includes Talhari and Jhalkawadi).<br>- <strong>Establishment & Act:</strong> Local self-government body established under the Maharashtra Village Panchayats Act, 1959.<br>- <strong>Key Functions:</strong> Overall development, water supply, sanitation and street lighting, birth, death and marriage registration, property tax assessment and collection, and implementation of welfare schemes.</div>
                                     </td>
                                 </tr>
                                 <tr>
@@ -1919,7 +1941,7 @@
                                     <td><strong>९ / 9</strong></td>
                                     <td><strong class="lang-mr">अधिकारी व कर्मचाऱ्यांची निर्देशिका</strong><strong class="lang-en hidden">Directory of Officers and Employees</strong></td>
                                     <td>
-                                        <div class="lang-mr">- सरपंच: सौ. जयश्री देविदास झळके (९०२२७२९९८१)<br>- उपसरपंच: श्री कैलास भावराव ढोले(प्रभाग ०१)<br>- ग्रामपंचायत अधिकारी / ग्रामसेवक: श्री अनिल बिलोलवार (९४२३१७८४४२)<br>- ई-मेल: tallasigp@gmail.com</div>
+                                        <div class="lang-mr">- सरपंच: सौ. जयश्री देविदास झळके (९०२२७२९९८१)<br>- उपसरपंच: श्री कैलास भावराव ढोले (प्रभाग ०१)<br>- ग्रामपंचायत अधिकारी / ग्रामसेवक: श्री अनिल बिलोलवार (९४२३१७८४४२)<br>- ई-मेल: tallasigp@gmail.com</div>
                                         <div class="lang-en hidden">- Sarpanch: Sau. Jayshree Devidas Jhalke (9022729981)<br>- Up-Sarpanch: Shri Kailas Bhavrao Dhole (Ward 01)<br>- Gram Panchayat Officer / Gramsevak: Shri Anil Bilolwar (9423178442)<br>- Email: tallasigp@gmail.com</div>
                                     </td>
                                 </tr>
@@ -1975,8 +1997,8 @@
                                     <td><strong>१६ / 16</strong></td>
                                     <td><strong class="lang-mr">जनमाहिती अधिकाऱ्यांची नावे व तपशील</strong><strong class="lang-en hidden">Names & Particulars of PIOs</strong></td>
                                     <td>
-                                        <div class="lang-mr">- जनमाहिती अधिकारी (PIO): श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी / ग्रामसेवक), ग्रा.पं. तल्लारी, ता. किनवट, जि. नांदेड.<br>- प्रथम अपिलीय अधिकारी: गटविकास अधिकारी / विस्तार अधिकारी (पंचायत), पंचायत समिती किनवट.</div>
-                                        <div class="lang-en hidden">- PIO: Shri Anil Bilolwar (Gram Panchayat Officer / Gramsevak), GP Tallari, Tal. Kinwat, Dist. Nanded.<br>- First Appellate Authority: Block Development Officer / Extension Officer (Panchayat), Panchayat Samiti Kinwat.</div>
+                                        <div class="lang-mr">- जनमाहिती अधिकारी (PIO): श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी / ग्रामसेवक), ग्रा.पं. तल्हारी, ता. किनवट, जि. नांदेड.<br>- प्रथम अपिलीय अधिकारी: गटविकास अधिकारी / विस्तार अधिकारी (पंचायत), पंचायत समिती किनवट.</div>
+                                        <div class="lang-en hidden">- PIO: Shri Anil Bilolwar (Gram Panchayat Officer / Gramsevak), GP Talhari, Tal. Kinwat, Dist. Nanded.<br>- First Appellate Authority: Block Development Officer / Extension Officer (Panchayat), Panchayat Samiti Kinwat.</div>
                                     </td>
                                 </tr>
                                 <tr>
@@ -2059,7 +2081,7 @@
                 <div>
                     <form id="grievanceForm" action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitGrievanceWithToken(event)">
                         <input type="hidden" name="token_id" id="grievanceTokenInput">
-                        <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत तल्लारी">
+                        <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत तल्हारी">
                         <input type="hidden" name="_captcha" value="false">
 
                         <div class="form-group">
@@ -2107,7 +2129,7 @@
 
                 <div>
                     <h4>संपर्क व कार्यालयीन पत्ता</h4>
-                    <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, तल्लारी</strong><br>
+                    <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, तल्हारी</strong><br>
                     मु. तल्हारी, ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३</p>
                     <p><strong>अधिकृत ई-मेल:</strong> <a href="mailto:tallasigp@gmail.com">tallasigp@gmail.com</a></p>
                     <p><strong>कार्यालयीन वेळ:</strong> सकाळी ९:४५ ते सायं. ५:४५</p>
@@ -2178,7 +2200,7 @@
         const GRIEVANCE_EMAIL = 'tallasigp@gmail.com';
         let lastReceiptData = null;
 
-        const OFFICIAL_STORAGE_PREFIX = 'gp_tallari_official_photo_';
+        const OFFICIAL_STORAGE_PREFIX = 'gp_talhari_official_photo_';
         const OFFICIAL_ROLES = [
             { roleKey: 'sarpanch', imgId: 'previewSarpanchImg', statusId: 'status-sarpanch' },
             { roleKey: 'gramsevak', imgId: 'previewGramsevakImg', statusId: 'status-gramsevak' },
@@ -2535,7 +2557,7 @@
             };
 
             document.getElementById('grievanceTokenInput').value = tokenId;
-            document.getElementById('grievanceSubject').value = `[${tokenId}] [तल्लारी] ${category} - ${name}`;
+            document.getElementById('grievanceSubject').value = `[${tokenId}] [तल्हारी] ${category} - ${name}`;
 
             const summaryCard = document.getElementById('tokenSummaryCard');
             const emailStatusEl = document.getElementById('displayTokenEmailStatus');
