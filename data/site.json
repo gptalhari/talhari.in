@@ -4,7 +4,7 @@
   "suvichar_mr": "\"स्वच्छ गाव, सुंदर गाव — हीच आपल्या प्रगतीची खरी ओळख.\"",
   "suvichar_en": "\"Clean Village, Beautiful Village — The true identity of our progress.\"",
   "village_stats": {
-    "population": "२,४२४",
+    "population": " ",
     "voters": "१,६९०",
     "wards": "०३",
     "area": "२०८४.१० हे.",
@@ -35,14 +35,62 @@
     "staff_list": "संदिप लक्ष्मण राठोड (ऑपरेटर), देविदास लिंबाजी ढोले (ग्रा.पं. सेवक), वैजनाथ गणेश राठोड (पा.पु. सेवक), विजय मंगीलाल राठोड (रोजगार सेवक)"
   },
   "projects": [
-    { "sr_no": "०१", "name": "शाळा खोली बांधकाम", "scheme": "डोंगरी विकास कार्यक्रम", "year": "२०२४-२५", "status": "पूर्ण" },
-    { "sr_no": "०२", "name": "सी.सी. (CC) रस्ता व नाली बांधकाम", "scheme": "ठक्कर बाप्पा आदिवासी वस्ती", "year": "२०२४-२५", "status": "पूर्ण" },
-    { "sr_no": "०३", "name": "सी.सी. (CC) रस्ता बांधकाम", "scheme": "वसंतराव नाईक तांडा वस्ती सुधार", "year": "२०२४-२५", "status": "पूर्ण" },
-    { "sr_no": "०४", "name": "सी.सी. (CC) रस्ता व नाली बांधकाम", "scheme": "संत सेवालाल महाराज तांडा समृद्धी योजना", "year": "२०२५-२६", "status": "पूर्ण" },
-    { "sr_no": "०५", "name": "सेग्रिगेशन शेड (Segregation Shed) बांधकाम", "scheme": "१५ वा वित्त आयोग", "year": "२०२४-२५", "status": "पूर्ण" },
-    { "sr_no": "०६", "name": "सार्वजनिक शौचालय", "scheme": "१५ वा वित्त आयोग", "year": "२०२४-२५", "status": "पूर्ण" },
-    { "sr_no": "०७", "name": "तलाठी सज्जा कार्यालय", "scheme": "डी.पी.डी.सी. (DPDC)", "year": "२०२५-२६", "status": "पूर्ण" },
-    { "sr_no": "०८", "name": "जि. प. शाळा / अंगणवाडी डिजिटल (Digital) करणे", "scheme": "पेसा (PESA) योजना", "year": "२०२५-२६", "status": "पूर्ण" }
+    {
+      "sr_no": "०१",
+      "name": "शाळा खोली बांधकाम",
+      "scheme": "डोंगरी विकास कार्यक्रम",
+      "year": "२०२४-२५",
+      "status": "पूर्ण"
+    },
+    {
+      "sr_no": "०२",
+      "name": "सी.सी. (CC) रस्ता व नाली बांधकाम",
+      "scheme": "ठक्कर बाप्पा आदिवासी वस्ती",
+      "year": "२०२४-२५",
+      "status": "पूर्ण"
+    },
+    {
+      "sr_no": "०३",
+      "name": "सी.सी. (CC) रस्ता बांधकाम",
+      "scheme": "वसंतराव नाईक तांडा वस्ती सुधार",
+      "year": "२०२४-२५",
+      "status": "पूर्ण"
+    },
+    {
+      "sr_no": "०४",
+      "name": "सी.सी. (CC) रस्ता व नाली बांधकाम",
+      "scheme": "संत सेवालाल महाराज तांडा समृद्धी योजना",
+      "year": "२०२५-२६",
+      "status": "पूर्ण"
+    },
+    {
+      "sr_no": "०५",
+      "name": "सेग्रिगेशन शेड (Segregation Shed) बांधकाम",
+      "scheme": "१५ वा वित्त आयोग",
+      "year": "२०२४-२५",
+      "status": "पूर्ण"
+    },
+    {
+      "sr_no": "०६",
+      "name": "सार्वजनिक शौचालय",
+      "scheme": "१५ वा वित्त आयोग",
+      "year": "२०२४-२५",
+      "status": "पूर्ण"
+    },
+    {
+      "sr_no": "०७",
+      "name": "तलाठी सज्जा कार्यालय",
+      "scheme": "डी.पी.डी.सी. (DPDC)",
+      "year": "२०२५-२६",
+      "status": "पूर्ण"
+    },
+    {
+      "sr_no": "०८",
+      "name": "जि. प. शाळा / अंगणवाडी डिजिटल (Digital) करणे",
+      "scheme": "पेसा (PESA) योजना",
+      "year": "२०२५-२६",
+      "status": "पूर्ण"
+    }
   ],
   "schemes_counts": {
     "pmay": "३६८",
@@ -58,52 +106,152 @@
       "date": "१५/१२/२०२६",
       "meeting_type": "मासिक ग्रामसभा",
       "subject": "१५ वा वित्त आयोग व PESA निधी खर्च मंजुरी, कर वसुली मोहीम व स्वच्छता आढावा",
-      "status": "इतिवृत्त नोंद",
-      "pdf_url": ""
+      "status": "इतिवृत्त नोंद"
     },
     {
       "date": "२६/०१/२०२७",
       "meeting_type": "विशेष ग्रामसभा",
       "subject": "प्रजासत्ताक दिन विशेष ग्रामसभा — लाभार्थी यादी वाचन व जलजीवन मिशन आढावा",
-      "status": "सूचना प्रसिद्ध",
-      "pdf_url": ""
+      "status": "सूचना प्रसिद्ध"
     }
   ],
   "photo_gallery": [
-    { "src": "grampanchayat.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "AROGY SHIBIR.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "src": "BIRTHDAY.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "src": "CC ROAD.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "src": "GHARKUL.jpeg", "fallback": "AROGY SHIBIR.jpeg" },
-    { "src": "CLEAN AND NEAT ROAD.jpeg", "fallback": "BIRTHDAY.jpeg" },
-    { "src": "CLOSED DRAIN.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "HAR GHAR NAL SE JAL.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "src": "MASIK SABHA.jpeg", "fallback": "BIRTHDAY.jpeg" },
-    { "src": "NURSERY.jpeg", "fallback": "AROGY SHIBIR.jpeg" },
-    { "src": "RANGOLI SPARDHA.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "src": "SANITATION.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "SEGRIGATIONSHED.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "SHIV SWARAJY DIN.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "src": "VRUKSHLAGWAD.jpeg", "fallback": "BIRTHDAY.jpeg" },
-    { "src": "WALLCOMPUND.jpeg", "fallback": "AROGY SHIBIR.jpeg" },
-    { "src": "ZPPS.jpeg", "fallback": "BIRTHDAY.jpeg" },
-    { "src": "CCROAD.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "panipurvthakam.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "src": "papukam.jpeg", "fallback": "BIRTHDAY.jpeg" },
-    { "src": "pesadin.jpeg", "fallback": "AROGY SHIBIR.jpeg" },
-    { "src": "GRAMSABHA.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "CCDRAINAGE.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "SHUDH PANIPURVTHA.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "src": "VRUKSHLAGWAD..jpeg", "fallback": "BIRTHDAY.jpeg" },
-    { "src": "BOREWELL.jpeg", "fallback": "AROGY SHIBIR.jpeg" },
-    { "src": "SCHOOL FESTIVAL.jpeg", "fallback": "AROGY SHIBIR.jpeg" },
-    { "src": "CERTIFICATE CAMP.jpeg", "fallback": "BIRTHDAY.jpeg" },
-    { "src": "CLAEAN ROAD.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "CERTIFICATE CAMP..jpeg", "fallback": "grampanchayat.jpeg" }
+    {
+      "src": "grampanchayat.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "AROGY SHIBIR.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "src": "BIRTHDAY.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "src": "CC ROAD.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "src": "GHARKUL.jpeg",
+      "fallback": "AROGY SHIBIR.jpeg"
+    },
+    {
+      "src": "CLEAN AND NEAT ROAD.jpeg",
+      "fallback": "BIRTHDAY.jpeg"
+    },
+    {
+      "src": "CLOSED DRAIN.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "HAR GHAR NAL SE JAL.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "src": "MASIK SABHA.jpeg",
+      "fallback": "BIRTHDAY.jpeg"
+    },
+    {
+      "src": "NURSERY.jpeg",
+      "fallback": "AROGY SHIBIR.jpeg"
+    },
+    {
+      "src": "RANGOLI SPARDHA.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "src": "SANITATION.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "SEGRIGATIONSHED.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "SHIV SWARAJY DIN.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "src": "VRUKSHLAGWAD.jpeg",
+      "fallback": "BIRTHDAY.jpeg"
+    },
+    {
+      "src": "WALLCOMPUND.jpeg",
+      "fallback": "AROGY SHIBIR.jpeg"
+    },
+    {
+      "src": "ZPPS.jpeg",
+      "fallback": "BIRTHDAY.jpeg"
+    },
+    {
+      "src": "CCROAD.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "panipurvthakam.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "src": "papukam.jpeg",
+      "fallback": "BIRTHDAY.jpeg"
+    },
+    {
+      "src": "pesadin.jpeg",
+      "fallback": "AROGY SHIBIR.jpeg"
+    },
+    {
+      "src": "GRAMSABHA.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "CCDRAINAGE.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "SHUDH PANIPURVTHA.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "src": "VRUKSHLAGWAD..jpeg",
+      "fallback": "BIRTHDAY.jpeg"
+    },
+    {
+      "src": "BOREWELL.jpeg",
+      "fallback": "AROGY SHIBIR.jpeg"
+    },
+    {
+      "src": "SCHOOL FESTIVAL.jpeg",
+      "fallback": "AROGY SHIBIR.jpeg"
+    },
+    {
+      "src": "CERTIFICATE CAMP.jpeg",
+      "fallback": "BIRTHDAY.jpeg"
+    },
+    {
+      "src": "CLAEAN ROAD.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "CERTIFICATE CAMP..jpeg",
+      "fallback": "grampanchayat.jpeg"
+    }
   ],
   "video_gallery": [
-    { "src": "karmyogi.mp4", "poster": "grampanchayat.jpeg", "fallback": "ZPPS.jpeg" },
-    { "src": "YASHOGATHA.mp4", "poster": "grampanchayat.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "src": "ZPPS.mp4", "poster": "ZPPS.jpeg", "fallback": "grampanchayat.jpeg" }
+    {
+      "src": "karmyogi.mp4",
+      "poster": "grampanchayat.jpeg",
+      "fallback": "ZPPS.jpeg"
+    },
+    {
+      "src": "YASHOGATHA.mp4",
+      "poster": "grampanchayat.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "src": "ZPPS.mp4",
+      "poster": "ZPPS.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    }
   ]
 }
