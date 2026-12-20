@@ -106,8 +106,8 @@
     const track = document.getElementById("statsTrack");
     if (!track) return;
 
-    const existing = Array.from(track.querySelectorAll(".stat-card:not(.scroll-clone)"));
-    const mapped = [
+    const cards = [
+      st.population ? { v: st.population, mr: "एकूण लोकसंख्या", en: "Total Population" } : null,
       st.voters ? { v: st.voters, mr: "एकूण मतदार संख्या", en: "Total Voters" } : null,
       st.wards ? { v: st.wards, mr: "एकूण प्रभाग (वॉर्ड ०१, ०२, ०३)", en: "Total Wards (01, 02, 03)" } : null,
       st.area ? { v: st.area, mr: "एकूण क्षेत्रफळ", en: "Total Area" } : null,
@@ -115,15 +115,16 @@
       st.literacy ? { v: st.literacy, mr: "साक्षरता दर", en: "Literacy Rate" } : null
     ].filter(Boolean);
 
-    if (!mapped.length) return;
+    if (!cards.length) return;
 
-    const popCard = existing.find((c) => (c.textContent || "").includes("लोकसंख्या") || (c.textContent || "").includes("Population"));
-    const extraCards = mapped.map(
-      (m) =>
-        `<div class="stat-card"><h3>${m.v}</h3><p class="lang-mr">${m.mr}</p><p class="lang-en hidden">${m.en}</p></div>`
-    );
+    const isEn = typeof window.currentLang !== "undefined" && window.currentLang === "en";
+    track.innerHTML = cards
+      .map(
+        (m) =>
+          `<div class="stat-card"><h3>${m.v}</h3><p class="lang-mr${isEn ? " hidden" : ""}">${m.mr}</p><p class="lang-en${isEn ? "" : " hidden"}">${m.en}</p></div>`
+      )
+      .join("");
 
-    track.innerHTML = (popCard ? popCard.outerHTML : "") + extraCards.join("");
     rebuildTrackClones("statsTrack");
   }
 
@@ -217,10 +218,10 @@
   function applyAllData(data) {
     if (!data || typeof data !== "object") return;
 
-    setTextByIdOrSelector("tickerMr", "marquee .lang-mr", data.ticker_mr);
-    setTextByIdOrSelector("tickerEn", "marquee .lang-en", data.ticker_en);
-    setTextByIdOrSelector("suvicharMr", ".suvichar-box .lang-mr", data.suvichar_mr);
-    setTextByIdOrSelector("suvicharEn", ".suvichar-box .lang-en", data.suvichar_en);
+    setTextByIdOrSelector("tickerMr", "marquee span.lang-mr", data.ticker_mr);
+    setTextByIdOrSelector("tickerEn", "marquee span.lang-en", data.ticker_en);
+    setTextByIdOrSelector("suvicharMr", ".suvichar-box span.lang-mr", data.suvichar_mr);
+    setTextByIdOrSelector("suvicharEn", ".suvichar-box span.lang-en", data.suvichar_en);
 
     updateVillageStats(data.village_stats);
     updateProgressBars(data.progress_meter);
