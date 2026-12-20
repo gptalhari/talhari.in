@@ -2,22 +2,31 @@
   const SITE_JSON_URL = "./site.json";
 
   function parsePercent(val) {
-    if (!val) return null;
+    if (val === undefined || val === null) return null;
     const map = { "०": "0", "१": "1", "२": "2", "३": "3", "४": "4", "५": "5", "६": "6", "७": "7", "८": "8", "९": "9" };
     const n = parseFloat(String(val).replace(/[०-९]/g, (d) => map[d]).replace(/[^0-9.]/g, ""));
     return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : null;
   }
 
-  function setText(id, val) {
-    const el = document.getElementById(id);
-    if (el && typeof val === "string" && val.trim()) el.textContent = val;
+  function setTextByIdOrSelector(id, selector, val) {
+    if (typeof val !== "string" || !val.trim()) return;
+    const el = document.getElementById(id) || (selector ? document.querySelector(selector) : null);
+    if (el) el.textContent = val;
   }
 
-  function rebuildTrack(trackId) {
+  function setImgById(id, src) {
+    const img = document.getElementById(id);
+    if (img && typeof src === "string" && src.trim()) {
+      img.src = src.trim();
+    }
+  }
+
+  function rebuildTrackClones(trackId) {
     const track = document.getElementById(trackId);
     if (!track) return;
     track.querySelectorAll(".scroll-clone").forEach((el) => el.remove());
-    Array.from(track.children).forEach((item) => {
+    const originals = Array.from(track.children);
+    originals.forEach((item) => {
       const clone = item.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
       clone.classList.add("scroll-clone");
@@ -28,131 +37,221 @@
     }
   }
 
-  function applyData(data) {
-    if (!data || typeof data !== "object") return;
+  function updateProgressBars(pm) {
+    if (!pm || typeof pm !== "object") return;
+    const keys = [
+      "har_ghar_jal",
+      "sanitation",
+      "electricity_solar",
+      "finance_utilization",
+      "grievance_solved",
+      "forest_plantation"
+    ];
+    const items = Array.from(document.querySelectorAll("#dashboard .progress-item"));
+    keys.forEach((key, idx) => {
+      const rawVal = pm[key];
+      const pct = parsePercent(rawVal);
+      if (pct === null) return;
 
-    setText("tickerMr", data.ticker_mr);
-    setText("tickerEn", data.ticker_en);
-    setText("suvicharMr", data.suvichar_mr);
-    setText("suvicharEn", data.suvichar_en);
+      const item = items[idx];
+      if (!item) return;
+      const spans = item.querySelectorAll(".progress-label span");
+      if (spans.length >= 2) spans[1].textContent = rawVal;
+      const fill = item.querySelector(".progress-fill");
+      if (fill) fill.style.width = `${pct}%`;
+    });
+  }
 
-    const st = data.village_stats;
-    const stTrack = document.getElementById("statsTrack");
-    if (st && stTrack) {
-      const cards = [
-        { v: st.voters, l: "एकूण मतदार संख्या" },
-        { v: st.wards, l: "एकूण प्रभाग (वॉर्ड)" },
-        { v: st.area, l: "एकूण क्षेत्रफळ" },
-        { v: st.forest_area, l: "वनक्षेत्र" },
-        { v: st.literacy, l: "साक्षरता दर" }
-      ].filter((x) => x.v);
-      if (cards.length) {
-        stTrack.innerHTML = cards.map((x) => `<div class="stat-card"><h3>${x.v}</h3><p>${x.l}</p></div>`).join("");
-        rebuildTrack("statsTrack");
-      }
+  function updateOfficials(off) {
+    if (!off || typeof off !== "object") return;
+
+    setImgById("previewSarpanchImg", off.sarpanch_photo);
+    setImgById("previewGramsevakImg", off.gramsevak_photo);
+    setImgById("previewOperatorImg", off.operator_photo);
+
+    const sarpanchCard = document.getElementById("previewSarpanchImg")?.closest(".official-card");
+    const gramsevakCard = document.getElementById("previewGramsevakImg")?.closest(".official-card");
+    const operatorCard = document.getElementById("previewOperatorImg")?.closest(".official-card");
+
+    if (sarpanchCard && off.sarpanch_name) {
+      const n = sarpanchCard.querySelector(".official-name");
+      if (n) n.textContent = off.sarpanch_name;
+    }
+    if (gramsevakCard && off.gramsevak_name) {
+      const n = gramsevakCard.querySelector(".official-name");
+      if (n) n.textContent = off.gramsevak_name;
+    }
+    if (operatorCard && off.operator_name) {
+      const n = operatorCard.querySelector(".official-name");
+      if (n) n.textContent = off.operator_name;
     }
 
-    const pm = data.progress_meter;
-    if (pm) {
-      [
-        ["har_ghar_jal", "progJalText", "progJalBar"],
-        ["sanitation", "progSanText", "progSanBar"],
-        ["electricity_solar", "progElecText", "progElecBar"],
-        ["finance_utilization", "progFinText", "progFinBar"],
-        ["grievance_solved", "progGrievText", "progGrievBar"],
-        ["forest_plantation", "progForText", "progForBar"]
-      ].forEach(([k, tId, bId]) => {
-        const pct = parsePercent(pm[k]);
-        if (pct === null) return;
-        const tEl = document.getElementById(tId);
-        const bEl = document.getElementById(bId);
-        if (tEl) tEl.textContent = pm[k];
-        if (bEl) bEl.style.width = `${pct}%`;
-      });
-    }
-
-    const off = data.officials;
-    if (off) {
-      setText("sarpanchNameDisplay", off.sarpanch_name);
-      setText("gramsevakNameDisplay", off.gramsevak_name);
-      setText("operatorNameDisplay", off.operator_name);
-      const setImg = (id, src) => {
-        const img = document.getElementById(id);
-        if (img && src) img.src = src;
-      };
-      setImg("previewSarpanchImg", off.sarpanch_photo);
-      setImg("previewGramsevakImg", off.gramsevak_photo);
-      setImg("previewOperatorImg", off.operator_photo);
-    }
-
-    if (Array.isArray(data.projects) && data.projects.length) {
-      const pt = document.getElementById("projectsTrack");
-      if (pt) {
-        pt.innerHTML = data.projects
-          .map(
-            (p) =>
-              `<div class="project-scroll-card"><div class="project-scroll-top"><span>#${p.sr_no || ""} • ${p.year || ""}</span><span class="badge badge-done">${p.status || "पूर्ण"}</span></div><h4>${p.name || ""}</h4><div class="project-scroll-meta">योजनेचे नाव: ${p.scheme || ""}</div></div>`
-          )
-          .join("");
-        rebuildTrack("projectsTrack");
-      }
-      const tb = document.querySelector("#projectsTable tbody");
-      if (tb) {
-        tb.innerHTML = data.projects
-          .map(
-            (p) =>
-              `<tr><td>${p.sr_no || ""}</td><td>${p.name || ""}</td><td>${p.scheme || ""}</td><td><span class="badge badge-done">${p.status || "पूर्ण"}</span></td></tr>`
-          )
-          .join("");
-      }
-    }
-
-    const sc = data.schemes_counts;
-    const sl = document.getElementById("schemesList");
-    if (sc && sl) {
-      sl.innerHTML = `<li><strong>PMAY:</strong> ${sc.pmay || 0}</li><li><strong>रमाई:</strong> ${sc.ramai || 0}</li><li><strong>शबरी:</strong> ${sc.shabari || 0}</li><li><strong>मोदी:</strong> ${sc.modi || 0}</li><li><strong>मनरेगा:</strong> ${sc.mregs || 0}</li><li><strong>उज्ज्वला:</strong> ${sc.ujjwala || 0}</li><li><strong>लाडकी बहीण:</strong> ${sc.ladki_bahin || 0}</li>`;
-    }
-
-    const nl = document.getElementById("noticesList");
-    if (Array.isArray(data.gram_sabha_notices) && nl) {
-      nl.innerHTML = data.gram_sabha_notices
-        .map((n) => `<li><strong>${n.date || ""} — ${n.meeting_type || ""}:</strong> ${n.subject || ""}</li>`)
-        .join("");
-    }
-
-    const photos = Array.isArray(data.photo_gallery) ? data.photo_gallery : [];
-    const videos = Array.isArray(data.video_gallery) ? data.video_gallery : [];
-    const gTrack = document.getElementById("galleryTrack");
-    if ((photos.length || videos.length) && gTrack) {
-      const items = [
-        ...photos.map((p) => ({ type: "image", src: p.src, fallback: p.fallback || "grampanchayat.jpeg" })),
-        ...videos.map((v) => ({ type: "video", src: v.src, poster: v.poster || "grampanchayat.jpeg", fallback: v.fallback || "grampanchayat.jpeg" }))
-      ];
-      gTrack.innerHTML = items
-        .map((item) =>
-          item.type === "video"
-            ? `<div class="gallery-card"><div class="gallery-media-box"><video src="${item.src}" poster="${item.poster}" controls playsinline preload="metadata"></video></div></div>`
-            : `<div class="gallery-card"><div class="gallery-media-box"><img src="${item.src}" alt="" onerror="this.onerror=null;this.src='${item.fallback}';"></div></div>`
-        )
-        .join("");
-      rebuildTrack("galleryTrack");
+    const listEl = document.querySelector("#about-officials ul");
+    if (listEl) {
+      const lines = [
+        off.sarpanch_name ? `<li><strong>सरपंच:</strong> ${off.sarpanch_name}${off.sarpanch_mobile ? ` (मो. ${off.sarpanch_mobile})` : ""}</li>` : "",
+        off.upsarpanch_name ? `<li><strong>उपसरपंच:</strong> ${off.upsarpanch_name}</li>` : "",
+        off.gramsevak_name ? `<li><strong>ग्रामपंचायत अधिकारी / ग्रामसेवक:</strong> ${off.gramsevak_name}${off.gramsevak_mobile ? ` (मो. ${off.gramsevak_mobile})` : ""}</li>` : "",
+        off.members_ward_01 ? `<li><strong>सदस्य (प्रभाग ०१):</strong> ${off.members_ward_01}</li>` : "",
+        off.members_ward_02 ? `<li><strong>सदस्य (प्रभाग ०२):</strong> ${off.members_ward_02}</li>` : "",
+        off.members_ward_03 ? `<li><strong>सदस्य (प्रभाग ०३):</strong> ${off.members_ward_03}</li>` : "",
+        off.staff_list ? `<li><strong>कर्मचारी व स्थानिक कार्यकर्ते:</strong> ${off.staff_list}</li>` : ""
+      ].filter(Boolean);
+      if (lines.length) listEl.innerHTML = lines.join("");
     }
   }
 
-  async function sync() {
+  function updateVillageStats(st) {
+    if (!st || typeof st !== "object") return;
+    const track = document.getElementById("statsTrack");
+    if (!track) return;
+
+    const existing = Array.from(track.querySelectorAll(".stat-card:not(.scroll-clone)"));
+    const mapped = [
+      st.voters ? { v: st.voters, mr: "एकूण मतदार संख्या", en: "Total Voters" } : null,
+      st.wards ? { v: st.wards, mr: "एकूण प्रभाग (वॉर्ड ०१, ०२, ०३)", en: "Total Wards (01, 02, 03)" } : null,
+      st.area ? { v: st.area, mr: "एकूण क्षेत्रफळ", en: "Total Area" } : null,
+      st.forest_area ? { v: st.forest_area, mr: "वनक्षेत्र", en: "Forest Area" } : null,
+      st.literacy ? { v: st.literacy, mr: "साक्षरता दर", en: "Literacy Rate" } : null
+    ].filter(Boolean);
+
+    if (!mapped.length) return;
+
+    const popCard = existing.find((c) => (c.textContent || "").includes("लोकसंख्या") || (c.textContent || "").includes("Population"));
+    const extraCards = mapped.map(
+      (m) =>
+        `<div class="stat-card"><h3>${m.v}</h3><p class="lang-mr">${m.mr}</p><p class="lang-en hidden">${m.en}</p></div>`
+    );
+
+    track.innerHTML = (popCard ? popCard.outerHTML : "") + extraCards.join("");
+    rebuildTrackClones("statsTrack");
+  }
+
+  function updateProjects(projects) {
+    if (!Array.isArray(projects) || !projects.length) return;
+
+    const track = document.getElementById("projectsTrack");
+    if (track) {
+      track.innerHTML = projects
+        .map(
+          (p) =>
+            `<div class="project-scroll-card"><div class="project-scroll-top"><span>#${p.sr_no || ""} • ${p.year || ""}</span><span class="badge badge-done">${p.status || "पूर्ण"}</span></div><h4>${p.name || ""}</h4><div class="project-scroll-meta">योजनेचे नाव: ${p.scheme || ""}</div></div>`
+        )
+        .join("");
+      rebuildTrackClones("projectsTrack");
+    }
+
+    const tbody = document.querySelector("#projectsTable tbody");
+    if (tbody) {
+      tbody.innerHTML = projects
+        .map(
+          (p) =>
+            `<tr><td>${p.sr_no || ""}</td><td>${p.name || ""}</td><td>${p.scheme || ""}${p.year ? ` (${p.year})` : ""}</td><td><span class="badge badge-done">${p.status || "पूर्ण"}</span></td></tr>`
+        )
+        .join("");
+    }
+  }
+
+  function updateSchemes(sc) {
+    if (!sc || typeof sc !== "object") return;
+    const housingUl = document.querySelector("#schemes-housing ul");
+    if (housingUl) {
+      const lis = housingUl.querySelectorAll("li");
+      if (lis[0] && sc.pmay) {
+        const strong = lis[0].querySelector("strong");
+        if (strong) strong.nextSibling && (strong.nextSibling.textContent = ` ${sc.pmay} लाभार्थी.`);
+      }
+      if (lis[1] && sc.ramai) lis[1].innerHTML = `<strong>रमाई आवास योजना:</strong> ${sc.ramai} लाभार्थी.`;
+      if (lis[2] && sc.shabari) lis[2].innerHTML = `<strong>शबरी आवास योजना:</strong> ${sc.shabari} लाभार्थी.`;
+      if (lis[3] && sc.modi) lis[3].innerHTML = `<strong>मोदी आवास योजना:</strong> ${sc.modi} लाभार्थी.`;
+    }
+    const welfareUl = document.querySelector("#schemes-welfare ul");
+    if (welfareUl) {
+      const lis = welfareUl.querySelectorAll("li");
+      if (lis[0] && sc.mregs) lis[0].innerHTML = `<strong>मनरेगा (MREGS):</strong> ${sc.mregs} लाभार्थी / कामे. <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a>`;
+      if (lis[1] && sc.ujjwala) lis[1].innerHTML = `<strong>उज्ज्वला योजना:</strong> ${sc.ujjwala} लाभार्थी.`;
+      if (lis[2] && sc.ladki_bahin) lis[2].innerHTML = `<strong>लाडकी बहीण योजना:</strong> ${sc.ladki_bahin} लाभार्थी. <a href="https://sjsa.maharashtra.gov.in/" target="_blank">[सामाजिक न्याय विभाग]</a>`;
+    }
+  }
+
+  function updateNotices(notices) {
+    if (!Array.isArray(notices) || !notices.length) return;
+    const ul = document.querySelector("#notices-alerts ul");
+    if (!ul) return;
+    const items = notices.map(
+      (n) =>
+        `<li>📌 <strong>${n.date || ""} — ${n.meeting_type || ""}:</strong> ${n.subject || ""} <em>(${n.status || ""})</em></li>`
+    );
+    items.push('<li>📌 <strong>कर भरणा आवाहन:</strong> घरपट्टी व पाणीपट्टी भरणा मोहीम.</li>');
+    ul.innerHTML = items.join("");
+  }
+
+  function updateGallery(photos, videos) {
+    const track = document.getElementById("galleryTrack");
+    if (!track) return;
+    const pList = Array.isArray(photos) ? photos : [];
+    const vList = Array.isArray(videos) ? videos : [];
+    if (!pList.length && !vList.length) return;
+
+    const combined = [
+      ...pList.map((p) => ({ type: "image", src: p.src, fallback: p.fallback || "grampanchayat.jpeg" })),
+      ...vList.map((v) => ({ type: "video", src: v.src, poster: v.poster || "grampanchayat.jpeg", fallback: v.fallback || "grampanchayat.jpeg" }))
+    ];
+
+    track.innerHTML = combined
+      .map((item) =>
+        item.type === "video"
+          ? `<div class="gallery-card"><div class="gallery-media-box"><video src="${item.src}" poster="${item.poster}" controls playsinline preload="metadata"></video></div></div>`
+          : `<div class="gallery-card"><div class="gallery-media-box"><img src="${item.src}" alt="" onerror="this.onerror=null;this.src='${item.fallback}';"></div></div>`
+      )
+      .join("");
+
+    if (typeof window.openLightbox === "function") {
+      track.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("click", () => window.openLightbox(img));
+      });
+    }
+    rebuildTrackClones("galleryTrack");
+  }
+
+  function applyAllData(data) {
+    if (!data || typeof data !== "object") return;
+
+    setTextByIdOrSelector("tickerMr", "marquee .lang-mr", data.ticker_mr);
+    setTextByIdOrSelector("tickerEn", "marquee .lang-en", data.ticker_en);
+    setTextByIdOrSelector("suvicharMr", ".suvichar-box .lang-mr", data.suvichar_mr);
+    setTextByIdOrSelector("suvicharEn", ".suvichar-box .lang-en", data.suvichar_en);
+
+    updateVillageStats(data.village_stats);
+    updateProgressBars(data.progress_meter);
+    updateOfficials(data.officials);
+    updateProjects(data.projects);
+    updateSchemes(data.schemes_counts);
+    updateNotices(data.gram_sabha_notices);
+    updateGallery(data.photo_gallery, data.video_gallery);
+
+    if (typeof window.searchWebsite === "function") {
+      const q = document.getElementById("searchInput")?.value?.trim();
+      if (q) window.searchWebsite();
+    }
+  }
+
+  async function syncFromCms() {
     try {
       const res = await fetch(`${SITE_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
-      applyData(data);
+      applyAllData(data);
     } catch (err) {
-      console.warn("cms-sync.js:", err);
+      console.warn("cms-sync.js sync error:", err);
     }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", sync);
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(syncFromCms, 0);
+    });
   } else {
-    sync();
+    setTimeout(syncFromCms, 0);
   }
 })();
