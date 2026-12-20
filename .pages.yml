@@ -194,7 +194,9 @@ content:
               values: [image, video]
           - name: src
             label: "फाइल"
-            type: image
+            type: file
+            options:
+              extensions: [jpg, jpeg, png, webp, mp4, webm]
           - name: poster
             label: "थंबनेल"
             type: image
