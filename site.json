@@ -4,6 +4,7 @@
   "suvichar_mr": "\"स्वच्छ गाव, सुंदर गाव — हीच आपल्या प्रगतीची खरी ओळख.\"",
   "suvichar_en": "\"Clean Village, Beautiful Village — The true identity of our progress.\"",
   "village_stats": {
+    "population": "२४२४ ",
     "voters": "१,६९०",
     "wards": "०३",
     "area": "२०८४.१० हे.",
@@ -97,7 +98,6 @@
     "shabari": "३२",
     "modi": "२२",
     "mregs": "४०",
-    "ujjwala": "३२५",
     "ladki_bahin": "६००"
   },
   "gram_sabha_notices": [
