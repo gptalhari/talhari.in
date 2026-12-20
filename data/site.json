@@ -5,13 +5,13 @@
   "suvichar_en": "Clean Village, Beautiful Village — The true identity of our progress.",
   "officials": {
     "sarpanch_name": "सौ. जयश्री देविदास झळके",
-    "sarpanch_mobile": "९०२२७२९९८१",
-    "sarpanch_photo": "sarpanch.jpeg",
+    "sarpanch_mobile": "7385",
+    "sarpanch_photo": "/sarpanch.jpeg",
     "gramsevak_name": "श्री अनिल बिलोलवार",
     "gramsevak_mobile": "९४२३१७८४४२",
-    "gramsevak_photo": "sachiv.jpeg",
+    "gramsevak_photo": "/sachiv.jpeg",
     "operator_name": "संदिप लक्ष्मण राठोड",
-    "operator_photo": "operator.jpeg"
+    "operator_photo": "/operator.jpeg"
   },
   "projects": [
     {
@@ -43,8 +43,21 @@
     "ladki_bahin": "६००"
   },
   "gallery": [
-    { "type": "image", "src": "grampanchayat.jpeg", "fallback": "CC ROAD.jpeg" },
-    { "type": "image", "src": "AROGY SHIBIR.jpeg", "fallback": "grampanchayat.jpeg" },
-    { "type": "video", "src": "karmyogi.mp4", "poster": "karmyogi.mp4", "fallback": "ZPPS.mp4" }
+    {
+      "type": "image",
+      "src": "/grampanchayat.jpeg",
+      "fallback": "CC ROAD.jpeg"
+    },
+    {
+      "type": "image",
+      "src": "/AROGY SHIBIR.jpeg",
+      "fallback": "grampanchayat.jpeg"
+    },
+    {
+      "type": "video",
+      "src": "/karmyogi.mp4",
+      "poster": "/karmyogi.mp4",
+      "fallback": "ZPPS.mp4"
+    }
   ]
 }
