@@ -22,8 +22,54 @@ content:
         label: "Thought of the Day (English)"
         type: string
 
+      - name: village_stats
+        label: "गाव एक दृष्टिक्षेपात"
+        type: object
+        fields:
+          - name: population
+            label: "एकूण लोकसंख्या"
+            type: string
+          - name: voters
+            label: "एकूण मतदार संख्या"
+            type: string
+          - name: wards
+            label: "एकूण प्रभाग"
+            type: string
+          - name: area
+            label: "एकूण क्षेत्रफळ"
+            type: string
+          - name: forest_area
+            label: "वनक्षेत्र"
+            type: string
+          - name: literacy
+            label: "साक्षरता दर"
+            type: string
+
+      - name: progress_meter
+        label: "डॅशबोर्ड: माझे गाव, माझी प्रगती (%)"
+        type: object
+        fields:
+          - name: har_ghar_jal
+            label: "हर घर जल (नळजोडणी)"
+            type: string
+          - name: sanitation
+            label: "वैयक्तिक शौचालय व स्वच्छता"
+            type: string
+          - name: electricity_solar
+            label: "वीजपुरवठा व सौर पथदिवे"
+            type: string
+          - name: finance_utilization
+            label: "१५ वा वित्त / DPDC / PESA विनियोग"
+            type: string
+          - name: grievance_solved
+            label: "तक्रार निवारण दर"
+            type: string
+          - name: forest_plantation
+            label: "वनक्षेत्र व वृक्षारोपण"
+            type: string
+
       - name: officials
-        label: "पदाधिकारी व कर्मचारी (Officials)"
+        label: "मुख्य पदाधिकारी (Officials)"
         type: object
         fields:
           - name: sarpanch_name
@@ -35,6 +81,9 @@ content:
           - name: sarpanch_photo
             label: "सरपंचांचा फोटो"
             type: image
+          - name: upsarpanch_name
+            label: "उपसरपंचांचे नाव"
+            type: string
           - name: gramsevak_name
             label: "ग्रामसेवक / ग्रा.पं. अधिकारी नाव"
             type: string
@@ -50,6 +99,18 @@ content:
           - name: operator_photo
             label: "ऑपरेटरचा फोटो"
             type: image
+          - name: members_ward_01
+            label: "सदस्य (प्रभाग ०१)"
+            type: string
+          - name: members_ward_02
+            label: "सदस्य (प्रभाग ०२)"
+            type: string
+          - name: members_ward_03
+            label: "सदस्य (प्रभाग ०३)"
+            type: string
+          - name: staff_list
+            label: "कर्मचारी व स्थानिक कार्यकर्ते"
+            type: string
 
       - name: projects
         label: "विकास कामे (Projects)"
@@ -65,36 +126,61 @@ content:
           - name: scheme
             label: "योजनेचे नाव"
             type: string
+          - name: year
+            label: "कामाचे वर्ष"
+            type: string
           - name: status
             label: "कामाची स्थिती"
             type: string
             default: "पूर्ण"
 
       - name: schemes_counts
-        label: "योजना लाभार्थी संख्या (Schemes Counts)"
+        label: "योजना लाभार्थी संख्या"
         type: object
         fields:
           - name: pmay
-            label: "प्रधानमंत्री आवास (PMAY)"
+            label: "PMAY"
             type: string
           - name: ramai
-            label: "रमाई आवास"
+            label: "रमाई"
             type: string
           - name: shabari
-            label: "शबरी आवास"
+            label: "शबरी"
             type: string
           - name: modi
             label: "मोदी आवास"
             type: string
           - name: mregs
-            label: "मनरेगा (MREGS)"
+            label: "मनरेगा"
             type: string
           - name: ujjwala
-            label: "उज्ज्वला योजना"
+            label: "उज्ज्वला"
             type: string
           - name: ladki_bahin
-            label: "लाडकी बहीण योजना"
+            label: "लाडकी बहीण"
             type: string
+
+      - name: gram_sabha_notices
+        label: "ग्रामसभा व सूचना (सविस्तर)"
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: "दिनांक"
+            type: string
+          - name: meeting_type
+            label: "सभेचा प्रकार (मासिक / विशेष / महिला)"
+            type: string
+          - name: subject
+            label: "विषय / ठराव"
+            type: string
+          - name: status
+            label: "स्थिती (सूचना / इतिवृत्त)"
+            type: string
+          - name: pdf_url
+            label: "PDF लिंक (ऐच्छिक)"
+            type: string
+            required: false
 
       - name: gallery
         label: "गॅलरी (फोटो व व्हिडिओ)"
@@ -102,20 +188,18 @@ content:
         list: true
         fields:
           - name: type
-            label: "प्रकार (image किंवा video)"
+            label: "प्रकार"
             type: select
             options:
-              values:
-                - image
-                - video
+              values: [image, video]
           - name: src
-            label: "फोटो / व्हिडिओ फाइल"
+            label: "फाइल"
             type: image
           - name: poster
-            label: "व्हिडिओ थंबनेल (ऐच्छिक)"
+            label: "थंबनेल"
             type: image
             required: false
           - name: fallback
-            label: "बॅकअप फोटो (ऐच्छिक)"
+            label: "बॅकअप फोटो"
             type: image
             required: false
