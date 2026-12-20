@@ -182,26 +182,34 @@ content:
             type: string
             required: false
 
-      - name: gallery
-        label: "गॅलरी (फोटो व व्हिडिओ)"
+      - name: photo_gallery
+        label: "फोटो गॅलरी (स्वतंत्र)"
         type: object
         list: true
         fields:
-          - name: type
-            label: "प्रकार"
-            type: select
-            options:
-              values: [image, video]
           - name: src
-            label: "फाइल"
+            label: "फोटो फाइल"
+            type: image
+          - name: fallback
+            label: "बॅकअप फोटो (ऐच्छिक)"
+            type: image
+            required: false
+
+      - name: video_gallery
+        label: "व्हिडिओ गॅलरी (स्वतंत्र)"
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: "व्हिडिओ फाइल (.mp4 / .webm)"
             type: file
             options:
-              extensions: [jpg, jpeg, png, webp, mp4, webm]
+              extensions: [mp4, webm]
           - name: poster
-            label: "थंबनेल"
+            label: "थंबनेल फोटो (ऐच्छिक)"
             type: image
             required: false
           - name: fallback
-            label: "बॅकअप फोटो"
+            label: "बॅकअप फोटो (ऐच्छिक)"
             type: image
             required: false
