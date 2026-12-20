@@ -1,0 +1,76 @@
+media:
+  input: .
+  output: /
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
+    - mp4
+    - pdf
+
+content:
+  - name: site_data
+    label: ग्रामपंचायत तल्हारी माहिती
+    path: data/site.json
+    type: json
+    fields:
+      - name: ticker_mr
+        label: ताज्या सूचना (मराठी)
+        type: text
+      - name: ticker_en
+        label: Latest Alerts (English)
+        type: text
+      - name: suvichar_mr
+        label: आजचा सुविचार (मराठी)
+        type: string
+      - name: suvichar_en
+        label: Thought of the Day (English)
+        type: string
+      - name: officials
+        label: पदाधिकारी व कर्मचारी
+        type: object
+        fields:
+          - { name: sarpanch_name, label: सरपंच नाव, type: string }
+          - { name: sarpanch_mobile, label: सरपंच मोबाईल, type: string }
+          - { name: sarpanch_photo, label: सरपंच फोटो, type: image }
+          - { name: gramsevak_name, label: ग्रामसेवक / अधिकारी नाव, type: string }
+          - { name: gramsevak_mobile, label: ग्रामसेवक मोबाईल, type: string }
+          - { name: gramsevak_photo, label: ग्रामसेवक फोटो, type: image }
+          - { name: operator_name, label: ऑपरेटर नाव, type: string }
+          - { name: operator_photo, label: ऑपरेटर फोटो, type: image }
+      - name: projects
+        label: विकास कामे
+        type: list
+        fields:
+          - { name: sr_no, label: अ.क्र., type: string }
+          - { name: name, label: कामाचे नाव, type: string }
+          - { name: scheme, label: योजनेचे नाव, type: string }
+          - name: status
+            label: स्थिती
+            type: select
+            options:
+              values: [पूर्ण, प्रगतीत, नियोजित]
+      - name: schemes_counts
+        label: योजना लाभार्थी संख्या
+        type: object
+        fields:
+          - { name: pmay, label: प्रधानमंत्री आवास (PMAY), type: string }
+          - { name: ramai, label: रमाई आवास, type: string }
+          - { name: shabari, label: शबरी आवास, type: string }
+          - { name: modi, label: मोदी आवास, type: string }
+          - { name: mregs, label: मनरेगा, type: string }
+          - { name: ujjwala, label: उज्ज्वला, type: string }
+          - { name: ladki_bahin, label: लाडकी बहीण, type: string }
+      - name: gallery
+        label: गॅलरी (फोटो व व्हिडिओ)
+        type: list
+        fields:
+          - name: type
+            label: प्रकार
+            type: select
+            options:
+              values: [image, video]
+          - { name: src, label: फाइल (फोटो/व्हिडिओ), type: image }
+          - { name: poster, label: व्हिडिओ पोस्टर (ऐच्छिक), type: image }
+          - { name: fallback, label: पर्यायी फोटो, type: string }
