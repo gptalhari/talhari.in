@@ -3181,6 +3181,7 @@
         }
 
         const scrollControllers = {};
+        window.scrollControllers = scrollControllers;
 
         function initInteractiveAutoScroll(trackId, wrapperId, initialSpeed = 1.1) {
             const track = document.getElementById(trackId);
@@ -3675,5 +3676,6 @@
             }
         });
     </script>
+    <script src="./cms-sync.js"></script>
 </body>
 </html>
