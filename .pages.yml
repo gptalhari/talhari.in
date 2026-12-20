@@ -1,77 +1,121 @@
+media:
+  input: ""
+  output: ""
+
 content:
   - name: site_data
+    label: "साइट डेटा (Site Data)"
     type: file
     path: data/site.json
+    format: json
     fields:
       - name: ticker_mr
-        type: text
+        label: "ताज्या सूचना (मराठी)"
+        type: string
       - name: ticker_en
-        type: text
+        label: "Latest Alerts (English)"
+        type: string
       - name: suvichar_mr
+        label: "आजचा सुविचार (मराठी)"
         type: string
       - name: suvichar_en
+        label: "Thought of the Day (English)"
         type: string
+
       - name: officials
+        label: "पदाधिकारी व कर्मचारी (Officials)"
         type: object
         fields:
           - name: sarpanch_name
+            label: "सरपंचांचे नाव"
             type: string
           - name: sarpanch_mobile
+            label: "सरपंचांचा मोबाईल"
             type: string
           - name: sarpanch_photo
+            label: "सरपंचांचा फोटो"
             type: image
           - name: gramsevak_name
+            label: "ग्रामसेवक / ग्रा.पं. अधिकारी नाव"
             type: string
           - name: gramsevak_mobile
+            label: "ग्रामसेवकांचा मोबाईल"
             type: string
           - name: gramsevak_photo
+            label: "ग्रामसेवकांचा फोटो"
             type: image
           - name: operator_name
+            label: "ऑपरेटरचे नाव"
             type: string
           - name: operator_photo
+            label: "ऑपरेटरचा फोटो"
             type: image
+
       - name: projects
+        label: "विकास कामे (Projects)"
         type: object
         list: true
         fields:
           - name: sr_no
+            label: "अ.क्र."
             type: string
           - name: name
+            label: "कामाचे नाव"
             type: string
           - name: scheme
+            label: "योजनेचे नाव"
             type: string
           - name: status
+            label: "कामाची स्थिती"
             type: string
+            default: "पूर्ण"
+
       - name: schemes_counts
+        label: "योजना लाभार्थी संख्या (Schemes Counts)"
         type: object
         fields:
           - name: pmay
+            label: "प्रधानमंत्री आवास (PMAY)"
             type: string
           - name: ramai
+            label: "रमाई आवास"
             type: string
           - name: shabari
+            label: "शबरी आवास"
             type: string
           - name: modi
+            label: "मोदी आवास"
             type: string
           - name: mregs
+            label: "मनरेगा (MREGS)"
             type: string
           - name: ujjwala
+            label: "उज्ज्वला योजना"
             type: string
           - name: ladki_bahin
+            label: "लाडकी बहीण योजना"
             type: string
+
       - name: gallery
+        label: "गॅलरी (फोटो व व्हिडिओ)"
         type: object
         list: true
         fields:
           - name: type
+            label: "प्रकार (image किंवा video)"
             type: select
             options:
               values:
                 - image
                 - video
           - name: src
-            type: file
+            label: "फोटो / व्हिडिओ फाइल"
+            type: image
           - name: poster
-            type: file
+            label: "व्हिडिओ थंबनेल (ऐच्छिक)"
+            type: image
+            required: false
           - name: fallback
-            type: string
+            label: "बॅकअप फोटो (ऐच्छिक)"
+            type: image
+            required: false
