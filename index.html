@@ -3675,5 +3675,75 @@
             }
         });
     </script>
+<script>
+(async function loadCmsSiteData() {
+  const cleanPath = (p) => (typeof p === 'string' ? p.trim().replace(/^\/+/, '') : '');
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null && String(val).trim() !== '') {
+      el.textContent = val;
+    }
+  };
+  const setPhoto = (imgId, statusId, rawSrc) => {
+    const el = document.getElementById(imgId);
+    const src = cleanPath(rawSrc);
+    if (!el || !src) return;
+    el.src = src;
+    el.onerror = () => { el.onerror = null; el.src = 'grampanchayat.jpeg'; };
+    const st = document.getElementById(statusId);
+    if (st) st.textContent = '✓ CMS फोटो';
+  };
+
+  try {
+    const res = await fetch('./data/site.json?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+
+    // सूचना व सुविचार
+    setText('ticker-mr', data.ticker_mr);
+    setText('ticker-en', data.ticker_en);
+    setText('suvichar-mr', data.suvichar_mr);
+    setText('suvichar-en', data.suvichar_en);
+
+    // पदाधिकारी
+    const off = data.officials || {};
+    setText('sarpanch-name', off.sarpanch_name);
+    if (off.sarpanch_mobile) setText('sarpanch-mobile', 'मो. ' + off.sarpanch_mobile);
+    setPhoto('previewSarpanchImg', 'status-sarpanch', off.sarpanch_photo);
+
+    setText('gramsevak-name', off.gramsevak_name);
+    if (off.gramsevak_mobile) setText('gramsevak-mobile', 'मो. ' + off.gramsevak_mobile);
+    setPhoto('previewGramsevakImg', 'status-gramsevak', off.gramsevak_photo);
+
+    setText('operator-name', off.operator_name);
+    setPhoto('previewOperatorImg', 'status-operator', off.operator_photo);
+
+    // विकास कामे
+    if (Array.isArray(data.projects) && data.projects.length && typeof renderProjects === 'function') {
+      renderProjects(data.projects);
+    }
+
+    // योजना लाभार्थी संख्या
+    const sc = data.schemes_counts || {};
+    Object.entries(sc).forEach(([key, val]) => setText('scheme-' + key, val));
+
+    // गॅलरी (जुने फोटो न पुसता नवीन पुढे जोडा)
+    if (Array.isArray(data.gallery) && data.gallery.length && Array.isArray(GALLERY_MEDIA_ITEMS)) {
+      data.gallery.forEach((newItem) => {
+        const exists = GALLERY_MEDIA_ITEMS.some(
+          (oldItem) => cleanPath(oldItem.src) === cleanPath(newItem.src)
+        );
+        if (!exists) GALLERY_MEDIA_ITEMS.unshift(newItem);
+      });
+      if (typeof renderGalleryItems === 'function') renderGalleryItems();
+      if (typeof initInteractiveAutoScroll === 'function') {
+        initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 1.4);
+      }
+    }
+  } catch (err) {
+    console.warn('site.json लोड झाला नाही:', err);
+  }
+})();
+</script>
 </body>
 </html>
