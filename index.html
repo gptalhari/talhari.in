@@ -333,6 +333,56 @@
         .scheme-links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 12px; }
         .scheme-action-link { display: inline-block; font-size: 0.82rem; font-weight: 700; padding: 5px 12px; border-radius: 7px; color: #ffffff; text-decoration: none; }
 
+        details.scheme-acc {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+        }
+        details.scheme-acc[open] {
+            background: #ffffff;
+            border-left-color: var(--secondary);
+            box-shadow: var(--shadow-sm);
+        }
+        details.scheme-acc summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.94rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        details.scheme-acc summary::-webkit-details-marker { display: none; }
+        details.scheme-acc summary::after {
+            content: "▼ माहिती पहा";
+            font-size: 0.74rem;
+            background: #e2e8f0;
+            color: var(--primary-dark);
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        details.scheme-acc[open] summary::after {
+            content: "▲ बंद करा";
+            background: #ffedd5;
+            color: var(--secondary);
+        }
+        .scheme-acc-body {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.55;
+        }
+        .scheme-acc-body p { margin-bottom: 6px; }
+
         .cert-list { list-style: none !important; padding-left: 0 !important; }
         .cert-item { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--primary); border-radius: 10px; padding: 11px 14px; margin-bottom: 12px !important; }
         .cert-item-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -693,7 +743,6 @@
             </div>
         </section>
 
-        <!-- गावाचा व कार्यालयाचा नकाशा (Google Maps) -->
         <section id="location-map" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">📍 गावाचा नकाशा (तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३)</h3>
             <h3 class="lang-hi hidden">📍 गांव का नक्शा (तलहारी, ता. किनवट, जि. नांदेड - 431803)</h3>
@@ -707,7 +756,6 @@
             </div>
         </section>
 
-        <!-- संस्कृती, रोजगार, शिक्षण व भागीदार -->
         <section id="community-hub" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">🏛️ संस्कृती, रोजगार, शिक्षण व भागीदार</h3>
             <h3 class="lang-hi hidden">🏛️ संस्कृति, रोजगार, शिक्षा व भागीदार</h3>
@@ -778,38 +826,160 @@
         </section>
 
         <div class="grid-2">
-            <section id="schemes" class="card">
-                <h3 class="lang-mr">४. शासकीय योजना व लाभार्थी माहिती</h3>
-                <h3 class="lang-hi hidden">4. सरकारी योजनाएं व लाभार्थी जानकारी</h3>
-                <h3 class="lang-en hidden">4. Government Schemes & Beneficiaries</h3>
+            <section id="schemes" class="card" style="grid-column: 1 / -1;">
+                <h3 class="lang-mr">४. शासकीय योजना, पात्रतेचे निकष व लाभार्थी माहिती</h3>
+                <h3 class="lang-hi hidden">4. सरकारी योजनाएं, पात्रता मानदंड व लाभार्थी जानकारी</h3>
+                <h3 class="lang-en hidden">4. Government Schemes, Eligibility Criteria & Beneficiaries</h3>
+
                 <div class="subtab-bar" role="tablist">
-                    <button type="button" class="subtab-btn active" onclick="openSubTab('schemes', 'schemes-housing', this)">घरकुल योजना</button>
-                    <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-welfare', this)">इतर कल्याणकारी योजना</button>
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('schemes', 'schemes-housing', this)">🏠 घरकुल योजना</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-welfare', this)">👩 महिला व बालकल्याण</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-agri', this)">🌾 शेती, रोजगार व कर्ज</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-health', this)">🏥 आरोग्य, पेन्शन व इतर</button>
                 </div>
+
                 <div id="schemes-housing" class="subtab-panel active">
-                    <ul>
-                        <li><strong>प्रधानमंत्री आवास योजना (PMAY) घरकुल योजना:</strong> ३६८ लाभार्थी.
+                    <details class="scheme-acc" open>
+                        <summary>प्रधानमंत्री आवास योजना (PMAY-G) — तल्हारी लाभार्थी: ३६८</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> पक्के घर बांधण्यासाठी ₹१,२०,००० (डोंगरी/नक्षलग्रस्त भागात ₹१,३०,०००) + मनरेगा मजुरी + शौचालय अनुदान.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> बेघर किंवा कच्चे घर असणारे कुटुंब, SECC-2011 / आवास प्लस यादीत नाव असणे आवश्यक, कुटुंबाकडे यापूर्वी पक्के घर नसावे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, जॉब कार्ड (मनरेगा), जागेचा उतारा (नमुना नं. ८ / ७/१२), रेशन कार्ड व पासपोर्ट फोटो.</p>
                             <div class="scheme-links-row">
                                 <a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx" target="_blank" class="scheme-action-link" style="background-color: #c2410c;">🌐 PMAY-G Login</a>
                                 <a href="https://pmayg.dord.gov.in/netiay/advancesearch.aspx" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🔍 लाभार्थी यादी</a>
                                 <a href="https://report.pmayg.dord.gov.in/netiay/PhysicalProgressReport/PhysicalProgresReport_SPPMAYG.aspx" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">📊 भौतिक प्रगती</a>
                             </div>
-                        </li>
-                        <li><strong>रमाई आवास योजना:</strong> ०८ लाभार्थी.</li>
-                        <li><strong>शबरी आवास योजना:</strong> ३२ लाभार्थी.</li>
-                        <li><strong>मोदी आवास योजना:</strong> २२ लाभार्थी.</li>
-                    </ul>
-                </div>
-                <div id="schemes-welfare" class="subtab-panel">
-                    <ul>
-                        <li><strong>मनरेगा (MREGS):</strong> ४० लाभार्थी / कामे. <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a></li>
-                        <li><strong>उज्ज्वला योजना:</strong> ३२५ लाभार्थी.</li>
-                        <li><strong>लाडकी बहीण योजना:</strong> ६०० लाभार्थी. <a href="https://sjsa.maharashtra.gov.in/" target="_blank">[सामाजिक न्याय विभाग]</a></li>
-                    </ul>
-                </div>
-            </section>
+                        </div>
+                    </details>
 
-            <section id="notices" class="card">
+                    <details class="scheme-acc">
+                        <summary>रमाई आवास योजना (अनुसूचित जाती / नवबौद्ध) — तल्हारी लाभार्थी: ०८</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> अनुसूचित जाती (SC) किंवा नवबौद्ध प्रवर्गातील, महाराष्ट्राचे किमान १५ वर्षे रहिवासी, वार्षिक उत्पन्न मर्यादा ₹१.२० लाख (ग्रामीण), स्वतःचे पक्के घर नसावे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी दाखला, आधार कार्ड, बँक पासबुक, जागेचा नमुना नं. ८ / ७/१२.</p>
+                        </div>
+                    </details>
+
+                    <details class="scheme-acc">
+                        <summary>शबरी आवास योजना (अनुसूचित जमाती - आदिवासी) — तल्हारी लाभार्थी: ३२</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> अनुसूचित जमाती (ST) प्रवर्गातील कुटुंब, महाराष्ट्राचे रहिवासी, स्वतःचे पक्के घर नसलेले व ग्रामसभेने निवडलेले लाभार्थी.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> अनुसूचित जमाती (ST) जात प्रमाणपत्र, आधार कार्ड, रेशन कार्ड, उत्पन्नाचा दाखला, जागेचा पुरावा, बँक पासबुक.</p>
+                        </div>
+                    </details>
+
+                    <details class="scheme-acc">
+                        <summary>मोदी आवास योजना (इतर मागासवर्ग - OBC) — तल्हारी लाभार्थी: २२</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> इतर मागासवर्ग (OBC) प्रवर्गातील, वार्षिक उत्पन्न ₹१.२० लाखांपेक्षा कमी, कुटुंबाकडे पक्के घर नसावे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> OBC जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी प्रमाणपत्र, आधार कार्ड, रेशन कार्ड, जागेचा उतारा व बँक पासबुक.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="schemes-welfare" class="subtab-panel">
+                    <details class="scheme-acc" open>
+                        <summary>मुख्यमंत्री माझी लाडकी बहीण योजना — तल्हारी लाभार्थी: ६००</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> पात्र महिलांना दरमहा ₹१,५०० थेट बँक खात्यात (DBT).</p>
+                            <p><strong>पात्रतेचे निकष:</strong> महाराष्ट्राची रहिवासी महिला, वय २१ ते ६५ वर्षे, कौटुंबिक वार्षिक उत्पन्न ₹२.५० लाखांपेक्षा कमी, कुटुंबात आयकरदाता नसावा व चारचाकी वाहन (ट्रॅक्टर वगळता) नसावे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, रहिवासी दाखला / जन्म प्रमाणपत्र / शाळा सोडल्याचा दाखला, रेशन कार्ड (पिवळे/केशरी) किंवा उत्पन्नाचा दाखला, बँक पासबुक (आधार लिंक), हमीपत्र.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://ladakibahin.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #c2410c;">🌐 अधिकृत पोर्टल</a>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="scheme-acc">
+                        <summary>प्रधानमंत्री उज्ज्वला योजना (मोफत गॅस कनेक्शन) — तल्हारी लाभार्थी: ३२५</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> दारिद्र्यरेषेखालील (BPL) / अंत्योदय / अनुसूचित जाती-जमाती कुटुंबातील १८ वर्षांवरील महिला, ज्यांच्या घरात यापूर्वी गॅस कनेक्शन नाही.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, रेशन कार्ड, बँक पासबुक व पासपोर्ट आकाराचे फोटो.</p>
+                        </div>
+                    </details>
+
+                    <details class="scheme-acc">
+                        <summary>लेक लाडकी योजना / सुकन्या समृद्धी योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष (लेक लाडकी):</strong> पिवळे किंवा केशरी रेशन कार्डधारक कुटुंबात १ एप्रिल २०२३ नंतर जन्मलेल्या मुलींसाठी टप्प्याटप्प्याने एकूण ₹१,०१,००० चे अर्थसहाय्य.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> मुलीचा जन्म दाखला, आई-वडिलांचे आधार कार्ड, रेशन कार्ड, बँक पासबुक व शाळेचे बोनाफाईड (पुढील टप्प्यांसाठी).</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="schemes-agri" class="subtab-panel">
+                    <details class="scheme-acc" open>
+                        <summary>मनरेगा (MGNREGS) — तल्हारी लाभार्थी/कामे: ४०</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> प्रत्येक ग्रामीण कुटुंबास वर्षाला १०० दिवस अकुशल रोजगाराची हमी; तसेच सिंचन विहीर, फळबाग, गोठा व शोषखड्डा यांसारखी वैयक्तिक कामे.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> १८ वर्षांवरील कोणताही ग्रामीण नागरिक जो अकुशल काम करण्यास तयार आहे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, रेशन कार्ड (वैयक्तिक कामांसाठी ७/१२ व ८-अ उतारा आवश्यक).</p>
+                            <div class="scheme-links-row">
+                                <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">🌐 मनरेगा पोर्टल</a>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="scheme-acc">
+                        <summary>पीएम किसान सन्मान निधी (PM-KISAN) व नमो शेतकरी योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> पात्र शेतकरी कुटुंबाला वार्षिक ₹६,००० (PM-KISAN) + ₹६,००० (नमो शेतकरी महासन्मान निधी) = एकूण ₹१२,०००.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> स्वतःच्या नावावर शेतजमीन असणे आवश्यक, e-KYC व बँक खाते आधारशी लिंक (NPCI) असणे बंधनकारक, आयकरदाता नसावा.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> ७/१२ व ८-अ उतारा, आधार कार्ड, बँक पासबुक व मोबाईल नंबर.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://pmkisan.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #166534;">🌐 PM-KISAN पोर्टल</a>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="scheme-acc">
+                        <summary>मुख्यमंत्री ग्रामीण पशुधन उद्योजकता / किसान क्रेडिट कार्ड (KCC) व पीक विमा</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> पोल्ट्री, शेळीपालन, दुग्धव्यवसाय यासाठी स्वतःची/भाडेतत्त्वावरील जागा (७/१२), ग्रामपंचायत NOC व प्रशिक्षण/अनुभव; पीक विम्यासाठी चालू हंगामाचा पीक पेरा.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> ७/१२ उतारा, आधार कार्ड, बँक पासबुक, ग्रामपंचायत ना-हरकत प्रमाणपत्र (NOC), प्रकल्प अहवाल.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://pmfby.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🌐 पीक विमा (PMFBY)</a>
+                                <a href="https://mahadbt.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #0369a1;">🌐 MahaDBT कृषी योजना</a>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="schemes-health" class="subtab-panel">
+                    <details class="scheme-acc" open>
+                        <summary>आयुष्मान भारत (PM-JAY) व महात्मा फुले जन आरोग्य योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> कुटुंबास दरवर्षी ₹५ लाखांपर्यंत मोफत उपचाराचे आरोग्य विमा संरक्षण.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> पिवळे, केशरी व पांढरे रेशन कार्डधारक सर्व पात्र कुटुंबे (महाराष्ट्र शासनाच्या विस्तारित योजनेनुसार).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> रेशन कार्ड, आधार कार्ड व नोंदणीकृत मोबाईल नंबर.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://beneficiary.nha.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">🌐 आयुष्मान कार्ड डाउनलोड</a>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="scheme-acc">
+                        <summary>संजय गांधी निराधार / श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> पात्र निराधार, विधवा, दिव्यांग व ज्येष्ठ नागरिकांना दरमहा ₹१,५०० पेन्शन.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> महाराष्ट्राचे किमान १५ वर्षे रहिवासी; वय ६५ वर्षे किंवा अधिक (श्रावणबाळ), किंवा निराधार/विधवा/दिव्यांग/गंभीर आजारी व्यक्ती; वार्षिक कौटुंबिक उत्पन्न मर्यादा ₹२१,००० ते ₹५०,००० (वर्गवारीनुसार).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> वयाचा पुरावा, उत्पन्नाचा दाखला, रहिवासी दाखला, आधार कार्ड, बँक पासबुक, विधवा असल्यास पतीचा मृत्यू दाखला / दिव्यांग असल्यास प्रमाणपत्र.</p>
+                        </div>
+                    </details>
+
+                    <details class="scheme-acc">
+                        <summary>स्वच्छ भारत मिशन (वैयक्तिक शौचालय अनुदान) व पीएम सूर्यघर मोफत वीज योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> ज्यांच्या घरात शौचालय नाही अशा कुटुंबांना ₹१२,००० अनुदान (SBM); स्वतःचे छत व वीज कनेक्शन असलेल्या घरांसाठी सौर ऊर्जेवर शासकीय सबसिडी (PM Surya Ghar).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, घरपट्टी/नमुना ८ उतारा, वीज बिल (सूर्यघर साठी).</p>
+                            <div class="scheme-links-row">
+                                <a href="https://sjsa.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🌐 सामाजिक न्याय विभाग</a>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section><section id="notices" class="card" style="grid-column: 1 / -1;">
                 <h3 class="lang-mr">५. ग्रामसभा सूचना व डाउनलोड विभाग</h3>
                 <h3 class="lang-hi hidden">5. ग्रामसभा सूचनाएं व डाउनलोड विभाग</h3>
                 <h3 class="lang-en hidden">5. Gram Sabha Notices & Downloads</h3>
@@ -915,7 +1085,9 @@
                     </div>
                 </div>
             </details>
-        </section><section id="services" class="card" style="margin-bottom: 35px;">
+        </section>
+
+        <section id="services" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">८. नागरिक सेवा, दाखले आणि ऑनलाइन कर भरणा</h3>
             <h3 class="lang-hi hidden">8. नागरिक सेवाएं, प्रमाणपत्र और ऑनलाइन कर भुगतान</h3>
             <h3 class="lang-en hidden">8. Citizen Services, Certificates & Tax Payment</h3>
@@ -932,7 +1104,6 @@
                         <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 12px;">प्रत्येक दाखल्यासाठी आवश्यक माहिती व कागदपत्रांच्या तपशीलासहित अर्ज फॉर्म दिलेला आहे. नमुना PDF डाउनलोड करा किंवा संबंधित दाखल्यासमोर <strong>"ऑनलाइन अर्ज करा"</strong> वर क्लिक करा:</p>
 
                         <ul class="cert-list">
-                            <!-- 1. Birth & Death -->
                             <li class="cert-item">
                                 <div class="cert-item-header">
                                     <span class="cert-title">१. जन्म व मृत्यू दाखला</span>
@@ -1010,7 +1181,6 @@
                                 </div>
                             </li>
 
-                            <!-- 2. Marriage Registration -->
                             <li class="cert-item">
                                 <div class="cert-item-header">
                                     <span class="cert-title">२. विवाह नोंदणी प्रमाणपत्र</span>
@@ -1085,7 +1255,6 @@
                                 </div>
                             </li>
 
-                            <!-- 3. Namuna No. 8 -->
                             <li class="cert-item">
                                 <div class="cert-item-header">
                                     <span class="cert-title">३. नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)</span>
@@ -1156,7 +1325,6 @@
                                 </div>
                             </li>
 
-                            <!-- 4. BPL Certificate -->
                             <li class="cert-item">
                                 <div class="cert-item-header">
                                     <span class="cert-title">४. दारिद्र्यरेषेखालील (BPL) दाखला</span>
@@ -1359,7 +1527,6 @@
                     </div>
                 </div>
 
-                <!-- तक्रार स्थिती ट्रॅकिंग -->
                 <div class="card" style="margin-top: 20px; background: #f8fafc;">
                     <h4>🔍 तक्रार / अर्ज स्थिती तपासा (Token Lookup)</h4>
                     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
@@ -2015,7 +2182,7 @@
 
             const rawQuery = inputEl.value.trim();
             const query = rawQuery.toLowerCase();
-            const itemSelectors = '.stat-card, .gallery-card, .official-card, .project-scroll-card, #projectsTable tbody tr, #rtiTable tbody tr, .card li, .progress-item';
+            const itemSelectors = '.stat-card, .gallery-card, .official-card, .project-scroll-card, #projectsTable tbody tr, #rtiTable tbody tr, .card li, .progress-item, details.scheme-acc';
             const items = document.querySelectorAll(itemSelectors);
             const cards = document.querySelectorAll('.container .card, #projectsTable, #rtiTable');
 
