@@ -333,54 +333,13 @@
         .scheme-links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 12px; }
         .scheme-action-link { display: inline-block; font-size: 0.82rem; font-weight: 700; padding: 5px 12px; border-radius: 7px; color: #ffffff; text-decoration: none; }
 
-        details.scheme-acc {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            border-radius: 10px;
-            padding: 10px 14px;
-            margin-bottom: 10px;
-            transition: all 0.2s ease;
-        }
-        details.scheme-acc[open] {
-            background: #ffffff;
-            border-left-color: var(--secondary);
-            box-shadow: var(--shadow-sm);
-        }
-        details.scheme-acc summary {
-            cursor: pointer;
-            font-weight: 700;
-            color: var(--primary-dark);
-            font-size: 0.94rem;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
+        details.scheme-acc { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+        details.scheme-acc[open] { background: #ffffff; border-left-color: var(--secondary); box-shadow: var(--shadow-sm); }
+        details.scheme-acc summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); font-size: 0.94rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         details.scheme-acc summary::-webkit-details-marker { display: none; }
-        details.scheme-acc summary::after {
-            content: "▼ माहिती पहा";
-            font-size: 0.74rem;
-            background: #e2e8f0;
-            color: var(--primary-dark);
-            padding: 2px 9px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        details.scheme-acc[open] summary::after {
-            content: "▲ बंद करा";
-            background: #ffedd5;
-            color: var(--secondary);
-        }
-        .scheme-acc-body {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed #cbd5e1;
-            font-size: 0.88rem;
-            color: #334155;
-            line-height: 1.55;
-        }
+        details.scheme-acc summary::after { content: "▼ माहिती पहा"; font-size: 0.74rem; background: #e2e8f0; color: var(--primary-dark); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+        details.scheme-acc[open] summary::after { content: "▲ बंद करा"; background: #ffedd5; color: var(--secondary); }
+        .scheme-acc-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 0.88rem; color: #334155; line-height: 1.55; }
         .scheme-acc-body p { margin-bottom: 6px; }
 
         .cert-list { list-style: none !important; padding-left: 0 !important; }
@@ -419,8 +378,6 @@
 
         .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
         .badge-done { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
-        .badge-ongoing { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-        .badge-planned { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
 
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.9rem; }
@@ -577,6 +534,7 @@
             <li><a href="#rti-4-1-b" class="rti-trigger lang-mr">RTI ४(१)(ख)</a><a href="#rti-4-1-b" class="rti-trigger lang-hi hidden">RTI 4(1)(b)</a><a href="#rti-4-1-b" class="rti-trigger lang-en hidden">RTI 4(1)(b)</a></li>
             <li><a href="#location-map" class="lang-mr">नकाशा</a><a href="#location-map" class="lang-hi hidden">नक्शा</a><a href="#location-map" class="lang-en hidden">Map</a></li>
             <li><a href="#community-hub" class="lang-mr">संस्कृती व रोजगार</a><a href="#community-hub" class="lang-hi hidden">संस्कृति व रोजगार</a><a href="#community-hub" class="lang-en hidden">Culture & Jobs</a></li>
+            <li><a href="#digital-library" class="lang-mr">डिजिटल ग्रंथालय</a><a href="#digital-library" class="lang-hi hidden">डिजिटल पुस्तकालय</a><a href="#digital-library" class="lang-en hidden">Digital Library</a></li>
             <li><a href="#services" class="lang-mr">नागरिक सेवा</a><a href="#services" class="lang-hi hidden">नागरिक सेवाएं</a><a href="#services" class="lang-en hidden">Services</a></li>
             <li><a href="#environment" class="lang-mr">पर्यावरण व कृषी</a><a href="#environment" class="lang-hi hidden">पर्यावरण व कृषि</a><a href="#environment" class="lang-en hidden">Env & Agri</a></li>
             <li><a href="#grievance" class="lang-mr">तक्रार व संपर्क</a><a href="#grievance" class="lang-hi hidden">शिकायत व संपर्क</a><a href="#grievance" class="lang-en hidden">Contact</a></li>
@@ -626,7 +584,6 @@
     </section>
 
     <div class="container">
-
         <h2 class="section-title">
             <span class="lang-mr">गाव एक दृष्टिक्षेपात (त्वरित माहिती)</span>
             <span class="lang-hi hidden">गांव एक नज़र में (त्वरित जानकारी)</span>
@@ -748,11 +705,7 @@
             <h3 class="lang-hi hidden">📍 गांव का नक्शा (तलहारी, ता. किनवट, जि. नांदेड - 431803)</h3>
             <h3 class="lang-en hidden">📍 Village Map (Talhari, Tal. Kinwat, Dist. Nanded - 431803)</h3>
             <div style="width: 100%; height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
-                <iframe
-                    src="https://www.google.com/maps?q=Talhari,+Kinwat,+Nanded,+Maharashtra+431803&output=embed"
-                    width="100%" height="100%" style="border:0;" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade" title="ग्रामपंचायत तल्हारी नकाशा">
-                </iframe>
+                <iframe src="https://www.google.com/maps?q=Talhari,+Kinwat,+Nanded,+Maharashtra+431803&output=embed" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="ग्रामपंचायत तल्हारी नकाशा"></iframe>
             </div>
         </section>
 
@@ -766,21 +719,62 @@
                 <button type="button" class="subtab-btn" onclick="openSubTab('community-hub', 'hub-edu', this)">शिक्षण व युवक कोपरा</button>
                 <button type="button" class="subtab-btn" onclick="openSubTab('community-hub', 'hub-partners', this)">NGO / CSR भागीदार</button>
             </div>
-            <div id="hub-culture" class="subtab-panel active">
-                <p id="cms-culture">पारंपरिक सण-उत्सव, ग्रामदैवत यात्रा, लोककला व वनसंपदा; जुन्या फोटोंची नोंद व ज्येष्ठांच्या आठवणी संकलनाधीन.</p>
-            </div>
-            <div id="hub-jobs" class="subtab-panel">
-                <p id="cms-jobs">सेवा सहकारी सोसायटी, ०३ शेतकरी गट व स्थानिक कुशल कारागिरांची (सुतार, गवंडी, वायरमन, टेलर) यादी अद्ययावत करणे सुरू.</p>
-            </div>
-            <div id="hub-edu" class="subtab-panel">
-                <p id="cms-edu">जि.प. शाळा, अंगणवाडी, शिष्यवृत्ती व महाडीबीटी मार्गदर्शन, क्रीडा व युवा सहभाग.</p>
-            </div>
-            <div id="hub-partners" class="subtab-panel">
-                <p id="cms-partners">ग्राम विकास विभाग, जि.प. नांदेड व पंचायत समिती किनवट; NGO/CSR नोंदी ग्रामसभा मान्यतेनंतर जोडल्या जातील.</p>
-            </div>
+            <div id="hub-culture" class="subtab-panel active"><p id="cms-culture">पारंपरिक सण-उत्सव, ग्रामदैवत यात्रा, लोककला व वनसंपदा; जुन्या फोटोंची नोंद व ज्येष्ठांच्या आठवणी संकलनाधीन.</p></div>
+            <div id="hub-jobs" class="subtab-panel"><p id="cms-jobs">सेवा सहकारी सोसायटी, ०३ शेतकरी गट व स्थानिक कुशल कारागिरांची (सुतार, गवंडी, वायरमन, टेलर) यादी अद्ययावत करणे सुरू.</p></div>
+            <div id="hub-edu" class="subtab-panel"><p id="cms-edu">जि.प. शाळा, अंगणवाडी, शिष्यवृत्ती व महाडीबीटी मार्गदर्शन, क्रीडा व युवा सहभाग.</p></div>
+            <div id="hub-partners" class="subtab-panel"><p id="cms-partners">ग्राम विकास विभाग, जि.प. नांदेड व पंचायत समिती किनवट; NGO/CSR नोंदी ग्रामसभा मान्यतेनंतर जोडल्या जातील.</p></div>
         </section>
 
-        <section id="projects">
+        <section id="digital-library" class="card" style="margin-bottom: 35px;">
+            <h3 class="lang-mr">📚 ग्रामपंचायत डिजिटल ग्रंथालय व ई-लर्निंग केंद्र (Digital Library)</h3>
+            <h3 class="lang-hi hidden">📚 ग्रामपंचायत डिजिटल पुस्तकालय व ई-लर्निंग केंद्र</h3>
+            <h3 class="lang-en hidden">📚 Gram Panchayat Digital Library & E-Learning Hub</h3>
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('digital-library', 'lib-books', this)">📖 शासकीय ई-पुस्तके व पाठ्यपुस्तके</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('digital-library', 'lib-mpsc', this)">🎓 स्पर्धा परीक्षा व करिअर मार्गदर्शन</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('digital-library', 'lib-agri-gr', this)">🌾 कृषी, कायदा व शासन निर्णय (GR)</button>
+            </div>
+            <div id="lib-books" class="subtab-panel active">
+                <div class="grid-3" style="margin-bottom: 0;">
+                    <div class="official-card" style="text-align: left;"><div class="official-role">📘 ई-बालभारती (eBalbharati)</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">इयत्ता १ ली ते १२ वी ची मराठी, हिंदी व इंग्रजी माध्यमाची सर्व पाठ्यपुस्तके PDF स्वरूपात मोफत डाउनलोड करा.</p><a href="https://books.ebalbharati.in/" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.82rem; padding: 7px 14px;">पुस्तके डाउनलोड करा</a></div>
+                    <div class="official-card" style="text-align: left;"><div class="official-role">🏛️ नॅशनल डिजिटल लायब्ररी (NDLI)</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">भारत सरकारचे राष्ट्रीय डिजिटल ग्रंथालय — शालेय, महाविद्यालयीन व संदर्भ ग्रंथ मोफत वाचा.</p><a href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="font-size: 0.82rem; padding: 7px 14px;">NDLI उघडा</a></div>
+                    <div class="official-card" style="text-align: left;"><div class="official-role">📱 दीक्षा (DIKSHA) ई-लर्निंग</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">विद्यार्थी व शिक्षकांसाठी डिजिटल धडे, व्हिडिओ लेक्चर्स आणि QR कोड आधारित अभ्यास साहित्य.</p><a href="https://diksha.gov.in/" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.82rem; padding: 7px 14px;">अभ्यास सुरू करा</a></div>
+                </div>
+            </div>
+            <div id="lib-mpsc" class="subtab-panel">
+                <div class="grid-3" style="margin-bottom: 0;">
+                    <div class="official-card" style="text-align: left;"><div class="official-role">🏆 MPSC व सरळसेवा भरती</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">महाराष्ट्र लोकसेवा आयोग अभ्यासक्रम, मागील प्रश्नपत्रिका व अधिकृत जाहिराती.</p><a href="https://mpsc.gov.in/" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.82rem; padding: 7px 14px;">MPSC पोर्टल</a></div>
+                    <div class="official-card" style="text-align: left;"><div class="official-role">🇮🇳 UPSC व केंद्रीय परीक्षा</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">NCERT पुस्तके (इयत्ता ६ वी ते १२ वी) व केंद्रीय परीक्षा माहिती.</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="font-size: 0.82rem; padding: 7px 14px;">NCERT ई-पुस्तके</a></div>
+                    <div class="official-card" style="text-align: left;"><div class="official-role">💻 SWAYAM व कौशल्य विकास</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">युवकांसाठी मोफत ऑनलाइन कोर्सेस, संगणक प्रशिक्षण व प्रमाणपत्र अभ्यासक्रम.</p><a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.82rem; padding: 7px 14px;">कोर्सेस पहा</a></div>
+                </div>
+            </div>
+            <div id="lib-agri-gr" class="subtab-panel">
+                <ul>
+                    <li>📜 <strong>महाराष्ट्र शासन निर्णय (GR):</strong> <a href="https://gr.maharashtra.gov.in/1145/Government-Resolutions" target="_blank" rel="noopener noreferrer"><strong>शासन निर्णय पोर्टल उघडा</strong></a></li>
+                    <li>📘 <strong>पंचायतराज प्रशिक्षण साहित्य (YASHADA):</strong> <a href="https://www.yashada.org/" target="_blank" rel="noopener noreferrer"><strong>यशदा पुणे</strong></a></li>
+                    <li>🌱 <strong>कृषी विभाग मार्गदर्शिका:</strong> <a href="https://krishi.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer"><strong>कृषी विभाग महाराष्ट्र</strong></a></li>
+                    <li>📰 <strong>शासकीय लोकराज्य / DGIPR:</strong> <a href="https://dgipr.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer"><strong>महासंवाद / लोकराज्य वाचा</strong></a></li>
+                </ul>
+            </div>
+            <div style="margin-top: 22px; padding: 18px; background: #f8fafc; border: 1.5px dashed var(--primary); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;">
+                <div style="flex: 1 1 300px;">
+                    <h4 style="color: var(--primary-dark); margin-bottom: 6px;">🔗 डिजिटल ग्रंथालय लिंक व QR कोड</h4>
+                    <p style="font-size: 0.88rem; color: var(--muted-text); margin-bottom: 10px;">तुमची लाईव्ह वेबसाइट लिंक खाली टाका — QR कोड आपोआप अपडेट होईल.</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <input type="url" id="libQrUrlInput" value="https://gptalhari.in/#digital-library" style="flex: 1 1 220px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem;">
+                        <button type="button" class="btn" style="padding: 8px 14px; font-size: 0.85rem;" onclick="renderDigitalLibraryQR()">QR अपडेट करा</button>
+                    </div>
+                    <p style="font-size: 0.85rem;"><strong>थेट लिंक:</strong> <a id="libQrDirectLink" href="https://gptalhari.in/#digital-library" target="_blank" rel="noopener noreferrer">https://gptalhari.in/#digital-library</a></p>
+                    <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-accent" style="padding: 8px 15px; font-size: 0.85rem;" onclick="downloadDigitalLibraryQR()">⬇️ QR कोड PNG डाउनलोड करा</button>
+                    </div>
+                </div>
+                <div style="text-align: center; background: #ffffff; padding: 12px; border-radius: 12px; border: 1px solid var(--border);">
+                    <div id="libQrCanvas" style="width: 170px; height: 170px; display: flex; align-items: center; justify-content: center;"></div>
+                    <div style="font-size: 0.78rem; font-weight: 700; color: var(--primary-dark); margin-top: 6px;">स्कॅन करून ई-लायब्ररी उघडा</div>
+                </div>
+            </div>
+        </section><section id="projects">
             <h2 class="section-title">
                 <span class="lang-mr">३. भाग : विकास कामे</span>
                 <span class="lang-hi hidden">3. भाग : विकास कार्य</span>
@@ -852,7 +846,6 @@
                             </div>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>रमाई आवास योजना (अनुसूचित जाती / नवबौद्ध) — तल्हारी लाभार्थी: ०८</summary>
                         <div class="scheme-acc-body">
@@ -860,7 +853,6 @@
                             <p><strong>आवश्यक कागदपत्रे:</strong> जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी दाखला, आधार कार्ड, बँक पासबुक, जागेचा नमुना नं. ८ / ७/१२.</p>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>शबरी आवास योजना (अनुसूचित जमाती - आदिवासी) — तल्हारी लाभार्थी: ३२</summary>
                         <div class="scheme-acc-body">
@@ -868,7 +860,6 @@
                             <p><strong>आवश्यक कागदपत्रे:</strong> अनुसूचित जमाती (ST) जात प्रमाणपत्र, आधार कार्ड, रेशन कार्ड, उत्पन्नाचा दाखला, जागेचा पुरावा, बँक पासबुक.</p>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>मोदी आवास योजना (इतर मागासवर्ग - OBC) — तल्हारी लाभार्थी: २२</summary>
                         <div class="scheme-acc-body">
@@ -890,7 +881,6 @@
                             </div>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>प्रधानमंत्री उज्ज्वला योजना (मोफत गॅस कनेक्शन) — तल्हारी लाभार्थी: ३२५</summary>
                         <div class="scheme-acc-body">
@@ -898,7 +888,6 @@
                             <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, रेशन कार्ड, बँक पासबुक व पासपोर्ट आकाराचे फोटो.</p>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>लेक लाडकी योजना / सुकन्या समृद्धी योजना</summary>
                         <div class="scheme-acc-body">
@@ -920,7 +909,6 @@
                             </div>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>पीएम किसान सन्मान निधी (PM-KISAN) व नमो शेतकरी योजना</summary>
                         <div class="scheme-acc-body">
@@ -932,7 +920,6 @@
                             </div>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>मुख्यमंत्री ग्रामीण पशुधन उद्योजकता / किसान क्रेडिट कार्ड (KCC) व पीक विमा</summary>
                         <div class="scheme-acc-body">
@@ -958,7 +945,6 @@
                             </div>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>संजय गांधी निराधार / श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजना</summary>
                         <div class="scheme-acc-body">
@@ -967,7 +953,6 @@
                             <p><strong>आवश्यक कागदपत्रे:</strong> वयाचा पुरावा, उत्पन्नाचा दाखला, रहिवासी दाखला, आधार कार्ड, बँक पासबुक, विधवा असल्यास पतीचा मृत्यू दाखला / दिव्यांग असल्यास प्रमाणपत्र.</p>
                         </div>
                     </details>
-
                     <details class="scheme-acc">
                         <summary>स्वच्छ भारत मिशन (वैयक्तिक शौचालय अनुदान) व पीएम सूर्यघर मोफत वीज योजना</summary>
                         <div class="scheme-acc-body">
@@ -979,7 +964,9 @@
                         </div>
                     </details>
                 </div>
-            </section><section id="notices" class="card" style="grid-column: 1 / -1;">
+            </section>
+
+            <section id="notices" class="card" style="grid-column: 1 / -1;">
                 <h3 class="lang-mr">५. ग्रामसभा सूचना व डाउनलोड विभाग</h3>
                 <h3 class="lang-hi hidden">5. ग्रामसभा सूचनाएं व डाउनलोड विभाग</h3>
                 <h3 class="lang-en hidden">5. Gram Sabha Notices & Downloads</h3>
@@ -1085,9 +1072,7 @@
                     </div>
                 </div>
             </details>
-        </section>
-
-        <section id="services" class="card" style="margin-bottom: 35px;">
+        </section><section id="services" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">८. नागरिक सेवा, दाखले आणि ऑनलाइन कर भरणा</h3>
             <h3 class="lang-hi hidden">8. नागरिक सेवाएं, प्रमाणपत्र और ऑनलाइन कर भुगतान</h3>
             <h3 class="lang-en hidden">8. Citizen Services, Certificates & Tax Payment</h3>
@@ -1573,6 +1558,7 @@
                     <li><a href="#about">• ग्रामपंचायतीबद्दल व पदाधिकारी</a></li>
                     <li><a href="#location-map">• गावाचा नकाशा</a></li>
                     <li><a href="#community-hub">• संस्कृती, रोजगार व शिक्षण</a></li>
+                    <li><a href="#digital-library">• डिजिटल ग्रंथालय व QR</a></li>
                     <li><a href="#gallery">• छायाचित्रे व व्हिडिओ</a></li>
                     <li><a href="#dashboard">• प्रगती डॅशबोर्ड</a></li>
                     <li><a href="#projects">• प्रमुख विकास कामे</a></li>
@@ -2284,6 +2270,8 @@
             document.querySelectorAll('a.rti-trigger').forEach(link => {
                 link.addEventListener('click', function (e) { e.preventDefault(); openRtiDropdownAndScroll(); });
             });
+
+            setTimeout(renderDigitalLibraryQR, 350);
         });
 
         document.addEventListener('keydown', function (e) {
@@ -2295,6 +2283,51 @@
                 }
             }
         });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script>
+        function renderDigitalLibraryQR() {
+            const container = document.getElementById('libQrCanvas');
+            const linkInput = document.getElementById('libQrUrlInput');
+            const linkAnchor = document.getElementById('libQrDirectLink');
+            if (!container || !linkInput) return;
+
+            const targetUrl = (linkInput.value || 'https://gptalhari.in/#digital-library').trim();
+            if (linkAnchor) {
+                linkAnchor.href = targetUrl;
+                linkAnchor.textContent = targetUrl;
+            }
+
+            container.innerHTML = '';
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(container, {
+                    text: targetUrl,
+                    width: 170,
+                    height: 170,
+                    colorDark: '#172554',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                container.innerHTML = '<div style="padding:14px;font-size:0.82rem;color:#334155;">QR लायब्ररी लोड होत आहे... इंटरनेट चालू असल्यास पान रिफ्रेश करा.</div>';
+            }
+        }
+
+        function downloadDigitalLibraryQR() {
+            const container = document.getElementById('libQrCanvas');
+            if (!container) return;
+            const canvas = container.querySelector('canvas');
+            const img = container.querySelector('img');
+            const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+            if (!dataUrl) return;
+
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = 'gp-talhari-digital-library-qr.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
     </script>
 </body>
 </html>
