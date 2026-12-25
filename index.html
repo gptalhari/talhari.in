@@ -393,4 +393,519 @@
                     </table>
                 </div>
             </details>
+        </section><section id="services" class="card" style="margin-bottom:28px;">
+            <h3>८. नागरिक सेवा, दाखले आणि ऑनलाइन कर भरणा</h3>
+            <div class="subtab-bar">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('services','services-rts',this)">दाखले व पोर्टल्स</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('services','services-tax',this)">ऑनलाइन कर भरणा (QR)</button>
+            </div>
+            <div id="services-rts" class="subtab-panel active">
+                <div class="grid-2" style="margin-bottom:0;">
+                    <div>
+                        <ul class="cert-list">
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">१. जन्म व मृत्यू दाखला</span>
+                                    <div class="cert-actions">
+                                        <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf" class="cert-pdf-btn">PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-birthdeath')">ऑनलाइन अर्ज</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-birthdeath" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar"><strong>जन्म / मृत्यू दाखला</strong><button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-birthdeath')">✕</button></div>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event,'जन्म / मृत्यू दाखला')">
+                                        <input type="hidden" name="certificate_type" value="जन्म / मृत्यू दाखला">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="दाखला अर्ज - जन्म/मृत्यू">
+                                        <input type="hidden" name="_captcha" value="false">
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group"><label>प्रकार *</label><select name="sub_type" required><option value="जन्म दाखला">जन्म दाखला</option><option value="मृत्यू दाखला">मृत्यू दाखला</option></select></div>
+                                            <div class="form-group"><label>अर्जदाराचे नाव *</label><input type="text" name="applicant_name" required></div>
+                                            <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" required></div>
+                                            <div class="form-group"><label>व्यक्तीचे नाव *</label><input type="text" name="person_name" required></div>
+                                            <div class="form-group"><label>दिनांक *</label><input type="date" name="event_date" required></div>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">२. विवाह नोंदणी प्रमाणपत्र</span>
+                                    <div class="cert-actions">
+                                        <a href="lagn.pdf" target="_blank" download="marriage-registration-form.pdf" class="cert-pdf-btn">PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-marriage')">ऑनलाइन अर्ज</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-marriage" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar"><strong>विवाह नोंदणी</strong><button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-marriage')">✕</button></div>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event,'विवाह नोंदणी प्रमाणपत्र')">
+                                        <input type="hidden" name="certificate_type" value="विवाह नोंदणी प्रमाणपत्र">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="दाखला अर्ज - विवाह नोंदणी">
+                                        <input type="hidden" name="_captcha" value="false">
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group"><label>वराचे नाव *</label><input type="text" name="husband_name" required></div>
+                                            <div class="form-group"><label>वधूचे नाव *</label><input type="text" name="wife_name" required></div>
+                                            <div class="form-group"><label>विवाह दिनांक *</label><input type="date" name="marriage_date" required></div>
+                                            <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" required></div>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">३. नमुना नंबर ८ चा उतारा</span>
+                                    <div class="cert-actions">
+                                        <a href="8.pdf" target="_blank" download="namuna no.8.pdf" class="cert-pdf-btn">PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-namuna8')">ऑनलाइन अर्ज</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-namuna8" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar"><strong>नमुना नंबर ८</strong><button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-namuna8')">✕</button></div>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event,'नमुना नंबर ८ चा उतारा')">
+                                        <input type="hidden" name="certificate_type" value="नमुना नंबर ८ चा उतारा">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="दाखला अर्ज - नमुना ८">
+                                        <input type="hidden" name="_captcha" value="false">
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group"><label>मालकाचे नाव *</label><input type="text" name="owner_name" required></div>
+                                            <div class="form-group"><label>घर/मिळकत क्र. *</label><input type="text" name="property_no" required></div>
+                                            <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" required></div>
+                                            <div class="form-group"><label>प्रभाग *</label><select name="ward_no"><option>प्रभाग ०१</option><option>प्रभाग ०२</option><option>प्रभाग ०३</option></select></div>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">४. BPL दाखला</span>
+                                    <div class="cert-actions">
+                                        <a href="bpl.pdf" target="_blank" download="bpl-certificate-form.pdf" class="cert-pdf-btn">PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-bpl')">ऑनलाइन अर्ज</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-bpl" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar"><strong>BPL दाखला</strong><button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-bpl')">✕</button></div>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event,'BPL दाखला')">
+                                        <input type="hidden" name="certificate_type" value="BPL दाखला">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="दाखला अर्ज - BPL">
+                                        <input type="hidden" name="_captcha" value="false">
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group"><label>अर्जदाराचे नाव *</label><input type="text" name="applicant_name" required></div>
+                                            <div class="form-group"><label>रेशन कार्ड क्र. *</label><input type="text" name="ration_card" required></div>
+                                            <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" required></div>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>महत्त्वाचे पोर्टल्स</h4>
+                        <ul>
+                            <li><a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank">आपले सरकार</a></li>
+                            <li><a href="https://crsorgi.gov.in/" target="_blank">CRS पोर्टल</a></li>
+                            <li><a href="https://bhulekh.mahabhumi.gov.in/" target="_blank">महाभूलेख</a></li>
+                            <li><a href="https://mahadbt.maharashtra.gov.in/" target="_blank">MahaDBT</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div id="services-tax" class="subtab-panel">
+                <div style="text-align:center;max-width:360px;margin:0 auto;">
+                    <img src="qrcode.jpg" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:10px;" onerror="this.src='grampanchayat.jpeg';">
+                </div>
+            </div>
         </section>
+
+        <section id="environment" class="card" style="margin-bottom:28px;">
+            <h3>९. पर्यावरण व कृषी</h3>
+            <p><strong>खरीप:</strong> सोयाबीन, कापूस, हळद, ज्वारी, तूर, मका | <strong>रब्बी:</strong> हरभरा, गहू, करडी</p>
+            <div class="agri-links-wrap">
+                <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background:#1e3a8a;">MSAMB</a>
+                <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background:#c2410c;">Agmarknet</a>
+                <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background:#0369a1;">IMD</a>
+            </div>
+        </section>
+
+        <section id="grievance" class="card">
+            <h3>१०. तक्रार निवारण व संपर्क</h3>
+            <div class="subtab-bar">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('grievance','grievance-form-panel',this)">तक्रार फॉर्म</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('grievance','grievance-contact-panel',this)">संपर्क</button>
+            </div>
+            <div id="grievance-form-panel" class="subtab-panel active">
+                <form id="grievanceForm" action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitGrievanceWithToken(event)">
+                    <input type="hidden" name="token_id" id="grievanceTokenInput">
+                    <input type="hidden" name="_subject" id="grievanceSubject" value="तक्रार - ग्रामपंचायत तल्हारी">
+                    <input type="hidden" name="_captcha" value="false">
+                    <div class="form-group"><label>नाव *</label><input type="text" name="name" id="grievanceName" required></div>
+                    <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" id="grievanceMobile" required></div>
+                    <div class="form-group"><label>प्रकार *</label><select name="category" id="grievanceCategory"><option value="तक्रार">तक्रार</option><option value="सूचना">सूचना</option><option value="स्वयंसेवक">स्वयंसेवक</option></select></div>
+                    <div class="form-group"><label>तपशील *</label><textarea name="message" id="grievanceMessage" rows="3" required></textarea></div>
+                    <button type="submit" class="btn" id="grievanceSubmitBtn">सबमिट करा</button>
+                </form>
+
+                <div id="tokenSummaryCard" class="token-receipt" style="display:none;">
+                    <div class="token-header"><strong>पावती</strong><span class="token-badge" id="displayTokenId"></span></div>
+                    <div class="token-row"><strong>वेळ:</strong> <span id="displayTokenTime"></span></div>
+                    <div class="token-row"><strong>नाव:</strong> <span id="displayTokenName"></span></div>
+                    <div class="token-row"><strong>मोबाईल:</strong> <span id="displayTokenMobile"></span></div>
+                    <div class="token-row"><strong>प्रकार:</strong> <span id="displayTokenCategory"></span></div>
+                    <div class="token-row"><strong>तपशील:</strong> <span id="displayTokenMessage"></span></div>
+                    <div id="displayTokenEmailStatus" style="margin-top:8px;font-size:0.84rem;color:#115e59;font-weight:600;"></div>
+                    <div class="token-actions">
+                        <button type="button" class="btn" onclick="printTokenReceipt('tokenSummaryCard')">प्रिंट / PDF</button>
+                        <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">.TXT</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:18px;background:#f8fafc;">
+                    <h4>🔍 टोकन स्थिती तपासा</h4>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                        <input type="text" id="tokenLookupInput" class="search-box" placeholder="GPTL-20261225-1234">
+                        <button type="button" class="btn btn-accent" onclick="lookupTokenStatus()">स्थिती पहा</button>
+                    </div>
+                    <p id="tokenLookupResult" style="margin-top:8px;font-size:0.9rem;"></p>
+                </div>
+            </div>
+            <div id="grievance-contact-panel" class="subtab-panel">
+                <p><strong>पत्ता:</strong> ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</p>
+                <p><strong>ई-मेल:</strong> tallasigp@gmail.com</p>
+                <div class="social-tabs-wrap">
+                    <a href="https://www.facebook.com/" target="_blank" class="social-link-tab" style="background:#1d4ed8;">Facebook</a>
+                    <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" class="social-link-tab" style="background:#be185d;">Instagram</a>
+                    <a href="https://www.youtube.com/@GramvikasVibhagMaharashtra/videos" target="_blank" class="social-link-tab" style="background:#dc2626;">YouTube</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div><h4>ग्रामपंचायत तल्हारी</h4><p style="font-size:0.88rem;">ता. किनवट, जि. नांदेड - ४३१८०३.</p></div>
+            <div><h4>दुवे</h4><ul><li><a href="#home">मुख्यपृष्ठ</a></li><li><a href="#location-map">नकाशा</a></li><li><a href="#schemes">योजना</a></li><li><a href="#grievance">तक्रार</a></li></ul></div>
+        </div>
+        <div id="visitorCounterBox" style="text-align:center;margin-bottom:10px;font-size:0.86rem;color:#e2e8f0;">
+            एकूण भेटी (या ब्राउझरवर): <strong id="localVisitorCount">०</strong> | सर्व युजर्ससाठी बाह्य Analytics आवश्यक.
+        </div>
+        <div class="copyright">© २०२६ ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड. सर्व हक्क राखीव.</div>
+    </footer>
+
+    <script>
+        let currentLang = 'mr';
+        const GRIEVANCE_EMAIL = 'tallasigp@gmail.com';
+        let lastReceiptData = null;
+        const certReceiptStore = {};
+        const scrollControllers = {};
+
+        const GALLERY_MEDIA_ITEMS = [
+            { type: 'image', src: 'grampanchayat.jpeg', fallback: 'CC ROAD.jpeg' },
+            { type: 'image', src: 'AROGY SHIBIR.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'image', src: 'BIRTHDAY.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'image', src: 'CC ROAD.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'video', src: 'karmyogi.mp4', poster: 'karmyogi.mp4', fallback: 'ZPPS.mp4' },
+            { type: 'image', src: 'GHARKUL.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
+            { type: 'image', src: 'HAR GHAR NAL SE JAL.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'video', src: 'YASHOGATHA.mp4', poster: 'YASHOGATHA.mp4', fallback: 'karmyogi.mp4' },
+            { type: 'video', src: 'ZPPS.mp4', poster: 'ZPPS.mp4', fallback: 'YASHOGATHA.mp4' }
+        ];
+
+        function openSubTab(sectionId, panelId, btnEl) {
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+            section.querySelectorAll('.subtab-panel').forEach(p => p.classList.remove('active'));
+            section.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(panelId)?.classList.add('active');
+            btnEl?.classList.add('active');
+        }
+
+        function filterSchemes(category, btnEl) {
+            const list = document.getElementById('schemeAccordionList');
+            if (!list) return;
+            list.querySelectorAll('details.scheme-acc').forEach(item => {
+                item.style.display = (category === 'all' || item.dataset.cat === category) ? '' : 'none';
+            });
+            btnEl?.parentElement?.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+            btnEl?.classList.add('active');
+        }
+
+        function toggleCertForm(boxId) {
+            const box = document.getElementById(boxId);
+            if (!box) return;
+            const isOpen = box.classList.contains('open');
+            document.querySelectorAll('.cert-inline-form-box').forEach(el => el.classList.remove('open'));
+            if (!isOpen) box.classList.add('open');
+        }
+
+        function closeCertForm(boxId) {
+            document.getElementById(boxId)?.classList.remove('open');
+        }
+
+        function makeToken(prefix) {
+            const d = new Date();
+            const ymd = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+            return `${prefix}-${ymd}-${Math.floor(1000 + Math.random()*9000)}`;
+        }
+
+        function downloadCertReceipt(tokenId) {
+            const data = certReceiptStore[tokenId];
+            if (!data) return;
+            const txt = [`टोकन: ${data.tokenId}`, `वेळ: ${data.time}`, `प्रकार: ${data.certType}`, ...data.fields.map(f => `${f.label}: ${f.value}`)].join('\n');
+            const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `${tokenId}-Pavti.txt`; a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function submitInlineCertForm(event, certTitle) {
+            event.preventDefault();
+            const form = event.target;
+            const tokenId = makeToken('GPTL-CERT');
+            const time = new Date().toLocaleString('mr-IN', { dateStyle: 'medium', timeStyle: 'short' });
+            form.querySelector('.cert-token-input').value = tokenId;
+            form.querySelector('.cert-subject-input').value = `[${tokenId}] ${certTitle}`;
+            const fields = Array.from(form.querySelectorAll('input:not([type="file"]):not([type="hidden"]), select')).map(el => ({
+                label: el.previousElementSibling?.textContent?.replace('*','').trim() || el.name,
+                value: el.value
+            }));
+            certReceiptStore[tokenId] = { tokenId, time, certType: certTitle, fields };
+            let msg = `अर्ज नोंदवला (${GRIEVANCE_EMAIL}).`;
+            try {
+                const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+                if (res.ok) { msg = `अर्ज ${GRIEVANCE_EMAIL} वर पाठवला.`; form.reset(); }
+            } catch (e) {}
+            const slot = form.querySelector('.cert-receipt-slot');
+            if (slot) {
+                slot.innerHTML = `<div class="token-receipt"><div class="token-header"><strong>पावती</strong><span class="token-badge">${tokenId}</span></div><div class="token-row"><strong>प्रकार:</strong> ${certTitle}</div><div class="token-row"><strong>वेळ:</strong> ${time}</div><div style="font-size:0.84rem;color:#115e59;">${msg}</div><div class="token-actions"><button type="button" class="btn btn-accent" onclick="downloadCertReceipt('${tokenId}')">.TXT</button></div></div>`;
+            }
+            return false;
+        }
+
+        function renderGalleryItems() {
+            const track = document.getElementById('galleryTrack');
+            if (!track) return;
+            track.innerHTML = '';
+            GALLERY_MEDIA_ITEMS.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+                const box = document.createElement('div');
+                box.className = 'gallery-media-box';
+                if (item.type === 'video') {
+                    const v = document.createElement('video');
+                    v.src = item.src; v.poster = item.poster || item.fallback; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+                    box.appendChild(v);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = item.src; img.alt = '';
+                    img.onerror = function () { this.onerror = null; this.src = item.fallback || 'grampanchayat.jpeg'; };
+                    img.onclick = () => openLightbox(img);
+                    box.appendChild(img);
+                }
+                card.appendChild(box);
+                track.appendChild(card);
+            });
+            Array.from(track.children).forEach(el => {
+                const clone = el.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                track.appendChild(clone);
+            });
+        }
+
+        function initInteractiveAutoScroll(trackId, wrapperId, speed = 1.1) {
+            const track = document.getElementById(trackId);
+            const wrapper = document.getElementById(wrapperId);
+            if (!track || !wrapper || scrollControllers[trackId]) return;
+            if (trackId !== 'galleryTrack') {
+                Array.from(track.children).forEach(el => {
+                    const clone = el.cloneNode(true);
+                    clone.setAttribute('aria-hidden', 'true');
+                    track.appendChild(clone);
+                });
+            }
+            const state = { offset: 0, speed, paused: false, hover: false };
+            wrapper.onmouseenter = () => { state.hover = true; };
+            wrapper.onmouseleave = () => { state.hover = false; };
+            scrollControllers[trackId] = state;
+            function step() {
+                const half = track.scrollWidth / 2;
+                if (half > 0 && !state.paused && !state.hover) {
+                    state.offset = (state.offset + state.speed) % half;
+                    track.style.transform = `translate3d(-${state.offset}px,0,0)`;
+                }
+                requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        function toggleAutoScroll(trackId, btnId) {
+            const s = scrollControllers[trackId];
+            if (!s) return;
+            s.paused = !s.paused;
+            const btn = document.getElementById(btnId);
+            if (btn) btn.textContent = s.paused ? '▶ सुरू' : '⏸ थांबवा';
+        }
+
+        function stepAutoScroll(trackId, delta) {
+            const s = scrollControllers[trackId];
+            const track = document.getElementById(trackId);
+            if (!s || !track) return;
+            const half = track.scrollWidth / 2;
+            if (half <= 0) return;
+            s.offset = (s.offset + delta + half) % half;
+            track.style.transform = `translate3d(-${s.offset}px,0,0)`;
+        }
+
+        function updateRtiToggleLabel() {
+            const d = document.getElementById('rtiDetails');
+            const p = document.getElementById('rtiTogglePill');
+            if (!d || !p) return;
+            setTimeout(() => {
+                p.textContent = d.open
+                    ? (currentLang === 'en' ? '▲ Close' : currentLang === 'hi' ? '▲ बंद करें' : '▲ बंद करा')
+                    : (currentLang === 'en' ? '▼ Open' : currentLang === 'hi' ? '▼ देखें' : '▼ पहा');
+            }, 0);
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-mr').forEach(el => el.classList.toggle('hidden', lang !== 'mr'));
+            document.querySelectorAll('.lang-hi').forEach(el => el.classList.toggle('hidden', lang !== 'hi'));
+            document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', lang !== 'en'));
+            updateRtiToggleLabel();
+            try { localStorage.setItem('gp_talhari_lang', lang); } catch (e) {}
+        }
+
+        function printTokenReceipt(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const w = window.open('', '_blank');
+            w.document.write(`<pre>${el.innerText}</pre>`);
+            w.print();
+        }
+
+        function downloadTokenReceipt() {
+            if (!lastReceiptData) return;
+            const d = lastReceiptData;
+            const blob = new Blob([`टोकन: ${d.tokenId}\nवेळ: ${d.time}\nनाव: ${d.name}\nमोबाईल: ${d.mobile}\nप्रकार: ${d.category}\nतपशील: ${d.message}`], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `${d.tokenId}-Pavti.txt`; a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function lookupTokenStatus() {
+            const token = (document.getElementById('tokenLookupInput')?.value || '').trim().toUpperCase();
+            const out = document.getElementById('tokenLookupResult');
+            if (!out) return;
+            if (!token) { out.textContent = 'कृपया टोकन क्रमांक टाका.'; return; }
+            if (lastReceiptData && lastReceiptData.tokenId.toUpperCase() === token) {
+                out.textContent = `टोकन ${token}: नोंदवले गेले (${lastReceiptData.time}).`;
+            } else if (certReceiptStore[token]) {
+                out.textContent = `टोकन ${token}: ${certReceiptStore[token].certType} (${certReceiptStore[token].time}).`;
+            } else {
+                out.textContent = `टोकन ${token} या ब्राउझरमध्ये आढळले नाही; ${GRIEVANCE_EMAIL} शी संपर्क साधा.`;
+            }
+        }
+
+        async function submitGrievanceWithToken(event) {
+            event.preventDefault();
+            const form = document.getElementById('grievanceForm');
+            const tokenId = makeToken('GPTL');
+            const time = new Date().toLocaleString('mr-IN', { dateStyle: 'medium', timeStyle: 'short' });
+            const name = document.getElementById('grievanceName').value.trim();
+            const mobile = document.getElementById('grievanceMobile').value.trim();
+            const category = document.getElementById('grievanceCategory').value;
+            const message = document.getElementById('grievanceMessage').value.trim();
+            lastReceiptData = { tokenId, time, name, mobile, category, message };
+            document.getElementById('grievanceTokenInput').value = tokenId;
+            document.getElementById('grievanceSubject').value = `[${tokenId}] ${category} - ${name}`;
+            document.getElementById('displayTokenId').textContent = tokenId;
+            document.getElementById('displayTokenTime').textContent = time;
+            document.getElementById('displayTokenName').textContent = name;
+            document.getElementById('displayTokenMobile').textContent = mobile;
+            document.getElementById('displayTokenCategory').textContent = category;
+            document.getElementById('displayTokenMessage').textContent = message;
+            let status = `तक्रार नोंदवली (${GRIEVANCE_EMAIL}).`;
+            try {
+                const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+                if (res.ok) { status = `तक्रार ${GRIEVANCE_EMAIL} वर पाठवली.`; form.reset(); }
+            } catch (e) {}
+            document.getElementById('displayTokenEmailStatus').textContent = status;
+            document.getElementById('tokenSummaryCard').style.display = 'block';
+            return false;
+        }
+
+        function searchWebsite() {
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const status = document.getElementById('searchStatus');
+            const targets = document.querySelectorAll('.container .card, #projects, #schemes');
+            if (!q) {
+                targets.forEach(el => el.classList.remove('search-hidden'));
+                if (status) status.style.display = 'none';
+                return;
+            }
+            let count = 0;
+            targets.forEach(el => {
+                const hit = el.textContent.toLowerCase().includes(q);
+                el.classList.toggle('search-hidden', !hit);
+                if (hit) count++;
+            });
+            if (status) { status.style.display = 'block'; status.textContent = `"${q}" साठी ${count} विभाग जुळले.`; }
+        }
+
+        function clearSearch() {
+            const inp = document.getElementById('searchInput');
+            if (inp) inp.value = '';
+            searchWebsite();
+        }
+
+        function openLightbox(img) {
+            const m = document.getElementById('photoLightbox');
+            const mi = document.getElementById('lightboxImg');
+            if (!m || !mi || !img) return;
+            mi.src = img.currentSrc || img.src;
+            m.classList.add('open');
+        }
+
+        function closeLightbox(e) {
+            const m = document.getElementById('photoLightbox');
+            if (e.target === m || e.target.classList.contains('lightbox-close')) m?.classList.remove('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let saved = 'mr';
+            try { saved = localStorage.getItem('gp_talhari_lang') || 'mr'; } catch (e) {}
+            const sel = document.getElementById('langSelect');
+            if (sel) sel.value = saved;
+            setLanguage(saved);
+
+            renderGalleryItems();
+            initInteractiveAutoScroll('statsTrack', 'statsWrapper', 1.1);
+            initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 1.4);
+            initInteractiveAutoScroll('projectsTrack', 'projectsWrapper', 1.1);
+
+            document.querySelectorAll('img:not(#lightboxImg):not(.gallery-card img)').forEach(img => {
+                img.onclick = () => openLightbox(img);
+            });
+
+            try {
+                const visits = parseInt(localStorage.getItem('gp_talhari_visits') || '0', 10) + 1;
+                localStorage.setItem('gp_talhari_visits', String(visits));
+                const vEl = document.getElementById('localVisitorCount');
+                if (vEl) vEl.textContent = visits.toLocaleString('mr-IN');
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
