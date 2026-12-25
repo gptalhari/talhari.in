@@ -293,9 +293,6 @@
         .container { max-width: 1380px; margin: 0 auto; padding: 34px 3%; }
         .section-title { color: var(--primary-dark); font-size: 1.5rem; font-weight: 800; border-left: 5px solid var(--secondary); padding-left: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 28px; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-
         .auto-scroll-wrapper { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; width: 100%; border-radius: 14px; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border: 1px solid var(--border); padding: 16px 12px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
         .auto-scroll-track { display: flex; gap: 16px; width: max-content; will-change: transform; }
         .scroll-controls-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -303,10 +300,12 @@
         .scroll-control-btn:hover { background-color: var(--primary); color: var(--white); border-color: var(--primary); }
         .scroll-speed-select { background-color: #ffffff; color: var(--dark-text); border: 1px solid var(--border-strong); padding: 4px 9px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
 
+        .auto-scroll-track .stat-card { min-width: 210px; max-width: 235px; flex-shrink: 0; }
         .stat-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); padding: 20px; border-radius: 12px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0; border-top: 4px solid var(--primary); }
         .stat-card h3 { font-size: 1.7rem; font-weight: 800; color: var(--secondary); margin-bottom: 5px; }
         .stat-card p { font-size: 0.9rem; font-weight: 700; color: var(--muted-text); }
 
+        .auto-scroll-track .gallery-card { width: 270px; flex-shrink: 0; }
         .gallery-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
         .gallery-media-box { width: 100%; height: 190px; background-color: #0f172a; position: relative; overflow: hidden; }
         .gallery-media-box img, .gallery-media-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -474,96 +473,188 @@
         </div>
 
         <div class="header-leaders">
-            <div class="top-leader-box"><img src="cm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title lang-mr">मा. मुख्यमंत्री</div><div class="top-leader-title lang-hi hidden">माननीय मुख्यमंत्री</div><div class="top-leader-title lang-en hidden">Hon. Chief Minister</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
-            <div class="top-leader-box"><img src="dycm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div><div class="top-leader-title lang-hi hidden">माननीय उपमुख्यमंत्री</div><div class="top-leader-title lang-en hidden">Hon. Deputy CM</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
-            <div class="top-leader-box"><img src="sunetra.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div><div class="top-leader-title lang-hi hidden">माननीय उपमुख्यमंत्री</div><div class="top-leader-title lang-en hidden">Hon. Deputy CM</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
-            <div class="top-leader-box"><img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div><div class="top-leader-title lang-hi hidden">माननीय ग्रामविकास मंत्री</div><div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
-            <div class="top-leader-box"><img src="mantri.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title lang-mr">मा. राज्यमंत्री</div><div class="top-leader-title lang-hi hidden">माननीय राज्यमंत्री</div><div class="top-leader-title lang-en hidden">Hon. Minister of State</div><div class="top-leader-sub">ग्रामविकास विभाग</div></div>
+            <div class="top-leader-box">
+                <img src="cm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. मुख्यमंत्री</div>
+                <div class="top-leader-title lang-hi hidden">माननीय मुख्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Chief Minister</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-hi hidden">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="dycm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
+                <div class="top-leader-title lang-hi hidden">माननीय उपमुख्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-hi hidden">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="sunetra.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. उपमुख्यमंत्री</div>
+                <div class="top-leader-title lang-hi hidden">माननीय उपमुख्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Deputy CM</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-hi hidden">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Maharashtra State</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. ग्रामविकास मंत्री</div>
+                <div class="top-leader-title lang-hi hidden">माननीय ग्रामविकास मंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Rural Dev. Minister</div>
+                <div class="top-leader-sub lang-mr">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-hi hidden">महाराष्ट्र राज्य</div>
+                <div class="top-leader-sub lang-en hidden">Rural Dev. Dept.</div>
+            </div>
+            <div class="top-leader-box">
+                <img src="mantri.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                <div class="top-leader-title lang-mr">मा. राज्यमंत्री</div>
+                <div class="top-leader-title lang-hi hidden">माननीय राज्यमंत्री</div>
+                <div class="top-leader-title lang-en hidden">Hon. Minister of State</div>
+                <div class="top-leader-sub lang-mr">ग्रामविकास विभाग</div>
+                <div class="top-leader-sub lang-hi hidden">ग्रामविकास विभाग</div>
+                <div class="top-leader-sub lang-en hidden">Rural Dev. Dept.</div>
+            </div>
         </div>
     </header>
 
     <nav>
         <ul>
-            <li><a href="#home">मुख्यपृष्ठ</a></li>
-            <li><a href="#about">ग्रामपंचायतीबद्दल</a></li>
-            <li><a href="#gallery">छायाचित्रे व व्हिडिओ</a></li>
-            <li><a href="#dashboard">प्रगती डॅशबोर्ड</a></li>
-            <li><a href="#projects">विकास कामे</a></li>
-            <li><a href="#schemes">योजना व लाभार्थी</a></li>
-            <li><a href="#notices">ग्रामसभा व सूचना</a></li>
-            <li><a href="#finance">अर्थसंकल्प</a></li>
-            <li><a href="#rti-4-1-b" class="rti-trigger">RTI ४(१)(ख)</a></li>
-            <li><a href="#location-map">नकाशा</a></li>
-            <li><a href="#community-hub">संस्कृती व रोजगार</a></li>
-            <li><a href="#digital-library">डिजिटल ग्रंथालय</a></li>
-            <li><a href="#services">नागरिक सेवा</a></li>
-            <li><a href="#environment">पर्यावरण व कृषी</a></li>
-            <li><a href="#grievance">तक्रार व संपर्क</a></li>
-            <li><a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" style="background:#c2410c;color:#fff;border-radius:6px;padding:8px 11px;">🔐 Admin</a></li>
+            <li><a href="#home" class="lang-mr">मुख्यपृष्ठ</a><a href="#home" class="lang-hi hidden">मुख्यपृष्ठ</a><a href="#home" class="lang-en hidden">Home</a></li>
+            <li><a href="#about" class="lang-mr">ग्रामपंचायतीबद्दल</a><a href="#about" class="lang-hi hidden">ग्रामपंचायत</a><a href="#about" class="lang-en hidden">About GP</a></li>
+            <li><a href="#gallery" class="lang-mr">छायाचित्रे व व्हिडिओ</a><a href="#gallery" class="lang-hi hidden">गैलरी</a><a href="#gallery" class="lang-en hidden">Gallery</a></li>
+            <li><a href="#dashboard" class="lang-mr">प्रगती डॅशबोर्ड</a><a href="#dashboard" class="lang-hi hidden">डैशबोर्ड</a><a href="#dashboard" class="lang-en hidden">Dashboard</a></li>
+            <li><a href="#projects" class="lang-mr">विकास कामे</a><a href="#projects" class="lang-hi hidden">विकास कार्य</a><a href="#projects" class="lang-en hidden">Projects</a></li>
+            <li><a href="#schemes" class="lang-mr">योजना व लाभार्थी</a><a href="#schemes" class="lang-hi hidden">योजनाएं</a><a href="#schemes" class="lang-en hidden">Schemes</a></li>
+            <li><a href="#notices" class="lang-mr">ग्रामसभा व सूचना</a><a href="#notices" class="lang-hi hidden">सूचनाएं</a><a href="#notices" class="lang-en hidden">Notices</a></li>
+            <li><a href="#finance" class="lang-mr">अर्थसंकल्प</a><a href="#finance" class="lang-hi hidden">बजट</a><a href="#finance" class="lang-en hidden">Finance</a></li>
+            <li><a href="#rti-4-1-b" class="rti-trigger lang-mr">RTI ४(१)(ख)</a><a href="#rti-4-1-b" class="rti-trigger lang-hi hidden">RTI 4(1)(b)</a><a href="#rti-4-1-b" class="rti-trigger lang-en hidden">RTI 4(1)(b)</a></li>
+            <li><a href="#location-map" class="lang-mr">नकाशा</a><a href="#location-map" class="lang-hi hidden">नक्शा</a><a href="#location-map" class="lang-en hidden">Map</a></li>
+            <li><a href="#community-hub" class="lang-mr">संस्कृती व रोजगार</a><a href="#community-hub" class="lang-hi hidden">संस्कृति व रोजगार</a><a href="#community-hub" class="lang-en hidden">Culture & Jobs</a></li>
+            <li><a href="#digital-library" class="lang-mr">डिजिटल ग्रंथालय</a><a href="#digital-library" class="lang-hi hidden">डिजिटल पुस्तकालय</a><a href="#digital-library" class="lang-en hidden">Digital Library</a></li>
+            <li><a href="#services" class="lang-mr">नागरिक सेवा</a><a href="#services" class="lang-hi hidden">नागरिक सेवाएं</a><a href="#services" class="lang-en hidden">Services</a></li>
+            <li><a href="#environment" class="lang-mr">पर्यावरण व कृषी</a><a href="#environment" class="lang-hi hidden">पर्यावरण व कृषि</a><a href="#environment" class="lang-en hidden">Env & Agri</a></li>
+            <li><a href="#grievance" class="lang-mr">तक्रार व संपर्क</a><a href="#grievance" class="lang-hi hidden">शिकायत व संपर्क</a><a href="#grievance" class="lang-en hidden">Contact</a></li>
         </ul>
     </nav>
 
     <div class="ticker-wrap">
-        <span class="ticker-title">ताज्या सूचना</span>
+        <span class="ticker-title lang-mr">ताज्या सूचना</span>
+        <span class="ticker-title lang-hi hidden">ताज़ा सूचना</span>
+        <span class="ticker-title lang-en hidden">Latest Alerts</span>
         <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
-            <span class="lang-mr">• मुख्यमंत्री समृद्ध पंचायतराज अभियानांतर्गत ग्रामपंचायत तल्हारी डिजिटल उपक्रम • तल्हारी ग्रामपंचायतीमध्ये तल्हारी व झळकवाडी गावांचा समावेश • कार्यालयीन वेळ: सकाळी ९:४५ ते सायं. ५:४५ • घरपट्टी व पाणीपट्टी वेळेवर भरून गावाच्या विकासात सहकार्य करावे.</span>
-            <span class="lang-hi hidden">• मुख्यमंत्री समृद्ध पंचायतराज अभियान के अंतर्गत ग्रामपंचायत तलहारी डिजिटल पहल • कार्यालय समय: सुबह 9:45 से शाम 5:45 बजे.</span>
-            <span class="lang-en hidden">• Gram Panchayat Talhari Digital Initiative • Talhari Gram Panchayat includes Talhari and Jhalkawadi • Office Hours: 9:45 AM to 5:45 PM.</span>
+            <span class="lang-mr">• मुख्यमंत्री समृद्ध पंचायतराज अभियानांतर्गत ग्रामपंचायत तल्हारी डिजिटल उपक्रम • तल्हारी ग्रामपंचायतीमध्ये तल्हारी व झळकवाडी गावांचा समावेश • कार्यालयीन वेळ: सकाळी ९:४५ ते सायं. ५:४५ • घरपट्टी व पाणीपट्टी वेळेवर भरून गावाच्या विकासात सहकार्य करावे • जन्म-मृत्यू, विवाह नोंदणी, नमुना नं. ८ व BPL दाखल्यासाठी थेट ऑनलाइन अर्ज सुविधा उपलब्ध.</span>
+            <span class="lang-hi hidden">• मुख्यमंत्री समृद्ध पंचायतराज अभियान के अंतर्गत ग्रामपंचायत तलहारी डिजिटल पहल • कार्यालय समय: सुबह 9:45 से शाम 5:45 बजे • घरपट्टी व पानीपट्टी समय पर भरकर गांव के विकास में सहयोग करें • जन्म-मृत्यु, विवाह पंजीकरण, नमूना नं. 8 व BPL प्रमाणपत्र के लिए ऑनलाइन आवेदन सुविधा उपलब्ध है।</span>
+            <span class="lang-en hidden">• Gram Panchayat Talhari Digital Initiative under Mukhyamantri Samruddha Panchayat Raj Abhiyan • Talhari Gram Panchayat includes Talhari and Jhalkawadi • Office Hours: 9:45 AM to 5:45 PM • Pay Property & Water Tax on time to support village development • Online certificate applications available directly on the portal.</span>
         </marquee>
     </div>
 
     <section id="home" class="hero">
         <div class="hero-inner">
             <div>
-                <h2>ग्रामपंचायत तल्हारी मध्ये आपले सहर्ष स्वागत आहे!</h2>
-                <p>"स्मार्ट व्हिलेज, एम्पावर्ड पीपल" — पारदर्शक कारभार, शाश्वत विकास आणि लोकसहभागातून समृद्ध गावाची निर्मिती.</p>
-                <div class="suvichar-box"><strong>आजचा सुविचार:</strong> "स्वच्छ गाव, सुंदर गाव — हीच आपल्या प्रगतीची खरी ओळख."</div>
+                <h2 class="lang-mr">ग्रामपंचायत तल्हारी मध्ये आपले सहर्ष स्वागत आहे!</h2>
+                <h2 class="lang-hi hidden">ग्रामपंचायत तलहारी में आपका हार्दिक स्वागत है!</h2>
+                <h2 class="lang-en hidden">Welcome to Gram Panchayat Talhari!</h2>
+                <p class="lang-mr">"स्मार्ट व्हिलेज, एम्पावर्ड पीपल" — पारदर्शक कारभार, शाश्वत विकास आणि लोकसहभागातून समृद्ध गावाची निर्मिती.</p>
+                <p class="lang-hi hidden">"स्मार्ट विलेज, एम्पावर्ड पीपल" — पारदर्शी प्रशासन, सतत विकास और जनभागीदारी से समृद्ध गांव का निर्माण।</p>
+                <p class="lang-en hidden">"Smart Village, Empowered People" — Building a prosperous village through transparent governance, sustainable development, and citizen participation.</p>
+                <div class="suvichar-box">
+                    <strong class="lang-mr">आजचा सुविचार:</strong>
+                    <strong class="lang-hi hidden">आज का सुविचार:</strong>
+                    <strong class="lang-en hidden">Thought of the Day:</strong>
+                    <span class="lang-mr">"स्वच्छ गाव, सुंदर गाव — हीच आपल्या प्रगतीची खरी ओळख."</span>
+                    <span class="lang-hi hidden">"स्वच्छ गांव, सुंदर गांव — यही हमारी प्रगति की सच्ची पहचान है।"</span>
+                    <span class="lang-en hidden">"Clean Village, Beautiful Village — The true identity of our progress."</span>
+                </div>
                 <div class="hero-cta-row">
-                    <a href="#gallery" class="btn" style="background:#ffffff;color:var(--primary-dark);">🖼️ छायाचित्रे व व्हिडिओ पहा</a>
-                    <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">🌤️ आजचे हवामान (IMD)</a>
+                    <a href="#gallery" class="btn" style="background: #ffffff; color: var(--primary-dark);">🖼️ <span class="lang-mr">छायाचित्रे व व्हिडिओ पहा</span><span class="lang-hi hidden">फ़ोटो और वीडियो देखें</span><span class="lang-en hidden">View Photo & Video Gallery</span></a>
+                    <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">🌤️ <span class="lang-mr">आजचे हवामान (IMD / किनवट-नांदेड)</span><span class="lang-hi hidden">आज का मौसम (IMD)</span><span class="lang-en hidden">Live Weather (IMD / Kinwat-Nanded)</span></a>
                 </div>
             </div>
             <div class="gp-hero-card">
                 <img src="grampanchayat.jpeg" alt="" onerror="this.onerror=null;this.src='CC ROAD.jpeg';">
-                <div class="gp-hero-caption">ग्रामपंचायत तल्हारी (ता. किनवट, जि. नांदेड - ४३१८०३)</div>
+                <div class="gp-hero-caption lang-mr">ग्रामपंचायत तल्हारी (ता. किनवट, जि. नांदेड - ४३१८०३)</div>
+                <div class="gp-hero-caption lang-hi hidden">ग्रामपंचायत तलहारी (ता. किनवट, जि. नांदेड - 431803)</div>
+                <div class="gp-hero-caption lang-en hidden">Talhari Surroundings (Tal. Kinwat, Dist. Nanded - 431803)</div>
             </div>
         </div>
     </section>
 
     <div class="container">
-        <h2 class="section-title"><span>गाव एक दृष्टिक्षेपात (त्वरित माहिती)</span></h2>
-        <div class="stats-grid" id="statsGrid">
-            <div class="stat-card"><h3>२,४२४</h3><p>एकूण लोकसंख्या (पु. १२२८, स्त्री. ११९६)</p></div>
-            <div class="stat-card"><h3>१,६९०</h3><p>एकूण मतदार संख्या</p></div>
-            <div class="stat-card"><h3>०३</h3><p>एकूण प्रभाग (वॉर्ड ०१, ०२, ०३)</p></div>
-            <div class="stat-card"><h3>२०८४.१० हे.</h3><p>एकूण क्षेत्रफळ (२०.८४ चौ.कि.मी.)</p></div>
-            <div class="stat-card"><h3>१,६२३ हे.</h3><p>वनक्षेत्र (२०११ जनगणना)</p></div>
-            <div class="stat-card"><h3>६८%</h3><p>साक्षरता दर</p></div>
+        <h2 class="section-title">
+            <span class="lang-mr">गाव एक दृष्टिक्षेपात (त्वरित माहिती)</span>
+            <span class="lang-hi hidden">गांव एक नज़र में (त्वरित जानकारी)</span>
+            <span class="lang-en hidden">Village at a Glance (Quick Facts)</span>
+            <div class="scroll-controls-group">
+                <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', -220)">◀</button>
+                <button type="button" class="scroll-control-btn" id="btn-stats" onclick="toggleAutoScroll('statsTrack', 'btn-stats')">⏸ थांबवा</button>
+                <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', 220)">▶</button>
+                <select class="scroll-speed-select" onchange="setAutoScrollSpeed('statsTrack', this.value)">
+                    <option value="0.45">वेग: धीमा</option>
+                    <option value="1.1" selected>वेग: मध्यम</option>
+                    <option value="2.2">वेग: जलद</option>
+                </select>
+            </div>
+        </h2>
+        <div class="auto-scroll-wrapper" id="statsWrapper">
+            <div class="auto-scroll-track" id="statsTrack">
+                <div class="stat-card"><h3>२,४२४</h3><p class="lang-mr">एकूण लोकसंख्या (पु. १२२८, स्त्री. ११९६)</p><p class="lang-hi hidden">कुल जनसंख्या (पु. 1228, स्त्री. 1196)</p><p class="lang-en hidden">Total Population (M: 1228, F: 1196)</p></div>
+                <div class="stat-card"><h3>१,६९०</h3><p class="lang-mr">एकूण मतदार संख्या</p><p class="lang-hi hidden">कुल मतदाता संख्या</p><p class="lang-en hidden">Total Voters</p></div>
+                <div class="stat-card"><h3>०३</h3><p class="lang-mr">एकूण प्रभाग (वॉर्ड ०१, ०२, ०३)</p><p class="lang-hi hidden">कुल वार्ड (01, 02, 03)</p><p class="lang-en hidden">Total Wards (01, 02, 03)</p></div>
+                <div class="stat-card"><h3>२०८४.१० हे.</h3><p class="lang-mr">एकूण क्षेत्रफळ (२०.८४ चौ.कि.मी.)</p><p class="lang-hi hidden">कुल क्षेत्रफल (20.84 वर्ग कि.मी.)</p><p class="lang-en hidden">Total Area (20.84 sq.km)</p></div>
+                <div class="stat-card"><h3>१,६२३ हे.</h3><p class="lang-mr">वनक्षेत्र (२०११ जनगणना)</p><p class="lang-hi hidden">वन क्षेत्र (2011 जनगणना)</p><p class="lang-en hidden">Forest Area (2011 Census)</p></div>
+                <div class="stat-card"><h3>६८%</h3><p class="lang-mr">साक्षरता दर</p><p class="lang-hi hidden">साक्षरता दर</p><p class="lang-en hidden">Literacy Rate</p></div>
+            </div>
         </div>
 
         <section id="gallery" class="card" style="margin-bottom: 35px;">
-            <h3>🖼️ तल्हारी गाव छायाचित्रे व व्हिडिओ गॅलरी</h3>
-            <div class="gallery-grid" id="galleryGrid"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तल्हारी गाव छायाचित्रे व व्हिडिओ गॅलरी</h3>
+                <h3 class="lang-hi hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तलहारी फ़ोटो और वीडियो गैलरी</h3>
+                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ Talhari Photos & Videos Gallery</h3>
+                <div class="scroll-controls-group">
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -300)">◀</button>
+                    <button type="button" class="scroll-control-btn" id="btn-gallery" onclick="toggleAutoScroll('galleryTrack', 'btn-gallery')">⏸ थांबवा</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', 300)">▶</button>
+                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('galleryTrack', this.value)">
+                        <option value="0.6">वेग: धीमा</option>
+                        <option value="1.4" selected>वेग: मध्यम</option>
+                        <option value="2.8">वेग: जलद</option>
+                    </select>
+                </div>
+            </div>
+            <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
+                <div class="auto-scroll-track" id="galleryTrack"></div>
+            </div>
         </section>
 
         <section id="dashboard" class="card" style="margin-bottom: 35px;">
-            <h3>📊 डॅशबोर्ड: "माझे गाव, माझी प्रगती" (समृद्ध पंचायत प्रगती मीटर)</h3>
+            <h3 class="lang-mr">📊 डॅशबोर्ड: "माझे गाव, माझी प्रगती" (समृद्ध पंचायत प्रगती मीटर)</h3>
+            <h3 class="lang-hi hidden">📊 डैशबोर्ड: "मेरा गांव, मेरी प्रगति"</h3>
+            <h3 class="lang-en hidden">📊 Dashboard: "My Village, My Progress" (Progress Meter)</h3>
             <div class="grid-2" style="margin-bottom: 0;">
                 <div>
-                    <div class="progress-item"><div class="progress-label"><span>हर घर जल (नळजोडणी कव्हरेज)</span><span>८०%</span></div><div class="progress-bar"><div class="progress-fill" style="width:80%;"></div></div></div>
-                    <div class="progress-item"><div class="progress-label"><span>वैयक्तिक शौचालय व स्वच्छता कव्हरेज</span><span>१००%</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div></div>
-                    <div class="progress-item"><div class="progress-label"><span>घरगुती वीजपुरवठा व सौर पथदिवे</span><span>९५%</span></div><div class="progress-bar"><div class="progress-fill" style="width:95%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>हर घर जल (नळजोडणी कव्हरेज)</span><span>८०%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>वैयक्तिक शौचालय व स्वच्छता कव्हरेज</span><span>१००%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>घरगुती वीजपुरवठा व सौर पथदिवे</span><span>९५%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div></div>
                 </div>
                 <div>
-                    <div class="progress-item"><div class="progress-label"><span>१५ वा वित्त आयोग / DPDC / PESA निधी विनियोग</span><span>९२%</span></div><div class="progress-bar"><div class="progress-fill" style="width:92%;"></div></div></div>
-                    <div class="progress-item"><div class="progress-label"><span>तक्रार निवारण दर</span><span>९६%</span></div><div class="progress-bar"><div class="progress-fill" style="width:96%;"></div></div></div>
-                    <div class="progress-item"><div class="progress-label"><span>वनक्षेत्र व वृक्षारोपण संवर्धन</span><span>८८%</span></div><div class="progress-bar"><div class="progress-fill" style="width:88%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>१५ वा वित्त आयोग / DPDC / PESA निधी विनियोग</span><span>९२%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 92%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>तक्रार निवारण दर (Citizen Grievances Solved)</span><span>९६%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 96%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>वनक्षेत्र व वृक्षारोपण संवर्धन</span><span>८८%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div></div>
                 </div>
             </div>
         </section>
 
         <section id="about" style="margin-bottom: 35px;">
-            <h2 class="section-title"><span>२. ग्रामपंचायतीबद्दल, इतिहास व पदाधिकारी रचना</span></h2>
+            <h2 class="section-title">
+                <span class="lang-mr">२. ग्रामपंचायतीबद्दल, इतिहास व पदाधिकारी रचना</span>
+                <span class="lang-hi hidden">2. ग्रामपंचायत परिचय, इतिहास व पदाधिकारी</span>
+                <span class="lang-en hidden">2. About Gram Panchayat, History & Leadership</span>
+            </h2>
             <div class="card">
                 <div class="subtab-bar" role="tablist">
                     <button type="button" class="subtab-btn active" onclick="openSubTab('about', 'about-info', this)">गावाची ओळख व भूगोल</button>
@@ -571,7 +662,16 @@
                     <button type="button" class="subtab-btn" onclick="openSubTab('about', 'about-emergency', this)">आपत्कालीन संपर्क</button>
                 </div>
                 <div id="about-info" class="subtab-panel active">
-                    <p><strong>तल्हारी</strong> ग्रामपंचायतीमध्ये <strong>तल्हारी</strong> व <strong>झळकवाडी</strong> गावांचा समावेश आहे. कार्यालय वेळ: सकाळी ९:४५ ते सायं. ५:४५ | ई-मेल: tallasigp@gmail.com</p>
+                    <h3 class="lang-mr">गावाची ओळख, इतिहास व भूगोल</h3>
+                    <h3 class="lang-hi hidden">गांव का परिचय, इतिहास व भूगोल</h3>
+                    <h3 class="lang-en hidden">Village Profile, History & Geography</h3>
+                    <p class="lang-mr"><strong>तल्हारी</strong> हे महाराष्ट्र राज्यातील नांदेड जिल्ह्यातील किनवट तालुक्यात वसलेले एक ग्रामीण महसुली गाव आहे. गावाचा पिनकोड <strong>४३१८०३</strong> असून जनगणना कोड <strong>५४४३६४</strong> आहे. तल्हारी ग्रामपंचायतीमध्ये <strong>तल्हारी</strong> व <strong>झळकवाडी</strong> या गावांचा समावेश आहे.</p>
+                    <p class="lang-hi hidden"><strong>तलहारी</strong> महाराष्ट्र के नांदेड जिले के किनवट तालुका में स्थित एक ग्रामीण राजस्व गांव है। पिनकोड <strong>431803</strong> और जनगणना कोड <strong>544364</strong> है। इसमें <strong>तलहारी</strong> और <strong>झळकवाडी</strong> शामिल हैं।</p>
+                    <p class="lang-en hidden"><strong>Talhari</strong> is a rural revenue village in Kinwat taluka of Nanded district, Maharashtra, with pincode <strong>431803</strong> and census code <strong>544364</strong>. Talhari Gram Panchayat comprises <strong>Talhari</strong> and <strong>Jhalkawadi</strong>.</p>
+                    <br>
+                    <p><strong>कार्यालय वेळ:</strong> सकाळी ९:४५ ते सायं. ५:४५</p>
+                    <p><strong>पत्ता:</strong> ग्रामपंचायत कार्यालय, तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</p>
+                    <p><strong>ई-मेल:</strong> tallasigp@gmail.com</p>
                 </div>
                 <div id="about-officials" class="subtab-panel">
                     <ul style="margin-bottom: 20px;">
@@ -582,50 +682,103 @@
                         <li><strong>सदस्य (प्रभाग ०३):</strong> सौ. कलाबाई नारायण झळके, श्री मारोती माधव हुरदुके, सौ. सुनिता संतोष राठोड</li>
                         <li><strong>कर्मचारी:</strong> संदिप लक्ष्मण राठोड (ऑपरेटर), देविदास लिंबाजी ढोले (ग्रा.पं. सेवक), वैजनाथ गणेश राठोड (पा.पु. सेवक), विजय मंगीलाल राठोड (रोजगार सेवक)</li>
                     </ul>
-                    <div class="grid-3" id="officialsGrid" style="margin-bottom:0;">
-                        <div class="official-card"><img id="previewSarpanchImg" src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role">सरपंच</div><div class="official-name">सौ. जयश्री देविदास झळके</div><div class="official-save-badge">CMS Sync</div></div>
-                        <div class="official-card"><img id="previewGramsevakImg" src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role">ग्रामपंचायत अधिकारी / ग्रामसेवक</div><div class="official-name">श्री अनिल बिलोलवार</div><div class="official-save-badge">CMS Sync</div></div>
-                        <div class="official-card"><img id="previewOperatorImg" src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role">ऑपरेटर</div><div class="official-name">संदिप लक्ष्मण राठोड</div><div class="official-save-badge">CMS Sync</div></div>
+                    <div class="grid-3" style="margin-bottom: 0;">
+                        <div class="official-card"><img id="previewSarpanchImg" src="sarpanch.jpeg" data-default-src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role lang-mr">सरपंच</div><div class="official-role lang-hi hidden">सरपंच</div><div class="official-role lang-en hidden">Sarpanch</div><div class="official-name">सौ. जयश्री देविदास झळके</div><div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div></div>
+                        <div class="official-card"><img id="previewGramsevakImg" src="sachiv.jpeg" data-default-src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div><div class="official-role lang-hi hidden">ग्रामपंचायत अधिकारी / ग्रामसेवक</div><div class="official-role lang-en hidden">GP Officer / Gramsevak</div><div class="official-name">श्री अनिल बिलोलवार</div><div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div></div>
+                        <div class="official-card"><img id="previewOperatorImg" src="operator.jpeg" data-default-src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role lang-mr">ऑपरेटर (Operator)</div><div class="official-role lang-hi hidden">ऑपरेटर</div><div class="official-role lang-en hidden">Operator</div><div class="official-name">संदिप लक्ष्मण राठोड</div><div class="official-save-badge" id="status-operator">मूळ फोटो</div></div>
                     </div>
                 </div>
                 <div id="about-emergency" class="subtab-panel">
                     <ul>
-                        <li>पोलीस स्टेशन (किनवट): ११२ / ०२४६९-२२२०३३</li>
-                        <li>रुग्णवाहिका: १०८ / १०२</li>
-                        <li>महावितरण: १९१२</li>
-                        <li>आपत्ती कक्ष (नांदेड): १०७७</li>
+                        <li><strong>पोलीस स्टेशन (किनवट):</strong> ११२ / ०२४६९-२२२०३३</li>
+                        <li><strong>रुग्णवाहिका सेवा:</strong> १०८ / १०२</li>
+                        <li><strong>महावितरण (MSEB) तक्रार:</strong> १९१२ / १८००-२३३-३४३५</li>
+                        <li><strong>अग्निशमन दल:</strong> १०१</li>
+                        <li><strong>आपत्ती व्यवस्थापन कक्ष (नांदेड):</strong> १०७७</li>
                     </ul>
                 </div>
             </div>
         </section>
 
         <section id="location-map" class="card" style="margin-bottom: 35px;">
-            <h3>📍 गावाचा नकाशा (तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३)</h3>
-            <div style="width:100%;height:340px;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
-                <iframe src="https://www.google.com/maps?q=Talhari,+Kinwat,+Nanded,+Maharashtra+431803&output=embed" width="100%" height="100%" style="border:0;" loading="lazy"></iframe>
+            <h3 class="lang-mr">📍 गावाचा नकाशा (तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३)</h3>
+            <h3 class="lang-hi hidden">📍 गांव का नक्शा (तलहारी, ता. किनवट, जि. नांदेड - 431803)</h3>
+            <h3 class="lang-en hidden">📍 Village Map (Talhari, Tal. Kinwat, Dist. Nanded - 431803)</h3>
+            <div style="width: 100%; height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+                <iframe src="https://www.google.com/maps?q=Talhari,+Kinwat,+Nanded,+Maharashtra+431803&output=embed" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="ग्रामपंचायत तल्हारी नकाशा"></iframe>
             </div>
         </section>
 
         <section id="community-hub" class="card" style="margin-bottom: 35px;">
-            <h3>🏛️ संस्कृती, रोजगार, शिक्षण व भागीदार</h3>
-            <p>सेवा सहकारी सोसायटी, ०३ शेतकरी गट, जि.प. शाळा, अंगणवाडी व युवा उपक्रम.</p>
+            <h3 class="lang-mr">🏛️ संस्कृती, रोजगार, शिक्षण व भागीदार</h3>
+            <h3 class="lang-hi hidden">🏛️ संस्कृति, रोजगार, शिक्षा व भागीदार</h3>
+            <h3 class="lang-en hidden">🏛️ Culture, Jobs, Education & Partners</h3>
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('community-hub', 'hub-culture', this)">आमचे गाव व संस्कृती</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('community-hub', 'hub-jobs', this)">रोजगार व टॅलेंट डायरेक्टरी</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('community-hub', 'hub-edu', this)">शिक्षण व युवक कोपरा</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('community-hub', 'hub-partners', this)">NGO / CSR भागीदार</button>
+            </div>
+            <div id="hub-culture" class="subtab-panel active"><p id="cms-culture">पारंपरिक सण-उत्सव, ग्रामदैवत यात्रा, लोककला व वनसंपदा; जुन्या फोटोंची नोंद व ज्येष्ठांच्या आठवणी संकलनाधीन.</p></div>
+            <div id="hub-jobs" class="subtab-panel"><p id="cms-jobs">सेवा सहकारी सोसायटी, ०३ शेतकरी गट व स्थानिक कुशल कारागिरांची (सुतार, गवंडी, वायरमन, टेलर) यादी अद्ययावत करणे सुरू.</p></div>
+            <div id="hub-edu" class="subtab-panel"><p id="cms-edu">जि.प. शाळा, अंगणवाडी, शिष्यवृत्ती व महाडीबीटी मार्गदर्शन, क्रीडा व युवा सहभाग.</p></div>
+            <div id="hub-partners" class="subtab-panel"><p id="cms-partners">ग्राम विकास विभाग, जि.प. नांदेड व पंचायत समिती किनवट; NGO/CSR नोंदी ग्रामसभा मान्यतेनंतर जोडल्या जातील.</p></div>
         </section>
 
         <section id="digital-library" class="card" style="margin-bottom: 35px;">
-            <h3>📚 डिजिटल ग्रंथालय व QR कोड</h3>
-            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
-                <div>
-                    <input type="url" id="libQrUrlInput" value="https://gptalhari.in/#digital-library" style="padding:8px 11px;border:1px solid var(--border);border-radius:8px;min-width:250px;">
-                    <button type="button" class="btn" onclick="renderDigitalLibraryQR()">QR अपडेट करा</button>
-                    <button type="button" class="btn btn-accent" onclick="downloadDigitalLibraryQR()">⬇️ QR PNG</button>
-                </div>
-                <div id="libQrCanvas" style="width:170px;height:170px;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--border);"></div>
+            <h3 class="lang-mr">📚 ग्रामपंचायत डिजिटल ग्रंथालय व ई-लर्निंग केंद्र (Digital Library)</h3>
+            <h3 class="lang-hi hidden">📚 ग्रामपंचायत डिजिटल पुस्तकालय व ई-लर्निंग केंद्र</h3>
+            <h3 class="lang-en hidden">📚 Gram Panchayat Digital Library & E-Learning Hub</h3>
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('digital-library', 'lib-books', this)">📖 शासकीय ई-पुस्तके व पाठ्यपुस्तके</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('digital-library', 'lib-mpsc', this)">🎓 स्पर्धा परीक्षा व करिअर मार्गदर्शन</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('digital-library', 'lib-agri-gr', this)">🌾 कृषी, कायदा व शासन निर्णय (GR)</button>
             </div>
-        </section>
-
-        <section id="projects">
+            <div id="lib-books" class="subtab-panel active">
+                <div class="grid-3" style="margin-bottom: 0;">
+                    <div class="official-card" style="text-align: left;"><div class="official-role">📘 ई-बालभारती (eBalbharati)</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">इयत्ता १ ली ते १२ वी ची मराठी, हिंदी व इंग्रजी माध्यमाची सर्व पाठ्यपुस्तके PDF स्वरूपात मोफत डाउनलोड करा.</p><a href="https://books.ebalbharati.in/" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.82rem; padding: 7px 14px;">पुस्तके डाउनलोड करा</a></div>
+                    <div class="official-card" style="text-align: left;"><div class="official-role">🏛️ नॅशनल डिजिटल लायब्ररी (NDLI)</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">भारत सरकारचे राष्ट्रीय डिजिटल ग्रंथालय — शालेय, महाविद्यालयीन व संदर्भ ग्रंथ मोफत वाचा.</p><a href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="font-size: 0.82rem; padding: 7px 14px;">NDLI उघडा</a></div>
+                    <div class="official-card" style="text-align: left;"><div class="official-role">📱 दीक्षा (DIKSHA) ई-लर्निंग</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">विद्यार्थी व शिक्षकांसाठी डिजिटल धडे, व्हिडिओ लेक्चर्स आणि QR कोड आधारित अभ्यास साहित्य.</p><a href="https://diksha.gov.in/" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.82rem; padding: 7px 14px;">अभ्यास सुरू करा</a></div>
+                </div>
+            </div>
+            <div id="lib-mpsc" class="subtab-panel">
+                <div class="grid-3" style="margin-bottom: 0;">
+                    <div class="official-card" style="text-align: left;"><div class="official-role">🏆 MPSC व सरळसेवा भरती</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">महाराष्ट्र लोकसेवा आयोग अभ्यासक्रम, मागील प्रश्नपत्रिका व अधिकृत जाहिराती.</p><a href="https://mpsc.gov.in/" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.82rem; padding: 7px 14px;">MPSC पोर्टल</a></div>
+                    <div class="official-card" style="text-align: left;"><div class="official-role">🇮🇳 UPSC व केंद्रीय परीक्षा</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">NCERT पुस्तके (इयत्ता ६ वी ते १२ वी) व केंद्रीय परीक्षा माहिती.</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="font-size: 0.82rem; padding: 7px 14px;">NCERT ई-पुस्तके</a></div>
+                    <div class="official-card" style="text-align: left;"><div class="official-role">💻 SWAYAM व कौशल्य विकास</div><p style="font-size: 0.86rem; margin: 8px 0 12px;">युवकांसाठी मोफत ऑनलाइन कोर्सेस, संगणक प्रशिक्षण व प्रमाणपत्र अभ्यासक्रम.</p><a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.82rem; padding: 7px 14px;">कोर्सेस पहा</a></div>
+                </div>
+            </div>
+            <div id="lib-agri-gr" class="subtab-panel">
+                <ul>
+                    <li>📜 <strong>महाराष्ट्र शासन निर्णय (GR):</strong> <a href="https://gr.maharashtra.gov.in/1145/Government-Resolutions" target="_blank" rel="noopener noreferrer"><strong>शासन निर्णय पोर्टल उघडा</strong></a></li>
+                    <li>📘 <strong>पंचायतराज प्रशिक्षण साहित्य (YASHADA):</strong> <a href="https://www.yashada.org/" target="_blank" rel="noopener noreferrer"><strong>यशदा पुणे</strong></a></li>
+                    <li>🌱 <strong>कृषी विभाग मार्गदर्शिका:</strong> <a href="https://krishi.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer"><strong>कृषी विभाग महाराष्ट्र</strong></a></li>
+                    <li>📰 <strong>शासकीय लोकराज्य / DGIPR:</strong> <a href="https://dgipr.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer"><strong>महासंवाद / लोकराज्य वाचा</strong></a></li>
+                </ul>
+            </div>
+            <div style="margin-top: 22px; padding: 18px; background: #f8fafc; border: 1.5px dashed var(--primary); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;">
+                <div style="flex: 1 1 300px;">
+                    <h4 style="color: var(--primary-dark); margin-bottom: 6px;">🔗 डिजिटल ग्रंथालय लिंक व QR कोड</h4>
+                    <p style="font-size: 0.88rem; color: var(--muted-text); margin-bottom: 10px;">तुमची लाईव्ह वेबसाइट लिंक खाली टाका — QR कोड आपोआप अपडेट होईल.</p>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <input type="url" id="libQrUrlInput" value="https://gptalhari.in/#digital-library" style="flex: 1 1 220px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem;">
+                        <button type="button" class="btn" style="padding: 8px 14px; font-size: 0.85rem;" onclick="renderDigitalLibraryQR()">QR अपडेट करा</button>
+                    </div>
+                    <p style="font-size: 0.85rem;"><strong>थेट लिंक:</strong> <a id="libQrDirectLink" href="https://gptalhari.in/#digital-library" target="_blank" rel="noopener noreferrer">https://gptalhari.in/#digital-library</a></p>
+                    <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-accent" style="padding: 8px 15px; font-size: 0.85rem;" onclick="downloadDigitalLibraryQR()">⬇️ QR कोड PNG डाउनलोड करा</button>
+                    </div>
+                </div>
+                <div style="text-align: center; background: #ffffff; padding: 12px; border-radius: 12px; border: 1px solid var(--border);">
+                    <div id="libQrCanvas" style="width: 170px; height: 170px; display: flex; align-items: center; justify-content: center;"></div>
+                    <div style="font-size: 0.78rem; font-weight: 700; color: var(--primary-dark); margin-top: 6px;">स्कॅन करून ई-लायब्ररी उघडा</div>
+                </div>
+            </div>
+        </section><section id="projects">
             <h2 class="section-title">
-                <span>३. भाग : विकास कामे</span>
+                <span class="lang-mr">३. भाग : विकास कामे</span>
+                <span class="lang-hi hidden">3. भाग : विकास कार्य</span>
+                <span class="lang-en hidden">3. Part - 04 : Development Works</span>
                 <div class="scroll-controls-group">
                     <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', -346)">◀</button>
                     <button type="button" class="scroll-control-btn" id="btn-projects" onclick="toggleAutoScroll('projectsTrack', 'btn-projects')">⏸ थांबवा</button>
@@ -639,233 +792,1293 @@
             </h2>
             <div class="auto-scroll-wrapper" id="projectsWrapper">
                 <div class="auto-scroll-track" id="projectsTrack">
-                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०१ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>शाळा खोली बांधकाम</h4><div class="project-scroll-meta">डोंगरी विकास कार्यक्रम</div></div>
-                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०२ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सी.सी. रस्ता व नाली बांधकाम</h4><div class="project-scroll-meta">ठक्कर बाप्पा आदिवासी वस्ती</div></div>
-                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०३ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सेग्रिगेशन शेड बांधकाम</h4><div class="project-scroll-meta">१५ वा वित्त आयोग</div></div>
-                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०४ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>तलाठी सज्जा कार्यालय</h4><div class="project-scroll-meta">डी.पी.डी.सी.</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०१ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>शाळा खोली बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: डोंगरी विकास कार्यक्रम</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०२ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सी.सी. (CC) रस्ता व नाली बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: ठक्कर बाप्पा आदिवासी वस्ती</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०३ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सी.सी. (CC) रस्ता बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: वसंतराव नाईक तांडा वस्ती सुधार</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०४ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सी.सी. (CC) रस्ता व नाली बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: संत सेवालाल महाराज तांडा समृद्धी योजना</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०५ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सेग्रिगेशन शेड (Segregation Shed) बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: १५ वा वित्त आयोग</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०६ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सार्वजनिक शौचालय</h4><div class="project-scroll-meta">योजनेचे नाव: १५ वा वित्त आयोग</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०७ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>तलाठी सज्जा कार्यालय</h4><div class="project-scroll-meta">योजनेचे नाव: डी.पी.डी.सी. (DPDC)</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०८ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>जि. प. शाळा / अंगणवाडी डिजिटल (Digital) करणे</h4><div class="project-scroll-meta">योजनेचे नाव: पेसा (PESA) योजना</div></div>
                 </div>
             </div>
-            <div class="table-responsive" style="margin-bottom:35px;">
+            <div class="table-responsive" style="margin-bottom: 35px;">
                 <table id="projectsTable">
-                    <thead><tr><th>अ.क्र.</th><th>कामाचे नाव</th><th>योजनेचे नाव</th><th>स्थिती</th></tr></thead>
+                    <thead><tr><th>अ.क्र.</th><th>कामाचे नाव</th><th>योजनेचे नाव</th><th>कामाची स्थिती</th></tr></thead>
                     <tbody>
                         <tr><td>०१</td><td>शाळा खोली बांधकाम</td><td>डोंगरी विकास कार्यक्रम</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
-                        <tr><td>०२</td><td>सी.सी. रस्ता व नाली बांधकाम</td><td>ठक्कर बाप्पा आदिवासी वस्ती</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
-                        <tr><td>०३</td><td>सेग्रिगेशन शेड बांधकाम</td><td>१५ वा वित्त आयोग</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
-                        <tr><td>०४</td><td>तलाठी सज्जा कार्यालय</td><td>डी.पी.डी.सी.</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०२</td><td>सी.सी. (CC) रस्ता व नाली बांधकाम</td><td>ठक्कर बाप्पा आदिवासी वस्ती</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०३</td><td>सी.सी. (CC) रस्ता बांधकाम</td><td>वसंतराव नाईक तांडा वस्ती सुधार</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०४</td><td>सी.सी. (CC) रस्ता व नाली बांधकाम</td><td>संत सेवालाल महाराज तांडा समृद्धी योजना</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०५</td><td>सेग्रिगेशन शेड (Segregation Shed) बांधकाम</td><td>१५ वा वित्त आयोग</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०६</td><td>सार्वजनिक शौचालय</td><td>१५ वा वित्त आयोग</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०७</td><td>तलाठी सज्जा कार्यालय</td><td>डी.पी.डी.सी. (DPDC)</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०८</td><td>जि. प. शाळा / अंगणवाडी डिजिटल (Digital) करणे</td><td>पेसा (PESA) योजना</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <section id="schemes" class="card" style="margin-bottom:35px;">
-            <h3>४. शासकीय योजना, पात्रतेचे निकष व लाभार्थी माहिती</h3>
-            <div id="schemesDynamicContainer">
-                <details class="scheme-acc" open>
-                    <summary>प्रधानमंत्री आवास योजना (PMAY-G) — तल्हारी लाभार्थी: ३६८</summary>
-                    <div class="scheme-acc-body"><p><strong>लाभ:</strong> पक्के घर बांधण्यासाठी अनुदान + मनरेगा मजुरी.</p></div>
-                </details>
-                <details class="scheme-acc">
-                    <summary>मुख्यमंत्री माझी लाडकी बहीण योजना — तल्हारी लाभार्थी: ६००</summary>
-                    <div class="scheme-acc-body"><p><strong>लाभ:</strong> पात्र महिलांना दरमहा ₹१,५०० थेट बँक खात्यात.</p></div>
-                </details>
-            </div>
-        </section>
+        <div class="grid-2">
+            <section id="schemes" class="card" style="grid-column: 1 / -1;">
+                <h3 class="lang-mr">४. शासकीय योजना, पात्रतेचे निकष व लाभार्थी माहिती</h3>
+                <h3 class="lang-hi hidden">4. सरकारी योजनाएं, पात्रता मानदंड व लाभार्थी जानकारी</h3>
+                <h3 class="lang-en hidden">4. Government Schemes, Eligibility Criteria & Beneficiaries</h3>
 
-        <section id="notices" class="card" style="margin-bottom:35px;">
-            <h3>५. ग्रामसभा सूचना व डाउनलोड विभाग</h3>
-            <ul id="noticesDownloadsList">
-                <li>📄 <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
-                <li>📄 <a href="lagn.pdf" target="_blank" download="marriage-registration-form.pdf">विवाह नोंदणी अर्ज नमुना (PDF)</a></li>
-                <li>📄 <a href="8.pdf" target="_blank" download="namuna-no-8.pdf">नमुना नंबर ८ उतारा (PDF)</a></li>
-                <li>📄 <a href="bpl.pdf" target="_blank" download="bpl-form.pdf">BPL दाखला अर्ज (PDF)</a></li>
-            </ul>
-        </section>
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('schemes', 'schemes-housing', this)">🏠 घरकुल योजना</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-welfare', this)">👩 महिला व बालकल्याण</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-agri', this)">🌾 शेती, रोजगार व कर्ज</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-health', this)">🏥 आरोग्य, पेन्शन व इतर</button>
+                </div>
 
-        <section id="finance" class="card" style="margin-bottom:35px;">
-            <h3>७. अर्थसंकल्प व कर भरणा</h3>
-            <p>१५ वा वित्त आयोग, DPDC, PESA व eGramSwaraj लेखा तपशील.</p>
-            <div style="text-align:center;margin-top:12px;">
-                <img id="taxQrImg" src="qrcode.jpg" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:10px;" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-            </div>
-        </section>
+                <div id="schemes-housing" class="subtab-panel active">
+                    <details class="scheme-acc" open>
+                        <summary>प्रधानमंत्री आवास योजना (PMAY-G) — तल्हारी लाभार्थी: ३६८</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> पक्के घर बांधण्यासाठी ₹१,२०,००० (डोंगरी/नक्षलग्रस्त भागात ₹१,३०,०००) + मनरेगा मजुरी + शौचालय अनुदान.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> बेघर किंवा कच्चे घर असणारे कुटुंब, SECC-2011 / आवास प्लस यादीत नाव असणे आवश्यक, कुटुंबाकडे यापूर्वी पक्के घर नसावे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, जॉब कार्ड (मनरेगा), जागेचा उतारा (नमुना नं. ८ / ७/१२), रेशन कार्ड व पासपोर्ट फोटो.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx" target="_blank" class="scheme-action-link" style="background-color: #c2410c;">🌐 PMAY-G Login</a>
+                                <a href="https://pmayg.dord.gov.in/netiay/advancesearch.aspx" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🔍 लाभार्थी यादी</a>
+                                <a href="https://report.pmayg.dord.gov.in/netiay/PhysicalProgressReport/PhysicalProgresReport_SPPMAYG.aspx" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">📊 भौतिक प्रगती</a>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>रमाई आवास योजना (अनुसूचित जाती / नवबौद्ध) — तल्हारी लाभार्थी: ०८</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> अनुसूचित जाती (SC) किंवा नवबौद्ध प्रवर्गातील, महाराष्ट्राचे किमान १५ वर्षे रहिवासी, वार्षिक उत्पन्न मर्यादा ₹१.२० लाख (ग्रामीण), स्वतःचे पक्के घर नसावे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी दाखला, आधार कार्ड, बँक पासबुक, जागेचा नमुना नं. ८ / ७/१२.</p>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>शबरी आवास योजना (अनुसूचित जमाती - आदिवासी) — तल्हारी लाभार्थी: ३२</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> अनुसूचित जमाती (ST) प्रवर्गातील कुटुंब, महाराष्ट्राचे रहिवासी, स्वतःचे पक्के घर नसलेले व ग्रामसभेने निवडलेले लाभार्थी.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> अनुसूचित जमाती (ST) जात प्रमाणपत्र, आधार कार्ड, रेशन कार्ड, उत्पन्नाचा दाखला, जागेचा पुरावा, बँक पासबुक.</p>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>मोदी आवास योजना (इतर मागासवर्ग - OBC) — तल्हारी लाभार्थी: २२</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> इतर मागासवर्ग (OBC) प्रवर्गातील, वार्षिक उत्पन्न ₹१.२० लाखांपेक्षा कमी, कुटुंबाकडे पक्के घर नसावे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> OBC जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी प्रमाणपत्र, आधार कार्ड, रेशन कार्ड, जागेचा उतारा व बँक पासबुक.</p>
+                        </div>
+                    </details>
+                </div>
 
-        <section id="rti-4-1-b" class="card" style="margin-bottom:35px;">
+                <div id="schemes-welfare" class="subtab-panel">
+                    <details class="scheme-acc" open>
+                        <summary>मुख्यमंत्री माझी लाडकी बहीण योजना — तल्हारी लाभार्थी: ६००</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> पात्र महिलांना दरमहा ₹१,५०० थेट बँक खात्यात (DBT).</p>
+                            <p><strong>पात्रतेचे निकष:</strong> महाराष्ट्राची रहिवासी महिला, वय २१ ते ६५ वर्षे, कौटुंबिक वार्षिक उत्पन्न ₹२.५० लाखांपेक्षा कमी, कुटुंबात आयकरदाता नसावा व चारचाकी वाहन (ट्रॅक्टर वगळता) नसावे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, रहिवासी दाखला / जन्म प्रमाणपत्र / शाळा सोडल्याचा दाखला, रेशन कार्ड (पिवळे/केशरी) किंवा उत्पन्नाचा दाखला, बँक पासबुक (आधार लिंक), हमीपत्र.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://ladakibahin.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #c2410c;">🌐 अधिकृत पोर्टल</a>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>प्रधानमंत्री उज्ज्वला योजना (मोफत गॅस कनेक्शन) — तल्हारी लाभार्थी: ३२५</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> दारिद्र्यरेषेखालील (BPL) / अंत्योदय / अनुसूचित जाती-जमाती कुटुंबातील १८ वर्षांवरील महिला, ज्यांच्या घरात यापूर्वी गॅस कनेक्शन नाही.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, रेशन कार्ड, बँक पासबुक व पासपोर्ट आकाराचे फोटो.</p>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>लेक लाडकी योजना / सुकन्या समृद्धी योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष (लेक लाडकी):</strong> पिवळे किंवा केशरी रेशन कार्डधारक कुटुंबात १ एप्रिल २०२३ नंतर जन्मलेल्या मुलींसाठी टप्प्याटप्प्याने एकूण ₹१,०१,००० चे अर्थसहाय्य.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> मुलीचा जन्म दाखला, आई-वडिलांचे आधार कार्ड, रेशन कार्ड, बँक पासबुक व शाळेचे बोनाफाईड (पुढील टप्प्यांसाठी).</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="schemes-agri" class="subtab-panel">
+                    <details class="scheme-acc" open>
+                        <summary>मनरेगा (MGNREGS) — तल्हारी लाभार्थी/कामे: ४०</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> प्रत्येक ग्रामीण कुटुंबास वर्षाला १०० दिवस अकुशल रोजगाराची हमी; तसेच सिंचन विहीर, फळबाग, गोठा व शोषखड्डा यांसारखी वैयक्तिक कामे.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> १८ वर्षांवरील कोणताही ग्रामीण नागरिक जो अकुशल काम करण्यास तयार आहे.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, रेशन कार्ड (वैयक्तिक कामांसाठी ७/१२ व ८-अ उतारा आवश्यक).</p>
+                            <div class="scheme-links-row">
+                                <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">🌐 मनरेगा पोर्टल</a>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>पीएम किसान सन्मान निधी (PM-KISAN) व नमो शेतकरी योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> पात्र शेतकरी कुटुंबाला वार्षिक ₹६,००० (PM-KISAN) + ₹६,००० (नमो शेतकरी महासन्मान निधी) = एकूण ₹१२,०००.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> स्वतःच्या नावावर शेतजमीन असणे आवश्यक, e-KYC व बँक खाते आधारशी लिंक (NPCI) असणे बंधनकारक, आयकरदाता नसावा.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> ७/१२ व ८-अ उतारा, आधार कार्ड, बँक पासबुक व मोबाईल नंबर.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://pmkisan.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #166534;">🌐 PM-KISAN पोर्टल</a>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>मुख्यमंत्री ग्रामीण पशुधन उद्योजकता / किसान क्रेडिट कार्ड (KCC) व पीक विमा</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> पोल्ट्री, शेळीपालन, दुग्धव्यवसाय यासाठी स्वतःची/भाडेतत्त्वावरील जागा (७/१२), ग्रामपंचायत NOC व प्रशिक्षण/अनुभव; पीक विम्यासाठी चालू हंगामाचा पीक पेरा.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> ७/१२ उतारा, आधार कार्ड, बँक पासबुक, ग्रामपंचायत ना-हरकत प्रमाणपत्र (NOC), प्रकल्प अहवाल.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://pmfby.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🌐 पीक विमा (PMFBY)</a>
+                                <a href="https://mahadbt.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #0369a1;">🌐 MahaDBT कृषी योजना</a>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="schemes-health" class="subtab-panel">
+                    <details class="scheme-acc" open>
+                        <summary>आयुष्मान भारत (PM-JAY) व महात्मा फुले जन आरोग्य योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> कुटुंबास दरवर्षी ₹५ लाखांपर्यंत मोफत उपचाराचे आरोग्य विमा संरक्षण.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> पिवळे, केशरी व पांढरे रेशन कार्डधारक सर्व पात्र कुटुंबे (महाराष्ट्र शासनाच्या विस्तारित योजनेनुसार).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> रेशन कार्ड, आधार कार्ड व नोंदणीकृत मोबाईल नंबर.</p>
+                            <div class="scheme-links-row">
+                                <a href="https://beneficiary.nha.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">🌐 आयुष्मान कार्ड डाउनलोड</a>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>संजय गांधी निराधार / श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>लाभ:</strong> पात्र निराधार, विधवा, दिव्यांग व ज्येष्ठ नागरिकांना दरमहा ₹१,५०० पेन्शन.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> महाराष्ट्राचे किमान १५ वर्षे रहिवासी; वय ६५ वर्षे किंवा अधिक (श्रावणबाळ), किंवा निराधार/विधवा/दिव्यांग/गंभीर आजारी व्यक्ती; वार्षिक कौटुंबिक उत्पन्न मर्यादा ₹२१,००० ते ₹५०,००० (वर्गवारीनुसार).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> वयाचा पुरावा, उत्पन्नाचा दाखला, रहिवासी दाखला, आधार कार्ड, बँक पासबुक, विधवा असल्यास पतीचा मृत्यू दाखला / दिव्यांग असल्यास प्रमाणपत्र.</p>
+                        </div>
+                    </details>
+                    <details class="scheme-acc">
+                        <summary>स्वच्छ भारत मिशन (वैयक्तिक शौचालय अनुदान) व पीएम सूर्यघर मोफत वीज योजना</summary>
+                        <div class="scheme-acc-body">
+                            <p><strong>पात्रतेचे निकष:</strong> ज्यांच्या घरात शौचालय नाही अशा कुटुंबांना ₹१२,००० अनुदान (SBM); स्वतःचे छत व वीज कनेक्शन असलेल्या घरांसाठी सौर ऊर्जेवर शासकीय सबसिडी (PM Surya Ghar).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, घरपट्टी/नमुना ८ उतारा, वीज बिल (सूर्यघर साठी).</p>
+                            <div class="scheme-links-row">
+                                <a href="https://sjsa.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🌐 सामाजिक न्याय विभाग</a>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="notices" class="card" style="grid-column: 1 / -1;">
+                <h3 class="lang-mr">५. ग्रामसभा सूचना व डाउनलोड विभाग</h3>
+                <h3 class="lang-hi hidden">5. ग्रामसभा सूचनाएं व डाउनलोड विभाग</h3>
+                <h3 class="lang-en hidden">5. Gram Sabha Notices & Downloads</h3>
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('notices', 'notices-alerts', this)">ग्रामसभा व कर सूचना</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('notices', 'notices-downloads', this)">अर्ज नमुने व डाउनलोड</button>
+                </div>
+                <div id="notices-alerts" class="subtab-panel active">
+                    <ul>
+                        <li>📌 <strong>ग्रामसभा सूचना:</strong> <a href="https://meetingonline.gov.in/" target="_blank">मासिक व विशेष ग्रामसभा नोटीस आणि इतिवृत्त नोंदी (Meeting Online)</a></li>
+                        <li>📌 <strong>कर भरणा आवाहन:</strong> घरपट्टी व पाणीपट्टी भरणा मोहीम.</li>
+                    </ul>
+                </div>
+                <div id="notices-downloads" class="subtab-panel">
+                    <ul>
+                        <li>📄 <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="lagn.pdf" target="_blank" download="marriage-registration-form.pdf">विवाह नोंदणी प्रमाणपत्र अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="8.pdf" target="_blank" download="namuna no.8.pdf">नमुना नंबर ८ चा उतारा नमुना (PDF)</a></li>
+                        <li>📄 <a href="bpl.pdf" target="_blank" download="bpl-certificate-form.pdf">दारिद्र्यरेषेखालील (BPL) दाखला अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="noc.pdf" target="_blank" download="residence-noc-form.pdf">रहिवासी व ना-हरकत प्रमाणपत्र (NOC) अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="rti.pdf" target="_blank" download="rti-form.pdf">माहितीचा अधिकार (RTI) अर्ज नमुना (PDF)</a></li>
+                        <li>📄 <a href="#rti-4-1-b" class="rti-trigger">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता</a></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <div class="grid-2">
+            <section id="infrastructure" class="card">
+                <h3 class="lang-mr">६. ग्राम पायाभूत सुविधा व महत्त्व</h3>
+                <h3 class="lang-hi hidden">6. ग्राम बुनियादी सुविधाएं व महत्व</h3>
+                <h3 class="lang-en hidden">6. Village Infrastructure & Significance</h3>
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('infrastructure', 'infra-overview', this)">गावाचे महत्त्व व संस्था</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('infrastructure', 'infra-facilities', this)">सिंचन, शिक्षण व आरोग्य</button>
+                </div>
+                <div id="infra-overview" class="subtab-panel active">
+                    <ul><li><strong>गावाचे महत्त्व:</strong> तल्हारी हे नैसर्गिक साधनसंपत्तीने समृद्ध ग्रामीण गाव असून शेती, वनसंपदा व सामाजिक एकोपा ही प्रमुख वैशिष्ट्ये आहेत.</li><li><strong>सहकारी संस्था:</strong> सेवा सहकारी सोसायटी व ०३ शेतकरी गट.</li></ul>
+                </div>
+                <div id="infra-facilities" class="subtab-panel">
+                    <ul><li><strong>सिंचन सुविधा:</strong> विहीर, बोअरवेल व तलाव.</li><li><strong>शिक्षण व आरोग्य:</strong> जि.प. शाळा, अंगणवाडी व आरोग्य सुविधा.</li></ul>
+                </div>
+            </section>
+
+            <section id="finance" class="card">
+                <h3 class="lang-mr">७. अर्थसंकल्प व आर्थिक पारदर्शकता</h3>
+                <h3 class="lang-hi hidden">7. बजट व वित्तीय पारदर्शिता</h3>
+                <h3 class="lang-en hidden">7. Finance & Budget Transparency</h3>
+                <div class="subtab-bar" role="tablist">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('finance', 'finance-sources', this)">निधीचे स्त्रोत</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('finance', 'finance-allocation', this)">खर्चाचे विभाजन</button>
+                </div>
+                <div id="finance-sources" class="subtab-panel active">
+                    <ul><li><strong>उत्पन्नाचे व निधीचे स्त्रोत:</strong> १५ वा वित्त आयोग, DPDC, PESA, ठक्कर बाप्पा आदिवासी विकास कार्यक्रम, समृद्ध योजना व कर वसुली.</li></ul>
+                    <a href="https://egramswaraj.gov.in/" target="_blank" class="btn" style="margin-top: 10px; font-size: 0.85rem;">eGramSwaraj वर लेखा तपशील पहा</a>
+                </div>
+                <div id="finance-allocation" class="subtab-panel">
+                    <ul><li>• पाणीपुरवठा व स्वच्छता व्यवस्थापन: ३०%</li><li>• रस्ते, गटारे व पायाभूत सुविधा: ४०%</li><li>• शिक्षण, आरोग्य व महिला-बालकल्याण: १५%</li><li>• दिवाबत्ती व कार्यालयीन प्रशासन: १५%</li></ul>
+                </div>
+            </section>
+        </div>
+
+        <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
             <details id="rtiDetails" class="rti-dropdown">
                 <summary class="rti-summary" onclick="updateRtiToggleLabel()">
-                    <div>७अ. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख) (१ ते १७ मुद्दे)</div>
+                    <div>
+                        <span class="lang-mr">७अ. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख) (१ ते १७ मुद्दे)</span>
+                        <span class="lang-hi hidden">7A. सूचना का अधिकार अधिनियम, 2005 — धारा 4(1)(b) (1 से 17 बिंदु)</span>
+                        <span class="lang-en hidden">7A. Right to Information Act, 2005 — Section 4(1)(b) (Points 1 to 17)</span>
+                        <span class="rti-summary-sub lang-mr">सविस्तर १ ते १७ मुद्दे पाहण्यासाठी येथे क्लिक करा</span>
+                        <span class="rti-summary-sub lang-hi hidden">1 से 17 बिंदुओं का विवरण देखने के लिए यहाँ क्लिक करें</span>
+                        <span class="rti-summary-sub lang-en hidden">Click here to view details of Points 1 to 17</span>
+                    </div>
                     <span class="rti-toggle-pill" id="rtiTogglePill">▼ पहा</span>
                 </summary>
                 <div class="rti-dropdown-body">
+                    <div class="rti-meta-bar">
+                        <div><strong>ग्रामपंचायत कार्यालय:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ &nbsp;|&nbsp; <strong>ई-मेल:</strong> tallasigp@gmail.com</div>
+                    </div>
                     <div class="table-responsive">
                         <table id="rtiTable">
-                            <thead><tr><th style="width:75px;">अ.क्र.</th><th style="width:30%;">विषय</th><th>तपशील</th></tr></thead>
+                            <thead><tr><th style="width: 75px;">अ.क्र.</th><th style="width: 28%;">विषय</th><th>ग्रामपंचायत तल्हारी चा तपशील</th></tr></thead>
                             <tbody>
-                                <tr><td>१</td><td>संस्थेचा तपशील</td><td>ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३.</td></tr>
-                                <tr><td>१६</td><td>जनमाहिती अधिकारी</td><td>श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी / ग्रामसेवक).</td></tr>
+                                <tr><td><strong>१</strong></td><td><strong>संस्थेचा तपशील, कार्ये व कर्तव्ये</strong></td><td>ग्रामपंचायत कार्यालय तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ (जनगणना कोड ५४४३६४; समावेश: तल्हारी व झळकवाडी).</td></tr>
+                                <tr><td><strong>२</strong></td><td><strong>अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये</strong></td><td>सरपंच, उपसरपंच, ग्रामपंचायत अधिकारी/ग्रामसेवक व कर्मचारी यांचे विहित कर्तव्ये.</td></tr>
+                                <tr><td><strong>३</strong></td><td><strong>निर्णय प्रक्रिया</strong></td><td>ग्रामसभा आणि विहित कार्यपद्धतीनुसार निर्णय घेतले जातात.</td></tr>
+                                <tr><td><strong>४</strong></td><td><strong>निश्चित केलेली मानके</strong></td><td>जन्म/मृत्यू/विवाह/नमुना ८: ३ ते ७ कार्यदिवस; बांधकाम परवाना/NOC: १५ ते ३० कार्यदिवस; तक्रार निवारण: ७ ते १५ दिवस.</td></tr>
+                                <tr><td><strong>५</strong></td><td><strong>नियम व विनियम</strong></td><td>महाराष्ट्र ग्रामपंचायत अधिनियम १९५९, लेखासंहिता २०११, RTS २०१५, RTI २००५ व शासन निर्णय.</td></tr>
+                                <tr><td><strong>६</strong></td><td><strong>दस्तऐवजांचे प्रवर्ग</strong></td><td>इतिवृत्त रजिस्टर, नमुना नं. ८ व ९, जन्म-मृत्यू नोंदवही, रोकड वही व M.B.</td></tr>
+                                <tr><td><strong>७</strong></td><td><strong>जनतेचा सहभाग</strong></td><td>GPDP व लाभार्थी निवड ग्रामसभेच्या मान्यतेने केली जाते.</td></tr>
+                                <tr><td><strong>८</strong></td><td><strong>समित्यांची माहिती</strong></td><td>पाणीपुरवठा व स्वच्छता, शालेय व्यवस्थापन व आरोग्य/पोषण, तंटामुक्त गाव व जैवविविधता समिती.</td></tr>
+                                <tr><td><strong>९</strong></td><td><strong>अधिकारी निर्देशिका</strong></td><td>सरपंच: सौ. जयश्री देविदास झळके (९०२२७२९९८१) | ग्रामसेवक: श्री अनिल बिलोलवार (९४२३१७८४४२).</td></tr>
+                                <tr><td><strong>१०</strong></td><td><strong>मासिक वेतन</strong></td><td>जि.प. नांदेड वेतनश्रेणी व शासन नियमानुसार.</td></tr>
+                                <tr><td><strong>११</strong></td><td><strong>अर्थसंकल्पीय तरतूद</strong></td><td>स्वनिधी, १५ वा वित्त आयोग, DPDC, PESA व इतर अनुदानाचा तपशील eGramSwaraj वर उपलब्ध.</td></tr>
+                                <tr><td><strong>१२</strong></td><td><strong>अर्थसहाय्य कार्यक्रम</strong></td><td>PMAY (३६८), रमाई (०८), शबरी (३२), मोदी आवास (२२), मनरेगा (४०), उज्ज्वला (३२५) व लाडकी बहीण (६००).</td></tr>
+                                <tr><td><strong>१३</strong></td><td><strong>परवाने व सवलती</strong></td><td>बांधकाम परवाने, व्यवसाय NOC व नळ जोडणी परवान्यांची स्वतंत्र नोंदवही.</td></tr>
+                                <tr><td><strong>१४</strong></td><td><strong>इलेक्ट्रॉनिक माहिती</strong></td><td>अधिकृत वेबसाइट, tallasigp@gmail.com, eGramSwaraj, आपले सरकार व CRS.</td></tr>
+                                <tr><td><strong>१५</strong></td><td><strong>नागरिकांसाठी सुविधा</strong></td><td>कार्यालयीन वेळेत (सकाळी ९:४५ ते सायं. ५:४५) सूचना फलक व अभिलेख पाहणी.</td></tr>
+                                <tr><td><strong>१६</strong></td><td><strong>जनमाहिती अधिकारी (PIO)</strong></td><td>श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी / ग्रामसेवक) | प्रथम अपिलीय अधिकारी: गटविकास अधिकारी, प.स. किनवट.</td></tr>
+                                <tr><td><strong>१७</strong></td><td><strong>इतर विहित माहिती</strong></td><td>वार्षिक प्रशासनिक व लेखापरीक्षण अहवाल.</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </details>
-        </section>
+        </section><section id="services" class="card" style="margin-bottom: 35px;">
+            <h3 class="lang-mr">८. नागरिक सेवा, दाखले आणि ऑनलाइन कर भरणा</h3>
+            <h3 class="lang-hi hidden">8. नागरिक सेवाएं, प्रमाणपत्र और ऑनलाइन कर भुगतान</h3>
+            <h3 class="lang-en hidden">8. Citizen Services, Certificates & Tax Payment</h3>
 
-        <section id="services" class="card" style="margin-bottom:35px;">
-            <h3>८. नागरिक सेवा व ऑनलाइन अर्ज</h3>
-            <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event)">
-                <input type="hidden" name="_captcha" value="false">
-                <div class="cert-grid-fields">
-                    <div class="form-group"><label>दाखला *</label><select name="certificate_type"><option>जन्म / मृत्यू दाखला</option><option>विवाह नोंदणी</option><option>नमुना ८</option><option>BPL दाखला</option></select></div>
-                    <div class="form-group"><label>नाव *</label><input type="text" name="applicant_name" required></div>
-                    <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" required></div>
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('services', 'services-rts', this)">दाखले व शासकीय पोर्टल्स</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('services', 'services-tax', this)">ऑनलाइन कर भरणा (QR)</button>
+            </div>
+
+            <div id="services-rts" class="subtab-panel active">
+                <div class="grid-2" style="margin-bottom: 0;">
+                    <div>
+                        <h4>आवश्यक दाखले (RTS सेवा — PDF डाउनलोड व तपशीलवार ऑनलाइन अर्ज)</h4>
+                        <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 12px;">प्रत्येक दाखल्यासाठी आवश्यक माहिती व कागदपत्रांच्या तपशीलासहित अर्ज फॉर्म दिलेला आहे. नमुना PDF डाउनलोड करा किंवा संबंधित दाखल्यासमोर <strong>"ऑनलाइन अर्ज करा"</strong> वर क्लिक करा:</p>
+
+                        <ul class="cert-list">
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">१. जन्म व मृत्यू दाखला</span>
+                                    <div class="cert-actions">
+                                        <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-birthdeath', this)">📝 ऑनलाइन अर्ज करा</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-birthdeath" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar">
+                                        <strong>जन्म / मृत्यू दाखला — ऑनलाइन अर्ज</strong>
+                                        <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-birthdeath')">✕ बंद करा</button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
+                                        <strong>आवश्यक माहिती व कागदपत्रे:</strong> अर्जदाराचे ओळखपत्र, जन्म/मृत्यू दिनांक व ठिकाण, आई-वडिलांचे/नातेवाईकांचे नाव व रुग्णालय/वैद्यकीय पुरावा तपशील.
+                                    </p>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'जन्म / मृत्यू दाखला')">
+                                        <input type="hidden" name="certificate_type" value="जन्म / मृत्यू दाखला">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - जन्म / मृत्यू दाखला">
+                                        <input type="hidden" name="_captcha" value="false">
+
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group">
+                                                <label>दाखल्याचा प्रकार *</label>
+                                                <select name="sub_type" required>
+                                                    <option value="जन्म दाखला (Birth Certificate)">जन्म दाखला (Birth Certificate)</option>
+                                                    <option value="मृत्यू दाखला (Death Certificate)">मृत्यू दाखला (Death Certificate)</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>अर्जदाराचे पूर्ण नाव *</label>
+                                                <input type="text" name="applicant_name" required placeholder="अर्जदाराचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मोबाईल क्रमांक *</label>
+                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>अर्जदाराचे ओळखपत्र क्रमांक *</label>
+                                                <input type="text" name="applicant_id_proof" required placeholder="उदा. मतदान कार्ड / शासकीय ओळख क्र.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>संबंधित व्यक्तीचे पूर्ण नाव *</label>
+                                                <input type="text" name="person_name" required placeholder="बाळाचे / मृत व्यक्तीचे नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>जन्म / मृत्यू दिनांक *</label>
+                                                <input type="date" name="event_date" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>आई / वडील / पती-पत्नीचे नाव *</label>
+                                                <input type="text" name="parent_spouse_name" required placeholder="संबंधित नातेवाईकाचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>जन्म / मृत्यू ठिकाण व वॉर्ड क्र. *</label>
+                                                <input type="text" name="place_address" required placeholder="उदा. तल्हारी / रुग्णालय, प्रभाग ०१">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>जोडलेले पुरावे / कागदपत्रांचा तपशील</label>
+                                            <input type="text" name="attached_docs_info" placeholder="कोणते पुरावे सोबत देत आहात / कार्यालयात सादर करणार आहात ते लिहा">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>कागदपत्र / पुरावा फाइल (ऐच्छिक)</label>
+                                            <input type="file" name="proof_file" accept=".pdf,.jpg,.jpeg,.png">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>इतर माहिती / शेरा</label>
+                                            <textarea name="remarks" rows="2" placeholder="नोंदणीबाबत अतिरिक्त माहिती असल्यास येथे लिहा..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">२. विवाह नोंदणी प्रमाणपत्र</span>
+                                    <div class="cert-actions">
+                                        <a href="lagn.pdf" target="_blank" download="marriage-registration-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-marriage', this)">📝 ऑनलाइन अर्ज करा</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-marriage" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar">
+                                        <strong>विवाह नोंदणी प्रमाणपत्र — ऑनलाइन अर्ज</strong>
+                                        <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-marriage')">✕ बंद करा</button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
+                                        <strong>विवाह प्रमाणपत्रासाठी आवश्यक तपशील:</strong> वर व वधूचे पूर्ण नाव, विवाह दिनांक व ठिकाण, ओळखपत्र क्रमांक आणि साक्षीदारांची माहिती.
+                                    </p>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'विवाह नोंदणी प्रमाणपत्र')">
+                                        <input type="hidden" name="certificate_type" value="विवाह नोंदणी प्रमाणपत्र">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - विवाह नोंदणी प्रमाणपत्र">
+                                        <input type="hidden" name="_captcha" value="false">
+
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group">
+                                                <label>वराचे (पतीचे) पूर्ण नाव *</label>
+                                                <input type="text" name="husband_name" required placeholder="पतीचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>वधूचे (पत्नीचे) विवाहपूर्व नाव *</label>
+                                                <input type="text" name="wife_name" required placeholder="पत्नीचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>वर-वधू ओळखपत्र तपशील *</label>
+                                                <input type="text" name="couple_id_proof" required placeholder="वर व वधूचे ओळखपत्र तपशील">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>विवाह दिनांक *</label>
+                                                <input type="date" name="marriage_date" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>विवाह ठिकाण *</label>
+                                                <input type="text" name="marriage_place" required placeholder="विवाह संपन्न झाल्याचे ठिकाण">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मोबाईल क्रमांक *</label>
+                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>सध्याचा पत्ता / प्रभाग क्र. *</label>
+                                                <input type="text" name="address" required placeholder="मु. तल्हारी / झळकवाडी">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>साक्षीदारांची नावे व ओळखपत्र तपशील *</label>
+                                                <input type="text" name="witnesses_info" required placeholder="साक्षीदार १ व २ यांची नावे व ओळखपत्र">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>विवाह पुरावा / कागदपत्रांचा तपशील *</label>
+                                            <input type="text" name="marriage_proof_docs" required placeholder="कोणते पुरावे सोबत आहेत ते नमूद करा">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>आवश्यक कागदपत्र / लग्नपत्रिका / ओळखपत्र फाइल</label>
+                                            <input type="file" name="marriage_files" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>इतर तपशील / शेरा</label>
+                                            <textarea name="remarks" rows="2" placeholder="विवाह नोंदणीसंदर्भात इतर माहिती असल्यास लिहा..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">३. नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)</span>
+                                    <div class="cert-actions">
+                                        <a href="8.pdf" target="_blank" download="namuna no.8.pdf" class="cert-pdf-btn">📄 नमुना PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-namuna8', this)">📝 ऑनलाइन अर्ज करा</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-namuna8" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar">
+                                        <strong>नमुना नंबर ८ चा उतारा — ऑनलाइन अर्ज</strong>
+                                        <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-namuna8')">✕ बंद करा</button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
+                                        <strong>नमुना नं. ८ साठी आवश्यक माहिती:</strong> संबंधित व्यक्तीने ओळखपत्रासोबत मालमत्ता क्रमांक, प्रभाग क्रमांक, मोबाईल नंबर व उताऱ्याचे कारण भरावे.
+                                    </p>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'नमुना नंबर ८ चा उतारा')">
+                                        <input type="hidden" name="certificate_type" value="नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - नमुना नंबर ८ उतारा">
+                                        <input type="hidden" name="_captcha" value="false">
+
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group">
+                                                <label>मालमत्ता धारकाचे पूर्ण नाव *</label>
+                                                <input type="text" name="owner_name" required placeholder="मालकाचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>अर्जदाराचे नाव (वेगळे असल्यास)</label>
+                                                <input type="text" name="applicant_name" placeholder="अर्जदाराचे नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मालमत्ता / घर क्रमांक *</label>
+                                                <input type="text" name="property_no" required placeholder="उदा. घर क्र. १२५ / मिळकत क्र.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>ओळखपत्र प्रकार व क्रमांक *</label>
+                                                <input type="text" name="id_proof_with_property" required placeholder="उदा. मतदान कार्ड / पॅन क्र.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मोबाईल क्रमांक *</label>
+                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>प्रभाग / वॉर्ड क्रमांक *</label>
+                                                <select name="ward_no" required>
+                                                    <option value="प्रभाग ०१">प्रभाग ०१</option>
+                                                    <option value="प्रभाग ०२">प्रभाग ०२</option>
+                                                    <option value="प्रभाग ०३">प्रभाग ०३</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>उताऱ्याचे कारण *</label>
+                                                <input type="text" name="purpose" required placeholder="उदा. घरकुल / बँक कर्ज / फेरफार">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>ओळखपत्र फाइल जोडा (ऐच्छिक)</label>
+                                            <input type="file" name="id_proof_file" accept=".pdf,.jpg,.jpeg,.png">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>इतर माहिती / कर भरणा तपशील</label>
+                                            <textarea name="remarks" rows="2" placeholder="मागील घरपट्टी पावती क्रमांक किंवा इतर तपशील..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+
+                            <li class="cert-item">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">४. दारिद्र्यरेषेखालील (BPL) दाखला</span>
+                                    <div class="cert-actions">
+                                        <a href="bpl.pdf" target="_blank" download="bpl-certificate-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                        <button type="button" class="cert-online-btn" onclick="toggleCertForm('cert-form-bpl', this)">📝 ऑनलाइन अर्ज करा</button>
+                                    </div>
+                                </div>
+                                <div id="cert-form-bpl" class="cert-inline-form-box">
+                                    <div class="cert-form-topbar">
+                                        <strong>दारिद्र्यरेषेखालील (BPL) दाखला — ऑनलाइन अर्ज</strong>
+                                        <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-bpl')">✕ बंद करा</button>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
+                                        <strong>BPL दाखल्यासाठी आवश्यक माहिती:</strong> कुटुंब प्रमुखाचे/अर्जदाराचे नाव, BPL सर्व्हे क्रमांक, रेशन कार्ड क्रमांक, ओळखपत्र तपशील व दाखल्याचे कारण.
+                                    </p>
+                                    <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'दारिद्र्यरेषेखालील (BPL) दाखला')">
+                                        <input type="hidden" name="certificate_type" value="दारिद्र्यरेषेखालील (BPL) दाखला">
+                                        <input type="hidden" name="token_id" class="cert-token-input">
+                                        <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - BPL दाखला">
+                                        <input type="hidden" name="_captcha" value="false">
+
+                                        <div class="cert-grid-fields">
+                                            <div class="form-group">
+                                                <label>कुटुंब प्रमुखाचे / अर्जदाराचे पूर्ण नाव *</label>
+                                                <input type="text" name="applicant_name" required placeholder="अर्जदाराचे पूर्ण नाव">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>मोबाईल क्रमांक *</label>
+                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>BPL सर्व्हे क्रमांक / यादी क्र. *</label>
+                                                <input type="text" name="bpl_number" required placeholder="BPL यादी क्रमांक">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>रेशन कार्ड क्रमांक *</label>
+                                                <input type="text" name="ration_card" required placeholder="पिवळे / केशरी रेशन कार्ड क्र.">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>ओळखपत्र तपशील *</label>
+                                                <input type="text" name="bpl_id_proof" required placeholder="ओळखपत्र तपशील">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>प्रभाग / वॉर्ड क्रमांक *</label>
+                                                <select name="ward_no" required>
+                                                    <option value="प्रभाग ०१">प्रभाग ०१</option>
+                                                    <option value="प्रभाग ०२">प्रभाग ०२</option>
+                                                    <option value="प्रभाग ०३">प्रभाग ०३</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>दाखल्याचे कारण *</label>
+                                                <input type="text" name="purpose" required placeholder="उदा. शासकीय योजना / शिष्यवृत्ती">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>रेशन कार्ड / BPL / ओळखपत्र फाइल (ऐच्छिक)</label>
+                                            <input type="file" name="bpl_files" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>इतर तपशील</label>
+                                            <textarea name="remarks" rows="2" placeholder="गावाचे नाव (तल्हारी / झळकवाडी) व इतर आवश्यक माहिती..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
+                                        <div class="cert-receipt-slot"></div>
+                                    </form>
+                                </div>
+                            </li>
+
+                            <li class="cert-item" style="border-left-color: var(--muted-text);">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">५. रहिवासी दाखला व ना-हरकत प्रमाणपत्र (NOC)</span>
+                                    <div class="cert-actions">
+                                        <a href="noc.pdf" target="_blank" download="residence-noc-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="cert-item" style="border-left-color: var(--muted-text);">
+                                <div class="cert-item-header">
+                                    <span class="cert-title">६. माहितीचा अधिकार (RTI) अर्ज</span>
+                                    <div class="cert-actions">
+                                        <a href="rti.pdf" target="_blank" download="rti-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>महत्त्वाचे शासकीय पोर्टल्स</h4>
+                        <ul style="margin-top: 8px;">
+                            <li><a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank">आपले सरकार सेवा पोर्टल</a></li>
+                            <li><a href="https://crsorgi.gov.in/" target="_blank">जन्म व मृत्यू नोंदणी प्रणाली (CRS)</a></li>
+                            <li><a href="https://bhulekh.mahabhumi.gov.in/" target="_blank">महाभूलेख (७/१२ व ८अ उतारा)</a></li>
+                            <li><a href="https://mahadbt.maharashtra.gov.in/" target="_blank">महाडीबीटी (MahaDBT) शिष्यवृत्ती व कृषी योजना</a></li>
+                        </ul>
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-accent">अर्ज पाठवा</button>
-                <div id="certStatusMsg" style="margin-top:10px;font-weight:700;color:#115e59;"></div>
-            </form>
+            </div>
+
+            <div id="services-tax" class="subtab-panel">
+                <div style="background: #f8fafc; padding: 18px; border-radius: 12px; border: 1.5px dashed var(--primary); text-align: center; max-width: 420px; margin: 0 auto;">
+                    <h4>ऑनलाइन घरपट्टी व पाणीपट्टी भरणा</h4>
+                    <p style="font-size: 0.85rem; margin: 8px 0;">डिजिटल पेमेंट द्वारे कर भरून पावती कार्यालयातून प्राप्त करावी.</p>
+                    <div style="width: 150px; height: 150px; background: #e2e8f0; margin: 10px auto; display: flex; align-items: center; justify-content: center; border-radius: 10px; overflow: hidden;">
+                        <img src="qrcode.jpg" alt="" style="width:150px; height:150px; object-fit:cover; border-radius:10px;" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <section id="environment" class="card" style="margin-bottom:35px;">
-            <h3>९. पर्यावरण व कृषी</h3>
-            <p>सोयाबीन, कापूस, हळद, ज्वारी, तूर, हरभरा व गहू; वनक्षेत्र संवर्धन.</p>
+        <section id="environment" class="card" style="margin-bottom: 35px;">
+            <h3 class="lang-mr">९. पर्यावरण, शाश्वत विकास आणि कृषी (प्रमुख पिके, हवामान व बाजारभाव)</h3>
+            <h3 class="lang-hi hidden">9. पर्यावरण, सतत विकास और कृषि (प्रमुख फसलें, मौसम व बाजार भाव)</h3>
+            <h3 class="lang-en hidden">9. Environment, Sustainability & Agriculture (Major Crops, Weather & Market Rates)</h3>
+
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('environment', 'env-crops', this)">पिके व पर्यावरण</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('environment', 'env-market', this)">बाजारभाव व हवामान</button>
+            </div>
+
+            <div id="env-crops" class="subtab-panel active">
+                <ul>
+                    <li><strong>खरीप पिके:</strong> सोयाबीन, कापूस, हळद, ज्वारी, तूर, मका.</li>
+                    <li><strong>रब्बी पिके:</strong> हरभरा (चना), गहू, करडी.</li>
+                    <li><strong>सिंचन व कृषी संस्था:</strong> विहीर, बोअरवेल, तलाव; सेवा सहकारी सोसायटी व ०३ शेतकरी गट.</li>
+                    <li><strong>पर्यावरण व स्वच्छता:</strong> वनक्षेत्र संवर्धन (१,६२३ हे.), घनकचरा व सांडपाणी व्यवस्थापन, Segregation Shed व वृक्षारोपण.</li>
+                </ul>
+            </div>
+
+            <div id="env-market" class="subtab-panel">
+                <p style="margin-bottom: 8px;"><strong>कृषी सल्ला — सोयाबीन, कापूस, हळद, ज्वारी, तूर व रब्बी पिकांसाठी बाजारभाव व हवामान अपडेट्स:</strong></p>
+                <div class="agri-links-wrap">
+                    <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background-color: #1e3a8a;">📊 MSAMB पणन मंडळ</a>
+                    <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #c2410c;">📈 Agmarknet</a>
+                    <a href="https://enam.gov.in/web/" target="_blank" class="agri-link-btn" style="background-color: #0f766e;">🌾 eNAM राष्ट्रीय कृषी बाजार</a>
+                    <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #0369a1;">🌦️ IMD हवामान विभाग</a>
+                    <a href="https://krishi.maharashtra.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #166534;">🌱 कृषी विभाग, महाराष्ट्र शासन</a>
+                </div>
+            </div>
         </section>
 
         <section id="grievance" class="card">
-            <h3>१०. नागरिक तक्रार निवारण व संपर्क</h3>
-            <form id="grievanceForm" action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitGrievanceWithToken(event)">
-                <input type="hidden" name="token_id" id="grievanceTokenInput">
-                <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत तल्हारी">
-                <input type="hidden" name="_captcha" value="false">
-                <div class="form-group"><label>पूर्ण नाव *</label><input type="text" name="name" id="grievanceName" required></div>
-                <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" id="grievanceMobile" required></div>
-                <div class="form-group"><label>तपशील *</label><textarea name="message" id="grievanceMessage" rows="3" required></textarea></div>
-                <button type="submit" class="btn" id="grievanceSubmitBtn">सबमिट करा</button>
-            </form>
-            <div id="tokenSummaryCard" class="token-receipt" style="display:none;">
-                <div class="token-header"><strong>✅ तक्रार पावती</strong><span class="token-badge" id="displayTokenId"></span></div>
-                <div class="token-row"><strong>नाव:</strong> <span id="displayTokenName"></span></div>
-                <div class="token-status" id="displayTokenEmailStatus"></div>
+            <h3 class="lang-mr">१०. नागरिक तक्रार निवारण, अभिप्राय (Feedback) व स्वयंसेवक सहभाग</h3>
+            <h3 class="lang-hi hidden">10. नागरिक शिकायत निवारण, सुझाव व स्वयंसेवक सहभाग</h3>
+            <h3 class="lang-en hidden">10. Citizen Grievance Redressal, Feedback & Collaboration</h3>
+
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('grievance', 'grievance-form-panel', this)">ऑनलाइन तक्रार फॉर्म</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('grievance', 'grievance-contact-panel', this)">संपर्क व एस्कलेशन</button>
+            </div>
+
+            <div id="grievance-form-panel" class="subtab-panel active">
+                <form id="grievanceForm" action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitGrievanceWithToken(event)">
+                    <input type="hidden" name="token_id" id="grievanceTokenInput">
+                    <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत तल्हारी">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <div class="form-group">
+                        <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
+                        <input type="text" name="name" id="grievanceName" required placeholder="उदा. रमेश पाटील">
+                    </div>
+                    <div class="form-group">
+                        <label>मोबाईल क्रमांक / Mobile Number *</label>
+                        <input type="tel" name="mobile" id="grievanceMobile" required placeholder="१० अंकी मोबाईल नंबर">
+                    </div>
+                    <div class="form-group">
+                        <label>प्रकार निवडा / Category *</label>
+                        <select name="category" id="grievanceCategory">
+                            <option value="तक्रार - पाणीपुरवठा / स्वच्छता / दिवाबत्ती">तक्रार नोंदणी (पाणीपुरवठा / स्वच्छता / दिवाबत्ती)</option>
+                            <option value="गावाच्या विकासासाठी सूचना / अभिप्राय">गावाच्या विकासासाठी सूचना / अभिप्राय</option>
+                            <option value="स्वयंसेवक सहभाग">स्वयंसेवक बना (अभियानात सहभाग)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>सविस्तर तपशील / Message *</label>
+                        <textarea name="message" id="grievanceMessage" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" id="grievanceSubmitBtn">ऑनलाइन नोंदवा / Submit</button>
+                </form>
+
+                <div id="tokenSummaryCard" class="token-receipt" style="display: none;">
+                    <div class="token-header">
+                        <strong>✅ तक्रार नोंदणी पावती व सारांश</strong>
+                        <span class="token-badge" id="displayTokenId"></span>
+                    </div>
+                    <div class="token-row"><strong>ग्रामपंचायत:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</div>
+                    <div class="token-row"><strong>नोंदणी दिनांक व वेळ:</strong> <span id="displayTokenTime"></span></div>
+                    <div class="token-row"><strong>नागरिकाचे नाव:</strong> <span id="displayTokenName"></span></div>
+                    <div class="token-row"><strong>मोबाईल क्रमांक:</strong> <span id="displayTokenMobile"></span></div>
+                    <div class="token-row"><strong>प्रकार:</strong> <span id="displayTokenCategory"></span></div>
+                    <div class="token-row"><strong>तक्रार तपशील:</strong> <span id="displayTokenMessage"></span></div>
+                    <div class="token-status" id="displayTokenEmailStatus"></div>
+
+                    <div class="token-actions">
+                        <button type="button" class="btn" onclick="printTokenReceipt('tokenSummaryCard')">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
+                        <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">💾 पावती डाउनलोड करा (.TXT)</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px; background: #f8fafc;">
+                    <h4>🔍 तक्रार / अर्ज स्थिती तपासा (Token Lookup)</h4>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                        <input type="text" id="tokenLookupInput" class="search-box" placeholder="उदा. GPTL-20261225-1234">
+                        <button type="button" class="btn btn-accent" onclick="lookupTokenStatus()">स्थिती पहा</button>
+                    </div>
+                    <p id="tokenLookupResult" style="margin-top:10px; font-size:0.9rem; color:var(--muted-text);"></p>
+                </div>
+            </div>
+
+            <div id="grievance-contact-panel" class="subtab-panel">
+                <h4>संपर्क व कार्यालयीन पत्ता</h4>
+                <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, तल्हारी</strong><br>
+                मु. तल्हारी, ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३</p>
+                <p><strong>अधिकृत ई-मेल:</strong> <a href="mailto:tallasigp@gmail.com">tallasigp@gmail.com</a></p>
+                <p><strong>कार्यालयीन वेळ:</strong> सकाळी ९:४५ ते सायं. ५:४५</p>
+                <p style="margin-top: 8px;"><strong>तक्रार निवारण एस्कलेशन:</strong><br>
+                १. स्तर १: ग्रामपंचायत अधिकारी / सरपंच (७ दिवसांत निराकरण)<br>
+                २. स्तर २: गटविकास अधिकारी, पंचायत समिती किनवट</p>
+                <br>
+                <h4>महत्त्वाचे शासकीय दुवे</h4>
+                <div class="social-tabs-wrap">
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #1d4ed8;">📘 Facebook</a>
+                    <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #c2410c, #be185d, #6d28d9);">📸 Instagram</a>
+                    <a href="https://www.youtube.com/@GramvikasVibhagMaharashtra/videos" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #dc2626;">▶️ YouTube (ग्रामविकास विभाग)</a>
+                </div>
             </div>
         </section>
+
     </div>
 
     <footer>
         <div class="footer-grid">
-            <div><h4>ग्रामपंचायत तल्हारी</h4><p>ता. किनवट, जि. नांदेड - ४३१८०३.<br>ई-मेल: tallasigp@gmail.com</p></div>
-            <div><h4>अ‍ॅडमिन</h4><ul><li><a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">• 🔐 Pages CMS Admin Login</a></li></ul></div>
+            <div>
+                <h4 class="lang-mr">ग्रामपंचायत तल्हारी</h4>
+                <h4 class="lang-hi hidden">ग्रामपंचायत तलहारी</h4>
+                <h4 class="lang-en hidden">Gram Panchayat Talhari</h4>
+                <p style="font-size: 0.9rem;">ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३.<br>मुख्यमंत्री समृद्ध पंचायतराज अभियान अंतर्गत विकसित माहिती संकेतस्थळ.</p>
+            </div>
+            <div>
+                <h4>साइटमॅप (Sitemap)</h4>
+                <ul>
+                    <li><a href="#home">• मुख्यपृष्ठ (गाव एक दृष्टिक्षेपात)</a></li>
+                    <li><a href="#about">• ग्रामपंचायतीबद्दल व पदाधिकारी</a></li>
+                    <li><a href="#location-map">• गावाचा नकाशा</a></li>
+                    <li><a href="#community-hub">• संस्कृती, रोजगार व शिक्षण</a></li>
+                    <li><a href="#digital-library">• डिजिटल ग्रंथालय व QR</a></li>
+                    <li><a href="#gallery">• छायाचित्रे व व्हिडिओ</a></li>
+                    <li><a href="#dashboard">• प्रगती डॅशबोर्ड</a></li>
+                    <li><a href="#projects">• प्रमुख विकास कामे</a></li>
+                    <li><a href="#rti-4-1-b" class="rti-trigger">• माहितीचा अधिकार कलम ४(१)(ख)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>नागरिक विभाग</h4>
+                <ul>
+                    <li><a href="https://meetingonline.gov.in/" target="_blank">• ग्रामसभा सूचना व परिपत्रके</a></li>
+                    <li><a href="#finance">• अर्थसंकल्प व पारदर्शकता</a></li>
+                    <li><a href="#services">• नागरिक सेवा व कर भरणा</a></li>
+                    <li><a href="#environment">• पर्यावरण व कृषी उपक्रम</a></li>
+                    <li><a href="#grievance">• ऑनलाइन तक्रार व फीडबॅक</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>महत्त्वाच्या शासकीय लिंक</h4>
+                <ul>
+                    <li><a href="https://maharashtra.gov.in/" target="_blank">• महाराष्ट्र शासन</a></li>
+                    <li><a href="https://rdd.maharashtra.gov.in/" target="_blank">• ग्राम विकास विभाग</a></li>
+                    <li><a href="https://www.youtube.com/@GramvikasVibhagMaharashtra/videos" target="_blank" rel="noopener noreferrer">• ग्रामविकास विभाग YouTube चॅनेल</a></li>
+                    <li><a href="https://zpnanded.maharashtra.gov.in/" target="_blank">• जिल्हा परिषद नांदेड</a></li>
+                    <li><a href="https://egramswaraj.gov.in/" target="_blank">• eGramSwaraj पोर्टल</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="copyright"><p>© २०२६ ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड. सर्व हक्क राखीव.</p></div>
+        <div class="copyright">
+            <p>© २०२६ ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड. सर्व हक्क राखीव. | कंटेंट मालकी: ग्रामपंचायत तल्हारी</p>
+        </div>
     </footer>
 
     <script>
         let currentLang = 'mr';
         const GRIEVANCE_EMAIL = 'tallasigp@gmail.com';
-        const scrollControllers = {};
-        window.scrollControllers = scrollControllers;
+        let lastReceiptData = null;
+        const certReceiptStore = {};
+
+        const OFFICIAL_STORAGE_PREFIX = 'gp_talhari_official_photo_';
+        const OFFICIAL_ROLES = [
+            { roleKey: 'sarpanch', imgId: 'previewSarpanchImg', statusId: 'status-sarpanch' },
+            { roleKey: 'gramsevak', imgId: 'previewGramsevakImg', statusId: 'status-gramsevak' },
+            { roleKey: 'operator', imgId: 'previewOperatorImg', statusId: 'status-operator' }
+        ];
+
+        const FALLBACK_PHOTOS = ['grampanchayat.jpeg', 'AROGY SHIBIR.jpeg', 'CC ROAD.jpeg', 'BIRTHDAY.jpeg'];
 
         const GALLERY_MEDIA_ITEMS = [
             { type: 'image', src: 'grampanchayat.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'AROGY SHIBIR.jpeg', fallback: 'grampanchayat.jpeg' },
             { type: 'image', src: 'BIRTHDAY.jpeg', fallback: 'grampanchayat.jpeg' },
             { type: 'image', src: 'CC ROAD.jpeg', fallback: 'grampanchayat.jpeg' },
-            { type: 'video', src: 'karmyogi.mp4', fallback: 'ZPPS.mp4' },
-            { type: 'image', src: 'GHARKUL.jpeg', fallback: 'AROGY SHIBIR.jpeg' }
+            { type: 'video', src: 'karmyogi.mp4', poster: 'karmyogi.mp4', fallback: 'ZPPS.mp4' },
+            { type: 'image', src: 'GHARKUL.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
+            { type: 'image', src: 'CLEAN AND NEAT ROAD.jpeg', fallback: 'BIRTHDAY.jpeg' },
+            { type: 'image', src: 'CLOSED DRAIN.jpeg', fallback: 'CC ROAD.jpeg' },
+            { type: 'image', src: 'HAR GHAR NAL SE JAL.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'video', src: 'YASHOGATHA.mp4', poster: 'YASHOGATHA.mp4', fallback: 'karmyogi.mp4' },
+            { type: 'image', src: 'MASIK SABHA.jpeg', fallback: 'BIRTHDAY.jpeg' },
+            { type: 'image', src: 'NURSERY.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
+            { type: 'image', src: 'RANGOLI SPARDHA.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'image', src: 'SANITATION.jpeg', fallback: 'CC ROAD.jpeg' },
+            { type: 'video', src: 'ZPPS.mp4', poster: 'ZPPS.mp4', fallback: 'YASHOGATHA.mp4' },
+            { type: 'image', src: 'SEGRIGATIONSHED.jpeg', fallback: 'CC ROAD.jpeg' },
+            { type: 'image', src: 'SHIV SWARAJY DIN.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'image', src: 'VRUKSHLAGWAD.jpeg', fallback: 'BIRTHDAY.jpeg' },
+            { type: 'image', src: 'WALLCOMPUND.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
+            { type: 'image', src: 'ZPPS.jpeg', fallback: 'BIRTHDAY.jpeg' },
+            { type: 'image', src: 'CCROAD.jpeg', fallback: 'CC ROAD.jpeg' },
+            { type: 'image', src: 'panipurvthakam.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'image', src: 'papukam.jpeg', fallback: 'BIRTHDAY.jpeg' },
+            { type: 'image', src: 'pesadin.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
+            { type: 'image', src: 'GRAMSABHA.jpeg', fallback: 'CC ROAD.jpeg' },
+            { type: 'image', src: 'CCDRAINAGE.jpeg', fallback: 'CC ROAD.jpeg' },
+            { type: 'image', src: 'SHUDH PANIPURVTHA.jpeg', fallback: 'grampanchayat.jpeg' },
+            { type: 'image', src: 'VRUKSHLAGWAD..jpeg', fallback: 'BIRTHDAY.jpeg' },
+            { type: 'image', src: 'BOREWELL.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
+            { type: 'image', src: 'SCHOOL FESTIVAL.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
+            { type: 'image', src: 'CERTIFICATE CAMP.jpeg', fallback: 'BIRTHDAY.jpeg' },
+            { type: 'image', src: 'CLAEAN ROAD.jpeg', fallback: 'CC ROAD.jpeg' },
+            { type: 'image', src: 'CERTIFICATE CAMP..jpeg', fallback: 'grampanchayat.jpeg' }
         ];
 
-        function esc(v) {
-            return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-        }
-
-        function mediaPath(p) {
-            const s = String(p || '').trim();
-            if (!s) return 'grampanchayat.jpeg';
-            return s;
-        }
-
         function openSubTab(sectionId, panelId, btnEl) {
-            const sec = document.getElementById(sectionId);
-            if (!sec) return;
-            sec.querySelectorAll('.subtab-panel').forEach(p => p.classList.remove('active'));
-            sec.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(panelId)?.classList.add('active');
-            btnEl?.classList.add('active');
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+            section.querySelectorAll('.subtab-panel').forEach(panel => panel.classList.remove('active'));
+            section.querySelectorAll('.subtab-btn').forEach(btn => btn.classList.remove('active'));
+            const targetPanel = document.getElementById(panelId);
+            if (targetPanel) targetPanel.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
         }
 
-        function renderGalleryGrid(items) {
-            const grid = document.getElementById('galleryGrid');
-            if (!grid) return;
-            grid.innerHTML = (items || []).map(item => {
-                const src = esc(mediaPath(item.src));
-                const fb = esc(mediaPath(item.fallback || 'grampanchayat.jpeg'));
-                const media = item.type === 'video'
-                    ? `<video src="${src}" poster="${fb}" controls playsinline preload="metadata"></video>`
-                    : `<img src="${src}" alt="" onerror="this.onerror=null;this.src='${fb}';">`;
-                return `<div class="gallery-card"><div class="gallery-media-box">${media}</div></div>`;
-            }).join('');
+        function toggleCertForm(boxId) {
+            const targetBox = document.getElementById(boxId);
+            if (!targetBox) return;
+            const isAlreadyOpen = targetBox.classList.contains('open');
+            document.querySelectorAll('.cert-inline-form-box').forEach(box => box.classList.remove('open'));
+            if (!isAlreadyOpen) {
+                targetBox.classList.add('open');
+                targetBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
         }
 
-        function rebuildAutoScroll(trackId, wrapperId, speed = 1.1) {
+        function closeCertForm(boxId) {
+            const targetBox = document.getElementById(boxId);
+            if (targetBox) targetBox.classList.remove('open');
+        }
+
+        function generateCertTokenId() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return `GPTL-CERT-${yyyy}${mm}${dd}-${rand}`;
+        }
+
+        function downloadCertReceipt(tokenId) {
+            const data = certReceiptStore[tokenId];
+            if (!data) return;
+            const lines = [
+                '============================================================',
+                'ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३',
+                'ऑनलाइन प्रमाणपत्र / दाखला अर्ज पावती',
+                '============================================================',
+                `अर्ज टोकन क्रमांक (Token ID) : ${data.tokenId}`,
+                `अर्ज दिनांक व वेळ           : ${data.time}`,
+                `प्रमाणपत्राचा प्रकार         : ${data.certType}`,
+                ...data.fields.map(f => `${f.label} : ${f.value}`),
+                `प्राप्तकर्ता कार्यालय ई-मेल : ${GRIEVANCE_EMAIL}`,
+                '============================================================'
+            ];
+            const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${data.tokenId}-Arj-Pavti.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        async function submitInlineCertForm(event, certTitle) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('.cert-submit-btn');
+            const receiptSlot = form.querySelector('.cert-receipt-slot');
+            const tokenInput = form.querySelector('.cert-token-input');
+            const subjectInput = form.querySelector('.cert-subject-input');
+
+            const tokenId = generateCertTokenId();
+            const nowText = new Date().toLocaleString('mr-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+            if (tokenInput) tokenInput.value = tokenId;
+            if (subjectInput) subjectInput.value = `[${tokenId}] [तल्हारी दाखला अर्ज] ${certTitle}`;
+
+            const collectedFields = [];
+            form.querySelectorAll('.form-group').forEach(group => {
+                const labelEl = group.querySelector('label');
+                const inputEl = group.querySelector('input:not([type="file"]), select, textarea');
+                if (labelEl && inputEl && inputEl.value.trim()) {
+                    collectedFields.push({ label: labelEl.textContent.replace('*', '').trim(), value: inputEl.value.trim() });
+                }
+            });
+
+            form.querySelectorAll('input[type="file"]').forEach(fileInput => {
+                const labelEl = fileInput.closest('.form-group')?.querySelector('label');
+                if (fileInput.files && fileInput.files.length > 0) {
+                    collectedFields.push({
+                        label: labelEl ? labelEl.textContent.replace('*', '').trim() : 'जोडलेली फाइल',
+                        value: Array.from(fileInput.files).map(f => f.name).join(', ')
+                    });
+                }
+            });
+
+            certReceiptStore[tokenId] = { tokenId, time: nowText, certType: certTitle, fields: collectedFields };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'अर्ज सबमिट होत आहे...';
+            }
+
+            let statusMsg = '';
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+                const result = await response.json();
+                if (response.ok && (result.success === 'true' || result.success === true)) {
+                    statusMsg = `तुमचा ऑनलाइन अर्ज यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ग्रामपंचायत ई-मेलवर पाठवला आहे. कृपया संदर्भ क्रमांकासाठी हा Token ID जतन करा.`;
+                    form.reset();
+                } else {
+                    statusMsg = `अर्ज नोंदवला आहे; ई-मेल कन्फर्मेशनसाठी ${GRIEVANCE_EMAIL} तपासा.`;
+                }
+            } catch (err) {
+                statusMsg = `नेटवर्क तपासणी आवश्यक: ${GRIEVANCE_EMAIL} वर अर्ज पाठवताना अडचण आल्यास पुन्हा प्रयत्न करा.`;
+            } finally {
+                if (receiptSlot) {
+                    const receiptId = `cert-receipt-${tokenId}`;
+                    const rowsHtml = collectedFields.map(f => `<div class="token-row"><strong>${f.label}:</strong> ${f.value}</div>`).join('');
+                    receiptSlot.innerHTML = `
+                        <div id="${receiptId}" class="token-receipt">
+                            <div class="token-header"><strong>✅ ऑनलाइन दाखला अर्ज पावती</strong><span class="token-badge">टोकन: ${tokenId}</span></div>
+                            <div class="token-row"><strong>ग्रामपंचायत:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</div>
+                            <div class="token-row"><strong>प्रमाणपत्राचा प्रकार:</strong> ${certTitle}</div>
+                            <div class="token-row"><strong>नोंदणी दिनांक व वेळ:</strong> ${nowText}</div>
+                            ${rowsHtml}
+                            <div class="token-status">${statusMsg}</div>
+                            <div class="token-actions">
+                                <button type="button" class="btn" onclick="printTokenReceipt('${receiptId}')">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
+                                <button type="button" class="btn btn-accent" onclick="downloadCertReceipt('${tokenId}')">💾 पावती डाउनलोड करा (.TXT)</button>
+                            </div>
+                        </div>`;
+                    receiptSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '✅ ऑनलाइन अर्ज सबमिट करा';
+                }
+            }
+            return false;
+        }
+
+        function replaceVideoWithFallbackImage(mediaBox, item, index) {
+            if (!mediaBox || mediaBox.dataset.fallbackApplied === '1') return;
+            mediaBox.dataset.fallbackApplied = '1';
+            mediaBox.innerHTML = '';
+            const fallbackImg = document.createElement('img');
+            fallbackImg.src = item.poster || item.fallback || FALLBACK_PHOTOS[index % FALLBACK_PHOTOS.length];
+            fallbackImg.alt = '';
+            fallbackImg.onerror = function () { this.onerror = null; this.src = 'grampanchayat.jpeg'; };
+            fallbackImg.addEventListener('click', function () { openLightbox(this); });
+            mediaBox.appendChild(fallbackImg);
+        }
+
+        function createGalleryCardElement(item, index) {
+            const card = document.createElement('div');
+            card.className = 'gallery-card';
+            const mediaBox = document.createElement('div');
+            mediaBox.className = 'gallery-media-box';
+            const fallbackPhoto = item.fallback || FALLBACK_PHOTOS[index % FALLBACK_PHOTOS.length];
+
+            if (item.type === 'video') {
+                const video = document.createElement('video');
+                video.src = item.src;
+                video.poster = item.poster || fallbackPhoto;
+                video.controls = true;
+                video.playsInline = true;
+                video.preload = 'metadata';
+                video.addEventListener('error', () => replaceVideoWithFallbackImage(mediaBox, item, index));
+                video.addEventListener('loadedmetadata', () => {
+                    if (!video.videoWidth && !video.videoHeight) replaceVideoWithFallbackImage(mediaBox, item, index);
+                });
+                mediaBox.appendChild(video);
+            } else {
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = '';
+                img.onerror = function () { this.onerror = null; this.src = fallbackPhoto; };
+                img.addEventListener('click', function () { openLightbox(this); });
+                mediaBox.appendChild(img);
+            }
+            card.appendChild(mediaBox);
+            return card;
+        }
+
+        function renderGalleryItems() {
+            const track = document.getElementById('galleryTrack');
+            if (!track) return;
+            track.innerHTML = '';
+            GALLERY_MEDIA_ITEMS.forEach((item, idx) => track.appendChild(createGalleryCardElement(item, idx)));
+
+            const originals = Array.from(track.children);
+            originals.forEach((origCard, idx) => {
+                const itemData = GALLERY_MEDIA_ITEMS[idx];
+                const clone = origCard.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.classList.add('scroll-clone');
+                const cloneMediaBox = clone.querySelector('.gallery-media-box');
+                const cloneVideo = clone.querySelector('video');
+                const cloneImg = clone.querySelector('img');
+                if (cloneVideo && itemData && cloneMediaBox) {
+                    cloneVideo.addEventListener('error', () => replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx));
+                    cloneVideo.addEventListener('loadedmetadata', () => {
+                        if (!cloneVideo.videoWidth && !cloneVideo.videoHeight) replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx);
+                    });
+                }
+                if (cloneImg) {
+                    const fallbackPhoto = (itemData && itemData.fallback) || FALLBACK_PHOTOS[idx % FALLBACK_PHOTOS.length];
+                    cloneImg.addEventListener('error', function () { this.onerror = null; this.src = fallbackPhoto; });
+                    cloneImg.addEventListener('click', function () { openLightbox(this); });
+                }
+                track.appendChild(clone);
+            });
+        }
+
+        function restoreSavedOfficialPhotos() {
+            OFFICIAL_ROLES.forEach(({ roleKey, imgId, statusId }) => {
+                const imgEl = document.getElementById(imgId);
+                const statusEl = document.getElementById(statusId);
+                if (!imgEl) return;
+                try {
+                    const savedDataUrl = localStorage.getItem(OFFICIAL_STORAGE_PREFIX + roleKey);
+                    if (savedDataUrl) {
+                        imgEl.src = savedDataUrl;
+                        if (statusEl) statusEl.textContent = '✓ सेव्ह केलेला फोटो';
+                    }
+                } catch (e) {}
+            });
+        }
+
+        const scrollControllers = {};
+        window.scrollControllers = scrollControllers;
+
+        function initInteractiveAutoScroll(trackId, wrapperId, initialSpeed = 1.1) {
             const track = document.getElementById(trackId);
             const wrapper = document.getElementById(wrapperId);
             if (!track || !wrapper) return;
-            track.querySelectorAll('.scroll-clone').forEach(el => el.remove());
-            Array.from(track.children).forEach(item => {
-                const clone = item.cloneNode(true);
-                clone.classList.add('scroll-clone');
-                clone.setAttribute('aria-hidden', 'true');
-                track.appendChild(clone);
-            });
-            if (scrollControllers[trackId]?.rafId) cancelAnimationFrame(scrollControllers[trackId].rafId);
-            const state = {
-                track, wrapper, offset: 0,
-                speed: scrollControllers[trackId]?.speed ?? speed,
-                userPaused: scrollControllers[trackId]?.userPaused ?? false,
-                hoverPaused: false, rafId: null
-            };
-            if (!wrapper.dataset.gpBound) {
-                wrapper.dataset.gpBound = '1';
+
+            if (!scrollControllers[trackId]) {
+                if (trackId !== 'galleryTrack') {
+                    Array.from(track.children).forEach(item => {
+                        const clone = item.cloneNode(true);
+                        clone.setAttribute('aria-hidden', 'true');
+                        clone.classList.add('scroll-clone');
+                        track.appendChild(clone);
+                    });
+                }
+
+                const state = { track, wrapper, offset: 0, speed: initialSpeed, userPaused: false, hoverPaused: false };
                 wrapper.addEventListener('mouseenter', () => { state.hoverPaused = true; });
                 wrapper.addEventListener('mouseleave', () => { state.hoverPaused = false; });
-            }
-            track.style.transform = 'translate3d(0px, 0, 0)';
-            scrollControllers[trackId] = state;
-            function loop() {
-                const half = track.scrollWidth / 2;
-                if (half > 0 && !state.userPaused && !state.hoverPaused) {
-                    state.offset += state.speed;
-                    if (state.offset >= half) state.offset -= half;
-                    track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
+                scrollControllers[trackId] = state;
+
+                function step() {
+                    const halfWidth = track.scrollWidth / 2;
+                    if (halfWidth > 0 && !state.userPaused && !state.hoverPaused) {
+                        state.offset += state.speed;
+                        if (state.offset >= halfWidth) state.offset -= halfWidth;
+                        track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
+                    }
+                    requestAnimationFrame(step);
                 }
-                state.rafId = requestAnimationFrame(loop);
+                requestAnimationFrame(step);
             }
-            state.rafId = requestAnimationFrame(loop);
         }
 
         function toggleAutoScroll(trackId, btnId) {
-            const st = scrollControllers[trackId];
-            if (!st) return;
-            st.userPaused = !st.userPaused;
+            const state = scrollControllers[trackId];
             const btn = document.getElementById(btnId);
-            if (btn) btn.textContent = st.userPaused ? '▶ सुरू करा' : '⏸ थांबवा';
+            if (!state) return;
+            state.userPaused = !state.userPaused;
+            if (btn) btn.textContent = state.userPaused ? '▶ सुरू करा' : '⏸ थांबवा';
         }
 
-        function stepAutoScroll(trackId, delta) {
-            const st = scrollControllers[trackId];
-            if (!st) return;
-            const half = st.track.scrollWidth / 2;
-            if (!half) return;
-            st.offset = (st.offset + delta) % half;
-            if (st.offset < 0) st.offset += half;
-            st.track.style.transform = `translate3d(-${st.offset}px, 0, 0)`;
+        function stepAutoScroll(trackId, deltaPx) {
+            const state = scrollControllers[trackId];
+            if (!state) return;
+            const halfWidth = state.track.scrollWidth / 2;
+            if (halfWidth <= 0) return;
+            state.offset = (state.offset + deltaPx) % halfWidth;
+            if (state.offset < 0) state.offset += halfWidth;
+            state.track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
         }
 
-        function setAutoScrollSpeed(trackId, val) {
-            if (scrollControllers[trackId]) scrollControllers[trackId].speed = parseFloat(val) || 1.1;
+        function setAutoScrollSpeed(trackId, speedVal) {
+            const state = scrollControllers[trackId];
+            if (state) state.speed = parseFloat(speedVal) || 1.1;
         }
 
         function updateRtiToggleLabel() {
-            const d = document.getElementById('rtiDetails');
-            const p = document.getElementById('rtiTogglePill');
-            if (d && p) p.textContent = d.open ? '▲ बंद करा' : '▼ पहा';
+            const detailsEl = document.getElementById('rtiDetails');
+            const pillEl = document.getElementById('rtiTogglePill');
+            if (!detailsEl || !pillEl) return;
+            setTimeout(() => {
+                if (detailsEl.open) {
+                    if (currentLang === 'en') pillEl.textContent = '▲ Close';
+                    else if (currentLang === 'hi') pillEl.textContent = '▲ बंद करें';
+                    else pillEl.textContent = '▲ बंद करा';
+                } else {
+                    if (currentLang === 'en') pillEl.textContent = '▼ Open';
+                    else if (currentLang === 'hi') pillEl.textContent = '▼ देखें';
+                    else pillEl.textContent = '▼ पहा';
+                }
+            }, 0);
+        }
+
+        function openRtiDropdownAndScroll() {
+            const detailsEl = document.getElementById('rtiDetails');
+            const sectionEl = document.getElementById('rti-4-1-b');
+            if (detailsEl && !detailsEl.open) {
+                detailsEl.open = true;
+                updateRtiToggleLabel();
+            }
+            if (sectionEl) sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function generateTokenId() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return `GPTL-${yyyy}${mm}${dd}-${rand}`;
+        }
+
+        function printTokenReceipt(targetId) {
+            const summaryCard = document.getElementById(targetId || 'tokenSummaryCard');
+            if (!summaryCard || summaryCard.style.display === 'none') return;
+            document.querySelectorAll('.printing-active-receipt').forEach(el => el.classList.remove('printing-active-receipt'));
+            summaryCard.classList.add('printing-active-receipt');
+            document.body.classList.add('printing-token');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('printing-token');
+                summaryCard.classList.remove('printing-active-receipt');
+            }, 300);
+        }
+
+        function downloadTokenReceipt() {
+            if (!lastReceiptData) return;
+            const content = [
+                '============================================================',
+                'ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३',
+                'नागरिक तक्रार नोंदणी पावती',
+                '============================================================',
+                `टोकन क्रमांक (Token ID) : ${lastReceiptData.tokenId}`,
+                `नोंदणी दिनांक व वेळ     : ${lastReceiptData.time}`,
+                `नागरिकाचे नाव           : ${lastReceiptData.name}`,
+                `मोबाईल क्रमांक          : ${lastReceiptData.mobile}`,
+                `प्रकार                  : ${lastReceiptData.category}`,
+                `तक्रार तपशील           : ${lastReceiptData.message}`,
+                `प्राप्तकर्ता ई-मेल       : ${GRIEVANCE_EMAIL}`,
+                '============================================================'
+            ].join('\n');
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${lastReceiptData.tokenId}-Pavti.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function lookupTokenStatus() {
+            const input = document.getElementById('tokenLookupInput');
+            const out = document.getElementById('tokenLookupResult');
+            if (!input || !out) return;
+            const token = input.value.trim().toUpperCase();
+            if (!token) {
+                out.textContent = 'कृपया टोकन क्रमांक टाका.';
+                return;
+            }
+            if (lastReceiptData && lastReceiptData.tokenId.toUpperCase() === token) {
+                out.textContent = `टोकन ${token}: नोंदवले गेले (${lastReceiptData.time}) — ग्रामपंचायत कार्यालयाकडे पाठवले आहे.`;
+            } else if (certReceiptStore[token]) {
+                const cert = certReceiptStore[token];
+                out.textContent = `टोकन ${token}: ${cert.certType} अर्ज नोंदवला गेला (${cert.time}).`;
+            } else {
+                out.textContent = `टोकन ${token} या ब्राउझरमध्ये आढळले नाही; अधिकृत स्थितीसाठी ${GRIEVANCE_EMAIL} किंवा कार्यालयाशी संपर्क साधा.`;
+            }
+        }
+
+        async function submitGrievanceWithToken(event) {
+            event.preventDefault();
+            const form = document.getElementById('grievanceForm');
+            const submitBtn = document.getElementById('grievanceSubmitBtn');
+            const name = document.getElementById('grievanceName')?.value.trim() || '';
+            const mobile = document.getElementById('grievanceMobile')?.value.trim() || '';
+            const category = document.getElementById('grievanceCategory')?.value || '';
+            const message = document.getElementById('grievanceMessage')?.value.trim() || '';
+            if (!name || !mobile || !message) return false;
+
+            const tokenId = generateTokenId();
+            const nowText = new Date().toLocaleString('mr-IN', { dateStyle: 'medium', timeStyle: 'short' });
+            lastReceiptData = { tokenId, time: nowText, name, mobile, category, message };
+
+            document.getElementById('grievanceTokenInput').value = tokenId;
+            document.getElementById('grievanceSubject').value = `[${tokenId}] [तल्हारी] ${category} - ${name}`;
+
+            const summaryCard = document.getElementById('tokenSummaryCard');
+            const emailStatusEl = document.getElementById('displayTokenEmailStatus');
+            document.getElementById('displayTokenId').textContent = `टोकन: ${tokenId}`;
+            document.getElementById('displayTokenTime').textContent = nowText;
+            document.getElementById('displayTokenName').textContent = name;
+            document.getElementById('displayTokenMobile').textContent = mobile;
+            document.getElementById('displayTokenCategory').textContent = category;
+            document.getElementById('displayTokenMessage').textContent = message;
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'पाठवत आहे...';
+            }
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+                const result = await response.json();
+                if (response.ok && (result.success === 'true' || result.success === true)) {
+                    emailStatusEl.textContent = `तक्रार यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ईमेलवर पाठवली आहे. कृपया संदर्भ क्रमांकासाठी हा Token ID जतन करा.`;
+                    form.reset();
+                } else {
+                    emailStatusEl.textContent = `तक्रार नोंदवली आहे; ईमेल कन्फर्मेशनसाठी ${GRIEVANCE_EMAIL} तपासा.`;
+                }
+            } catch (err) {
+                emailStatusEl.textContent = `नेटवर्क तपासणी आवश्यक: ${GRIEVANCE_EMAIL} वर ईमेल पाठवताना अडचण आल्यास पुन्हा प्रयत्न करा.`;
+            } finally {
+                if (summaryCard) {
+                    summaryCard.style.display = 'block';
+                    summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'ऑनलाइन नोंदवा / Submit';
+                }
+            }
+            return false;
         }
 
         function setLanguage(lang) {
@@ -873,159 +2086,202 @@
             document.querySelectorAll('.lang-mr').forEach(el => el.classList.toggle('hidden', lang !== 'mr'));
             document.querySelectorAll('.lang-hi').forEach(el => el.classList.toggle('hidden', lang !== 'hi'));
             document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', lang !== 'en'));
+            updateRtiToggleLabel();
+            if (typeof searchWebsite === 'function') searchWebsite();
+            try { localStorage.setItem('gp_talhari_lang', lang); } catch (e) {}
+        }
+
+        function removeHighlights(rootEl) {
+            const scope = rootEl || document.querySelector('.container');
+            if (!scope) return;
+            scope.querySelectorAll('mark.search-highlight').forEach(mark => {
+                const parent = mark.parentNode;
+                if (!parent) return;
+                parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                parent.normalize();
+            });
+        }
+
+        function isElementVisible(el) {
+            let curr = el;
+            while (curr && curr !== document.body) {
+                const style = window.getComputedStyle(curr);
+                if (style.display === 'none' || style.visibility === 'hidden') return false;
+                curr = curr.parentElement;
+            }
+            return true;
+        }
+
+        function highlightMatchesInContainer(containerEl, rawQuery) {
+            if (!rawQuery || !containerEl) return;
+            const lowerQuery = rawQuery.toLowerCase();
+            const walker = document.createTreeWalker(containerEl, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    const parent = node.parentElement;
+                    if (!parent || parent.closest('mark.search-highlight, script, style, input, textarea, select, option, button, marquee, .scroll-clone')) return NodeFilter.FILTER_REJECT;
+                    return isElementVisible(parent) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                }
+            });
+
+            const textNodes = [];
+            let currentNode;
+            while ((currentNode = walker.nextNode())) textNodes.push(currentNode);
+
+            textNodes.forEach(textNode => {
+                const original = textNode.nodeValue;
+                const lower = original.toLowerCase();
+                let searchFrom = 0;
+                let idx = lower.indexOf(lowerQuery, searchFrom);
+                if (idx === -1) return;
+                const frag = document.createDocumentFragment();
+                while (idx !== -1) {
+                    if (idx > searchFrom) frag.appendChild(document.createTextNode(original.slice(searchFrom, idx)));
+                    const mark = document.createElement('mark');
+                    mark.className = 'search-highlight';
+                    mark.textContent = original.slice(idx, idx + rawQuery.length);
+                    frag.appendChild(mark);
+                    searchFrom = idx + rawQuery.length;
+                    idx = lower.indexOf(lowerQuery, searchFrom);
+                }
+                if (searchFrom < original.length) frag.appendChild(document.createTextNode(original.slice(searchFrom)));
+                if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
+            });
+        }
+
+        function getVisibleText(el) {
+            return Array.from(el.querySelectorAll('*'))
+                .filter(node => node.children.length === 0 && isElementVisible(node))
+                .map(node => node.textContent)
+                .join(' ')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
         }
 
         function searchWebsite() {
-            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-            const status = document.getElementById('searchStatus');
-            const cards = document.querySelectorAll('.container .card');
-            if (!q) {
-                cards.forEach(c => c.classList.remove('search-hidden'));
-                if (status) status.style.display = 'none';
+            const inputEl = document.getElementById('searchInput');
+            const statusEl = document.getElementById('searchStatus');
+            const containerEl = document.querySelector('.container');
+            if (!inputEl) return;
+            removeHighlights(containerEl);
+
+            const rawQuery = inputEl.value.trim();
+            const query = rawQuery.toLowerCase();
+            const itemSelectors = '.stat-card, .gallery-card, .official-card, .project-scroll-card, #projectsTable tbody tr, #rtiTable tbody tr, .card li, .progress-item, details.scheme-acc';
+            const items = document.querySelectorAll(itemSelectors);
+            const cards = document.querySelectorAll('.container .card, #projectsTable, #rtiTable');
+
+            if (!query) {
+                items.forEach(item => item.classList.remove('search-hidden'));
+                cards.forEach(card => card.classList.remove('search-hidden'));
+                if (statusEl) { statusEl.textContent = ''; statusEl.style.display = 'none'; }
                 return;
             }
-            let count = 0;
-            cards.forEach(c => {
-                const match = (c.textContent || '').toLowerCase().includes(q);
-                c.classList.toggle('search-hidden', !match);
-                if (match) count++;
+
+            const detailsEl = document.getElementById('rtiDetails');
+            if (detailsEl && !detailsEl.open && (detailsEl.textContent || '').toLowerCase().includes(query)) {
+                detailsEl.open = true;
+                updateRtiToggleLabel();
+            }
+
+            items.forEach(item => {
+                const text = getVisibleText(item) || (item.textContent || '').toLowerCase();
+                item.classList.toggle('search-hidden', !text.includes(query));
             });
-            if (status) {
-                status.style.display = 'block';
-                status.textContent = `"${q}" साठी ${count} विभागात परिणाम आढळले.`;
+
+            let matchedCardsCount = 0;
+            cards.forEach(card => {
+                const cardText = getVisibleText(card) || (card.textContent || '').toLowerCase();
+                const hasMatchingChildItem = Array.from(card.querySelectorAll(itemSelectors)).some(child => !child.classList.contains('search-hidden'));
+                if (hasMatchingChildItem || cardText.includes(query)) {
+                    card.classList.remove('search-hidden');
+                    matchedCardsCount++;
+                    if (cardText.includes(query) && !hasMatchingChildItem) {
+                        card.querySelectorAll(itemSelectors).forEach(child => child.classList.remove('search-hidden'));
+                    }
+                } else {
+                    card.classList.add('search-hidden');
+                }
+            });
+
+            highlightMatchesInContainer(containerEl, rawQuery);
+            const highlightCount = containerEl ? containerEl.querySelectorAll('mark.search-highlight').length : 0;
+
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.textContent = matchedCardsCount > 0
+                    ? `"${rawQuery}" साठी ${matchedCardsCount} विभागात ${highlightCount} ठिकाणी शब्द हायलाइट केला.`
+                    : `"${rawQuery}" साठी कोणतीही माहिती आढळली नाही.`;
             }
         }
 
         function clearSearch() {
-            const inp = document.getElementById('searchInput');
-            if (inp) { inp.value = ''; searchWebsite(); }
+            const inputEl = document.getElementById('searchInput');
+            if (inputEl) { inputEl.value = ''; searchWebsite(); inputEl.focus(); }
         }
 
-        document.addEventListener('click', function (e) {
-            const img = e.target.closest('img');
-            if (!img || img.id === 'lightboxImg' || img.closest('.lightbox-modal')) return;
+        function openLightbox(imgEl) {
             const modal = document.getElementById('photoLightbox');
-            const mImg = document.getElementById('lightboxImg');
-            if (modal && mImg) { mImg.src = img.currentSrc || img.src; modal.classList.add('open'); }
-        });
+            const modalImg = document.getElementById('lightboxImg');
+            const modalCaption = document.getElementById('lightboxCaption');
+            if (!modal || !modalImg || !imgEl) return;
+            modalImg.src = imgEl.currentSrc || imgEl.getAttribute('src');
+            modalImg.alt = '';
+            const officialCard = imgEl.closest('.official-card');
+            if (officialCard) {
+                const roleEl = officialCard.querySelector('.official-role:not(.hidden)');
+                const nameEl = officialCard.querySelector('.official-name');
+                modalCaption.textContent = (roleEl ? roleEl.textContent : '') + (nameEl ? ' — ' + nameEl.textContent : '');
+            } else {
+                modalCaption.textContent = '';
+            }
+            modal.classList.add('open');
+        }
 
-        function closeLightbox(ev) {
+        function closeLightbox(event) {
             const modal = document.getElementById('photoLightbox');
-            if (ev.target === modal || ev.target.classList.contains('lightbox-close')) modal?.classList.remove('open');
-        }
-
-        async function submitInlineCertForm(ev) {
-            ev.preventDefault();
-            const f = ev.target;
-            const out = document.getElementById('certStatusMsg');
-            try {
-                const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } });
-                out.textContent = r.ok ? `अर्ज ${GRIEVANCE_EMAIL} वर पाठवला.` : 'अर्ज नोंदवला.';
-                if (r.ok) f.reset();
-            } catch (_) { out.textContent = 'नेटवर्क तपासा.'; }
-            return false;
-        }
-
-        async function submitGrievanceWithToken(ev) {
-            ev.preventDefault();
-            const f = ev.target;
-            const token = `GPTL-${Date.now().toString().slice(-6)}`;
-            document.getElementById('grievanceTokenInput').value = token;
-            document.getElementById('displayTokenId').textContent = token;
-            document.getElementById('displayTokenName').textContent = document.getElementById('grievanceName').value;
-            try {
-                const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } });
-                document.getElementById('displayTokenEmailStatus').textContent = r.ok ? `ई-मेल ${GRIEVANCE_EMAIL} वर पाठवला.` : 'नोंदणी झाली.';
-                if (r.ok) f.reset();
-            } catch (_) { document.getElementById('displayTokenEmailStatus').textContent = 'नेटवर्क तपासा.'; }
-            document.getElementById('tokenSummaryCard').style.display = 'block';
-            return false;
-        }
-
-        async function loadAllGpCmsData() {
-            const q = '?v=' + Date.now();
-            const opts = { cache: 'no-store' };
-            try {
-                const [site, proj, schemes, rti] = await Promise.all([
-                    fetch('./data/site.json' + q, opts).then(r => r.ok ? r.json() : null),
-                    fetch('./data/projects.json' + q, opts).then(r => r.ok ? r.json() : null),
-                    fetch('./data/schemes.json' + q, opts).then(r => r.ok ? r.json() : null),
-                    fetch('./data/rti.json' + q, opts).then(r => r.ok ? r.json() : null)
-                ]);
-
-                if (site) {
-                    const t = document.querySelector('marquee .lang-mr');
-                    if (t && site.ticker_mr) t.textContent = site.ticker_mr;
-                    if (site.copyright_year) {
-                        const cp = document.querySelector('.copyright p');
-                        if (cp) cp.textContent = `© ${esc(site.copyright_year)} ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड. सर्व हक्क राखीव.`;
-                    }
-                    if (site.qr_image) {
-                        const qr = document.getElementById('taxQrImg');
-                        if (qr) qr.src = esc(mediaPath(site.qr_image));
-                    }
-                    if (Array.isArray(site.stats) && site.stats.length) {
-                        const sg = document.getElementById('statsGrid');
-                        if (sg) sg.innerHTML = site.stats.map(s => `<div class="stat-card"><h3>${esc(s.value_mr)}</h3><p>${esc(s.label_mr)}</p></div>`).join('');
-                    }
-                    if (Array.isArray(site.officials) && site.officials.length) {
-                        const grid = document.getElementById('officialsGrid');
-                        if (grid) grid.innerHTML = site.officials.map(o => `<div class="official-card"><img src="${esc(mediaPath(o.photo))}" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role">${esc(o.role_mr)}</div><div class="official-name">${esc(o.name_mr)}</div><div class="official-save-badge">${esc(o.mobile || 'CMS')}</div></div>`).join('');
-                    }
-                    if (Array.isArray(site.downloads) && site.downloads.length) {
-                        const ul = document.getElementById('noticesDownloadsList');
-                        if (ul) ul.innerHTML = site.downloads.map(d => `<li>📄 <a href="${esc(mediaPath(d.file))}" target="_blank" download="${esc(d.file)}">${esc(d.title_mr)}</a></li>`).join('');
-                    }
-                    renderGalleryGrid(Array.isArray(site.gallery) && site.gallery.length ? site.gallery : GALLERY_MEDIA_ITEMS);
-                } else {
-                    renderGalleryGrid(GALLERY_MEDIA_ITEMS);
-                }
-
-                if (proj) {
-                    if (proj.dashboard) {
-                        const fills = document.querySelectorAll('#dashboard .progress-fill');
-                        const labels = document.querySelectorAll('#dashboard .progress-label span:last-child');
-                        const vals = [proj.dashboard.har_ghar_jal, proj.dashboard.sanitation, proj.dashboard.power_solar, proj.dashboard.funds_utilization, proj.dashboard.grievance_solved, proj.dashboard.forest_plantation];
-                        vals.forEach((v, i) => {
-                            if (typeof v === 'number') {
-                                if (fills[i]) fills[i].style.width = `${v}%`;
-                                if (labels[i]) labels[i].textContent = `${v}%`;
-                            }
-                        });
-                    }
-                    if (Array.isArray(proj.works) && proj.works.length) {
-                        const tb = document.querySelector('#projectsTable tbody');
-                        if (tb) tb.innerHTML = proj.works.map(w => `<tr><td>${esc(w.sr_no)}</td><td>${esc(w.name_mr)}</td><td>${esc(w.scheme_mr)}</td><td><span class="badge badge-done">${esc(w.status_mr)}</span></td></tr>`).join('');
-                        const pt = document.getElementById('projectsTrack');
-                        if (pt) pt.innerHTML = proj.works.map(w => `<div class="project-scroll-card"><div class="project-scroll-top"><span>#${esc(w.sr_no)}</span><span class="badge badge-done">${esc(w.status_mr)}</span></div><h4>${esc(w.name_mr)}</h4><div class="project-scroll-meta">${esc(w.scheme_mr)}</div></div>`).join('');
-                    }
-                }
-
-                if (schemes?.items?.length) {
-                    const box = document.getElementById('schemesDynamicContainer');
-                    if (box) box.innerHTML = schemes.items.map((it, i) => `<details class="scheme-acc" ${i === 0 ? 'open' : ''}><summary>${esc(it.title_mr)}</summary><div class="scheme-acc-body"><p><strong>लाभ:</strong> ${esc(it.benefit_mr)}</p><p><strong>पात्रता:</strong> ${esc(it.eligibility_mr)}</p><p><strong>कागदपत्रे:</strong> ${esc(it.documents_mr)}</p></div></details>`).join('');
-                }
-
-                if (rti?.points?.length) {
-                    const tb = document.querySelector('#rtiTable tbody');
-                    if (tb) tb.innerHTML = rti.points.map(p => `<tr><td>${esc(p.sr_no)}</td><td><strong>${esc(p.topic_mr)}</strong></td><td>${esc(p.details_mr)}</td></tr>`).join('');
-                }
-            } catch (err) {
-                console.warn('CMS sync fallback:', err);
-                renderGalleryGrid(GALLERY_MEDIA_ITEMS);
-            } finally {
-                rebuildAutoScroll('projectsTrack', 'projectsWrapper', 1.1);
+            const closeBtn = document.querySelector('.lightbox-close');
+            if (!modal) return;
+            if (event.target === modal || event.target === closeBtn) {
+                modal.classList.remove('open');
+                document.getElementById('lightboxImg').src = '';
             }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('a.rti-trigger').forEach(a => a.addEventListener('click', e => {
-                e.preventDefault();
-                const d = document.getElementById('rtiDetails');
-                if (d) { d.open = true; updateRtiToggleLabel(); }
-                document.getElementById('rti-4-1-b')?.scrollIntoView({ behavior: 'smooth' });
-            }));
-            loadAllGpCmsData();
+        document.addEventListener('DOMContentLoaded', function () {
+            let savedLang = 'mr';
+            try { savedLang = localStorage.getItem('gp_talhari_lang') || 'mr'; } catch (e) {}
+            const langSelect = document.getElementById('langSelect');
+            if (langSelect) langSelect.value = savedLang;
+            setLanguage(savedLang);
+
+            restoreSavedOfficialPhotos();
+            renderGalleryItems();
+            initInteractiveAutoScroll('statsTrack', 'statsWrapper', 1.1);
+            initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 1.4);
+            initInteractiveAutoScroll('projectsTrack', 'projectsWrapper', 1.1);
+
+            document.querySelectorAll('img').forEach(img => {
+                if (img.id === 'lightboxImg' || img.closest('.gallery-card')) return;
+                img.addEventListener('click', function () { openLightbox(this); });
+            });
+
+            document.querySelectorAll('a.rti-trigger').forEach(link => {
+                link.addEventListener('click', function (e) { e.preventDefault(); openRtiDropdownAndScroll(); });
+            });
+
+            setTimeout(renderDigitalLibraryQR, 350);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('photoLightbox');
+                if (modal && modal.classList.contains('open')) {
+                    modal.classList.remove('open');
+                    document.getElementById('lightboxImg').src = '';
+                }
+            }
         });
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -1033,25 +2289,45 @@
         function renderDigitalLibraryQR() {
             const container = document.getElementById('libQrCanvas');
             const linkInput = document.getElementById('libQrUrlInput');
+            const linkAnchor = document.getElementById('libQrDirectLink');
             if (!container || !linkInput) return;
+
             const targetUrl = (linkInput.value || 'https://gptalhari.in/#digital-library').trim();
+            if (linkAnchor) {
+                linkAnchor.href = targetUrl;
+                linkAnchor.textContent = targetUrl;
+            }
+
             container.innerHTML = '';
             if (typeof QRCode !== 'undefined') {
-                new QRCode(container, { text: targetUrl, width: 158, height: 158, colorDark: '#172554', colorLight: '#ffffff' });
+                new QRCode(container, {
+                    text: targetUrl,
+                    width: 170,
+                    height: 170,
+                    colorDark: '#172554',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                container.innerHTML = '<div style="padding:14px;font-size:0.82rem;color:#334155;">QR लायब्ररी लोड होत आहे... इंटरनेट चालू असल्यास पान रिफ्रेश करा.</div>';
             }
         }
+
         function downloadDigitalLibraryQR() {
             const container = document.getElementById('libQrCanvas');
-            const canvas = container?.querySelector('canvas');
-            const img = container?.querySelector('img');
+            if (!container) return;
+            const canvas = container.querySelector('canvas');
+            const img = container.querySelector('img');
             const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
             if (!dataUrl) return;
+
             const a = document.createElement('a');
             a.href = dataUrl;
             a.download = 'gp-talhari-digital-library-qr.png';
+            document.body.appendChild(a);
             a.click();
+            document.body.removeChild(a);
         }
-        window.addEventListener('load', () => setTimeout(renderDigitalLibraryQR, 200));
     </script>
 </body>
 </html>
