@@ -7,165 +7,476 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #1e3a8a; --primary-dark: #172554; --primary-light: #2563eb;
-            --secondary: #c2410c; --secondary-light: #ea580c; --accent: #0f766e;
-            --accent-light: #0d9488; --gold: #d97706; --light-bg: #f4f6fa;
-            --surface: #ffffff; --dark-text: #0f172a; --muted-text: #475569;
-            --white: #ffffff; --border: #cbd5e1; --border-strong: #94a3b8;
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --primary-light: #2563eb;
+            --secondary: #c2410c;
+            --secondary-light: #ea580c;
+            --accent: #0f766e;
+            --accent-light: #0d9488;
+            --gold: #d97706;
+            --light-bg: #f4f6fa;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --dark-text: #0f172a;
+            --muted-text: #475569;
+            --white: #ffffff;
+            --border: #cbd5e1;
+            --border-strong: #94a3b8;
             --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
             --shadow-md: 0 10px 25px rgba(23, 37, 84, 0.10);
             --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
         }
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
-        html { scroll-behavior: smooth; }
-        body {
-            background: radial-gradient(circle at 88% 4%, rgba(194, 65, 12, 0.07), transparent 36%),
-                        radial-gradient(circle at 10% 92%, rgba(15, 118, 110, 0.08), transparent 40%),
-                        linear-gradient(180deg, #f8fafc 0%, var(--light-bg) 100%);
-            color: var(--dark-text); line-height: 1.65; font-variant-numeric: tabular-nums;
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
         }
-        img, video { cursor: pointer; }
-        mark.search-highlight { background: #fde68a; color: #0f172a; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
-        .subtab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
-        .subtab-btn { background: #f1f5f9; color: var(--primary-dark); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
-        .subtab-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border-color: var(--primary); }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background:
+                radial-gradient(circle at 88% 4%, rgba(194, 65, 12, 0.07), transparent 36%),
+                radial-gradient(circle at 10% 92%, rgba(15, 118, 110, 0.08), transparent 40%),
+                linear-gradient(180deg, #f8fafc 0%, var(--light-bg) 100%);
+            color: var(--dark-text);
+            line-height: 1.65;
+            font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        img, video {
+            cursor: pointer;
+            image-rendering: -webkit-optimize-contrast;
+            filter: contrast(1.04) saturate(1.06);
+        }
+
+        mark.search-highlight {
+            background: linear-gradient(120deg, #fde68a, #fbbf24);
+            color: #0f172a;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 700;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+        }
+
+        .subtab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .subtab-btn {
+            background: #f1f5f9;
+            color: var(--primary-dark);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .subtab-btn:hover { background: #e2e8f0; border-color: var(--primary-light); }
+        .subtab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
+        }
+
         .subtab-panel { display: none; }
         .subtab-panel.active { display: block; }
-        .top-bar { background: linear-gradient(90deg, var(--primary-dark), var(--primary)); color: #fff; padding: 9px 2.5%; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; flex-wrap: wrap; gap: 10px; }
-        .top-links a { color: #e2e8f0; text-decoration: none; margin-right: 16px; font-weight: 500; }
+
+        .top-bar {
+            background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 60%, #1e40af 100%);
+            color: var(--white);
+            padding: 9px 2.5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .top-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-right: 16px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        .top-links a:hover { color: #fde68a; }
+
         .lang-search { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .lang-btn { background: var(--secondary); color: #fff; border: 0; padding: 6px 12px; border-radius: 7px; font-weight: 700; cursor: pointer; }
-        .clear-btn { background: #0f172a; color: #fff; border: 0; padding: 6px 11px; border-radius: 7px; cursor: pointer; }
-        .search-box { padding: 6px 12px; border-radius: 7px; border: 1px solid #cbd5e1; min-width: 210px; }
-        .search-status-bar { background: #fef3c7; border-bottom: 1px solid #fcd34d; color: #78350f; padding: 8px 2.5%; font-size: 0.88rem; font-weight: 600; display: none; }
-        header { background: #fff; padding: 13px 2%; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--secondary); flex-wrap: wrap; gap: 12px; }
-        .brand { display: flex; align-items: center; gap: 11px; }
-        .emblem-column { display: flex; flex-direction: column; align-items: center; background: #f8fafc; padding: 6px 8px; border-radius: 12px; border: 1px solid var(--border); }
-        .ashoka-emblem-svg { width: 48px; height: 56px; object-fit: contain; }
-        .brand-text h1 { color: var(--primary-dark); font-size: 1.35rem; font-weight: 800; }
-        .brand-text p { color: var(--muted-text); font-size: 0.78rem; font-weight: 600; }
-        .abhiyan-tag { display: inline-block; margin-top: 4px; background: #ffedd5; color: var(--secondary); padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
-        .samruddha-logo-img { width: 112px; height: 112px; object-fit: contain; }
-        .header-leaders { display: flex; gap: 6px; flex-wrap: wrap; }
-        .top-leader-box { width: 92px; text-align: center; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 6px; }
-        .top-leader-box img { width: 62px; height: 72px; object-fit: cover; border-radius: 8px; border: 2px solid var(--primary); }
-        .top-leader-title { font-size: 0.66rem; font-weight: 700; color: var(--primary-dark); }
-        .top-leader-sub { font-size: 0.6rem; color: var(--muted-text); }
-        nav { background: rgba(23, 37, 84, 0.97); position: sticky; top: 0; z-index: 1000; }
+
+        .lang-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 6px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.84rem;
+            box-shadow: 0 3px 10px rgba(194, 65, 12, 0.28);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .lang-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+        .clear-btn {
+            background-color: rgba(15, 23, 42, 0.72);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+        .clear-btn:hover { background-color: #0f172a; }
+
+        .search-box {
+            padding: 6px 12px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background-color: #ffffff;
+            color: var(--dark-text);
+            font-size: 0.85rem;
+            min-width: 220px;
+            outline: none;
+        }
+        .search-box:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28); }
+
+        .search-status-bar {
+            background: linear-gradient(90deg, #fffbeb, #fef3c7);
+            border-bottom: 1px solid #fcd34d;
+            color: #78350f;
+            padding: 8px 2.5%;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        header {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            padding: 13px 1.8%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--secondary);
+            box-shadow: var(--shadow-sm);
+            flex-wrap: nowrap;
+            gap: 8px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+
+        .emblem-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            padding: 6px 8px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ashoka-emblem-svg { width: 48px; height: 56px; object-fit: contain; display: block; border-radius: 6px; }
+        .emblem-placeholder { color: var(--primary); font-weight: 800; text-align: center; font-size: 0.7rem; line-height: 1.15; }
+        .brand-text h1 { color: var(--primary-dark); font-size: 1.34rem; font-weight: 800; line-height: 1.2; }
+        .brand-text p { color: var(--muted-text); font-size: 0.75rem; font-weight: 600; }
+
+        .abhiyan-tag {
+            display: inline-block;
+            margin-top: 4px;
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border: 1px solid #fdba74;
+            color: var(--secondary);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .header-center-logo { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 0 6px; }
+        .samruddha-logo-img { width: 132px; height: 132px; object-fit: contain; display: block; transition: transform 0.22s ease; }
+        .samruddha-logo-img:hover { transform: scale(1.04); }
+
+        .header-leaders { display: flex; align-items: stretch; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; flex: 0 0 auto; }
+        .top-leader-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 6px 5px;
+            width: 92px;
+            min-height: 120px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .top-leader-box:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary-light); }
+        .top-leader-box img { width: 62px; height: 72px; object-fit: cover; border-radius: 8px; border: 2px solid var(--primary); margin-bottom: 3px; }
+        .top-leader-title { font-size: 0.65rem; font-weight: 700; color: var(--primary-dark); line-height: 1.15; }
+        .top-leader-sub { font-size: 0.59rem; color: var(--muted-text); line-height: 1.1; margin-top: 1px; }
+
+        @media(max-width: 1260px) {
+            header { flex-wrap: wrap; justify-content: center; text-align: center; padding: 12px 3%; gap: 14px; }
+            .header-leaders { width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .top-leader-box { width: 106px; min-height: 126px; }
+            .top-leader-box img { width: 68px; height: 78px; }
+        }
+        @media(max-width: 768px) {
+            .brand { flex-direction: column; width: 100%; }
+            .samruddha-logo-img { width: 122px; height: 122px; }
+            .top-leader-box { width: 96px; min-height: 116px; padding: 5px; }
+            .top-leader-box img { width: 58px; height: 68px; }
+        }
+
+        nav {
+            background: rgba(23, 37, 84, 0.96);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
         nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 0 2.5%; }
         nav ul li a { display: block; color: #f8fafc; text-decoration: none; padding: 11px 8px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
-        nav ul li a:hover { background: var(--secondary); color: #fff; }
-        .ticker-wrap { background: #eff6ff; padding: 8px 2.5%; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
-        .ticker-title { background: var(--secondary); color: #fff; padding: 3px 12px; border-radius: 5px; font-weight: 700; margin-right: 14px; white-space: nowrap; }
-        .hero { background: linear-gradient(125deg, rgba(23, 37, 84, 0.94), rgba(30, 58, 138, 0.90), rgba(15, 118, 110, 0.88)), url('images/badge.jpeg') center/cover no-repeat; color: #fff; padding: 44px 3%; border-bottom: 4px solid var(--gold); }
-        .hero-inner { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px; align-items: center; }
-        @media(max-width: 850px) { .hero-inner { grid-template-columns: 1fr; text-align: center; } }
-        .gp-hero-card { background: rgba(255,255,255,0.14); border-radius: 14px; padding: 12px; text-align: center; }
-        .gp-hero-card img { width: 100%; height: 240px; object-fit: cover; border-radius: 10px; }
-        .container { max-width: 1380px; margin: 0 auto; padding: 32px 3%; }
-        .section-title { color: var(--primary-dark); font-size: 1.45rem; font-weight: 800; border-left: 5px solid var(--secondary); padding-left: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .auto-scroll-wrapper { overflow-x: auto; overflow-y: hidden; border-radius: 12px; background: #fff; border: 1px solid var(--border); padding: 14px 10px; margin-bottom: 24px; }
-        .auto-scroll-track { display: flex; gap: 14px; width: max-content; will-change: transform; }
-        .scroll-controls-group { display: flex; gap: 6px; flex-wrap: wrap; }
-        .scroll-control-btn, .scroll-speed-select { background: #fff; border: 1px solid var(--border-strong); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-        .stat-card { min-width: 210px; max-width: 235px; flex-shrink: 0; background: #f8fafc; padding: 18px; border-radius: 12px; text-align: center; border-top: 4px solid var(--primary); border: 1px solid #e2e8f0; }
-        .stat-card h3 { font-size: 1.65rem; color: var(--secondary); }
-        .gallery-card { width: 270px; flex-shrink: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-        .gallery-media-box { width: 100%; height: 190px; background: #0f172a; }
+        nav ul li a:hover { background-color: var(--secondary); color: #ffffff; }
+
+        .ticker-wrap { background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 50%, #fff7ed 100%); padding: 8px 2.5%; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+        .ticker-title { background: linear-gradient(135deg, var(--secondary), var(--secondary-light)); color: #ffffff; padding: 3px 12px; font-size: 0.84rem; font-weight: 700; border-radius: 5px; margin-right: 15px; white-space: nowrap; }
+        marquee { font-size: 0.9rem; font-weight: 600; color: var(--dark-text); }
+
+        .hero {
+            position: relative;
+            background:
+                linear-gradient(125deg, rgba(23, 37, 84, 0.94), rgba(30, 58, 138, 0.90), rgba(15, 118, 110, 0.88)),
+                url('images/badge.jpeg') center/cover no-repeat;
+            color: var(--white);
+            padding: 48px 3% 58px;
+            border-bottom: 4px solid var(--gold);
+            overflow: hidden;
+        }
+        .hero-inner { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center; }
+        @media(max-width: 850px) { .hero-inner { grid-template-columns: 1fr; text-align: center; } .hero-cta-row { justify-content: center; } }
+        .hero h2 { font-size: 2.05rem; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+        .hero p { font-size: 1.03rem; margin-bottom: 18px; color: #eff6ff; }
+        .suvichar-box { background: rgba(15, 23, 42, 0.42); display: inline-block; padding: 11px 22px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.28); font-size: 0.95rem; margin-bottom: 20px; }
+        .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .gp-hero-card { background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.38); border-radius: 16px; padding: 12px; text-align: center; box-shadow: var(--shadow-lg); }
+        .gp-hero-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 11px; display: block; }
+        .gp-hero-caption { margin-top: 10px; font-size: 0.92rem; font-weight: 700; color: #ffffff; }
+
+        .container { max-width: 1380px; margin: 0 auto; padding: 34px 3%; }
+        .section-title { color: var(--primary-dark); font-size: 1.5rem; font-weight: 800; border-left: 5px solid var(--secondary); padding-left: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+        .auto-scroll-wrapper { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; width: 100%; border-radius: 14px; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border: 1px solid var(--border); padding: 16px 12px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+        .auto-scroll-track { display: flex; gap: 16px; width: max-content; will-change: transform; }
+        .scroll-controls-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .scroll-control-btn { background-color: #ffffff; color: var(--dark-text); border: 1px solid var(--border-strong); padding: 4px 11px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .scroll-control-btn:hover { background-color: var(--primary); color: var(--white); border-color: var(--primary); }
+        .scroll-speed-select { background-color: #ffffff; color: var(--dark-text); border: 1px solid var(--border-strong); padding: 4px 9px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+
+        .auto-scroll-track .stat-card { min-width: 210px; max-width: 235px; flex-shrink: 0; }
+        .stat-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); padding: 20px; border-radius: 12px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0; border-top: 4px solid var(--primary); }
+        .stat-card h3 { font-size: 1.7rem; font-weight: 800; color: var(--secondary); margin-bottom: 5px; }
+        .stat-card p { font-size: 0.9rem; font-weight: 700; color: var(--muted-text); }
+
+        .auto-scroll-track .gallery-card { width: 270px; flex-shrink: 0; }
+        .gallery-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+        .gallery-media-box { width: 100%; height: 190px; background-color: #0f172a; position: relative; overflow: hidden; }
         .gallery-media-box img, .gallery-media-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .official-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
-        .official-card img { width: 112px; height: 128px; object-fit: cover; border-radius: 10px; border: 2px solid var(--primary); margin: 0 auto 8px; display: block; }
-        .official-role { font-weight: 800; color: var(--primary-dark); }
-        .official-name { font-weight: 700; margin: 4px 0; }
-        .official-save-badge { display: inline-block; font-size: 0.76rem; background: #ccfbf1; color: #115e59; padding: 2px 10px; border-radius: 12px; font-weight: 700; }
-        .project-scroll-card { width: 325px; flex-shrink: 0; background: #f8fafc; border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 12px; padding: 14px; }
-        .project-scroll-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 28px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 22px; margin-bottom: 28px; }
+
+        .official-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid var(--border); border-radius: 12px; padding: 18px 14px; text-align: center; box-shadow: var(--shadow-sm); }
+        .official-card img { width: 118px; height: 134px; object-fit: cover; border-radius: 11px; border: 2.5px solid var(--primary); margin: 0 auto 10px; display: block; }
+        .official-role { font-weight: 800; color: var(--primary-dark); font-size: 0.98rem; }
+        .official-name { font-size: 0.94rem; font-weight: 700; color: var(--dark-text); margin: 4px 0 8px; }
+        .official-save-badge { display: inline-block; font-size: 0.76rem; font-weight: 700; color: #115e59; background: #ccfbf1; border: 1px solid #5eead4; padding: 2px 10px; border-radius: 12px; }
+
+        .project-scroll-card { width: 332px; flex-shrink: 0; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        .project-scroll-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted-text); font-weight: 700; }
+        .project-scroll-card h4 { color: var(--primary-dark); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+        .project-scroll-meta { font-size: 0.85rem; font-weight: 600; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 8px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-bottom: 35px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; margin-bottom: 35px; }
         @media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-        .card { background: var(--surface); padding: 22px; border-radius: 14px; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0; }
-        .card h3 { color: var(--primary-dark); margin-bottom: 12px; font-size: 1.15rem; font-weight: 800; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+
+        .card { background: var(--surface); padding: 24px; border-radius: 14px; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0; }
+        .card h3 { color: var(--primary-dark); margin-bottom: 14px; font-size: 1.18rem; font-weight: 800; border-bottom: 2px solid #e2e8f0; padding-bottom: 9px; }
+        .card ul { padding-left: 20px; }
+        .card ul li { margin-bottom: 8px; font-size: 0.95rem; }
+
+        .scheme-links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 12px; }
+        .scheme-action-link { display: inline-block; font-size: 0.82rem; font-weight: 700; padding: 5px 12px; border-radius: 7px; color: #ffffff; text-decoration: none; }
+
         details.scheme-acc { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
-        details.scheme-acc summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); }
-        .scheme-acc-body { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 0.9rem; }
-        .progress-item { margin-bottom: 14px; }
-        .progress-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; }
-        .progress-bar { background: #e2e8f0; height: 11px; border-radius: 999px; overflow: hidden; }
-        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-light)); }
-        .table-responsive { width: 100%; overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
-        table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.9rem; }
-        th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
-        th { background: var(--primary-dark); color: #fff; }
-        .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
-        .badge-done { background: #ccfbf1; color: #115e59; }
-        details.rti-dropdown summary.rti-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--primary-dark); }
-        .rti-toggle-pill { background: var(--primary); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; }
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.9rem; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; }
-        .btn { background: var(--primary); color: #fff; border: 0; padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
-        .btn-accent { background: var(--accent); }
-        .token-receipt { margin-top: 14px; padding: 14px; border-radius: 10px; background: #f0fdfa; border: 2px solid var(--accent-light); }
-        .lightbox-modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
+        details.scheme-acc[open] { background: #ffffff; border-left-color: var(--secondary); box-shadow: var(--shadow-sm); }
+        details.scheme-acc summary { cursor: pointer; font-weight: 700; color: var(--primary-dark); font-size: 0.94rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        details.scheme-acc summary::-webkit-details-marker { display: none; }
+        details.scheme-acc summary::after { content: "▼ माहिती पहा"; font-size: 0.74rem; background: #e2e8f0; color: var(--primary-dark); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+        details.scheme-acc[open] summary::after { content: "▲ बंद करा"; background: #ffedd5; color: var(--secondary); }
+        .scheme-acc-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 0.88rem; color: #334155; line-height: 1.55; }
+        .scheme-acc-body p { margin-bottom: 6px; }
+
+        .cert-list { list-style: none !important; padding-left: 0 !important; }
+        .cert-item { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--primary); border-radius: 10px; padding: 11px 14px; margin-bottom: 12px !important; }
+        .cert-item-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .cert-title { font-weight: 700; color: var(--primary-dark); font-size: 0.96rem; }
+        .cert-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+        .cert-pdf-btn { display: inline-flex; align-items: center; gap: 4px; background: #eff6ff; color: var(--primary-dark); border: 1px solid #bfdbfe; padding: 5px 11px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+        .cert-online-btn { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: #ffffff; border: none; padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .cert-inline-form-box { display: none; margin-top: 12px; padding: 15px; background: #ffffff; border: 1.5px solid #5eead4; border-radius: 10px; }
+        .cert-inline-form-box.open { display: block; }
+        .cert-form-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px dashed #cbd5e1; }
+        .cert-form-topbar strong { color: var(--accent); font-size: 0.92rem; }
+        .cert-form-close { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+        .cert-grid-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
+
+        .progress-item { margin-bottom: 16px; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+        .progress-bar { background: #e2e8f0; height: 12px; border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-light)); border-radius: 999px; }
+
+        .table-responsive { width: 100%; overflow-x: auto; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 0.92rem; }
+        th, td { padding: 12px 15px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: var(--white); font-weight: 700; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+
+        details.rti-dropdown { width: 100%; }
+        summary.rti-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--primary-dark); font-size: 1.15rem; font-weight: 800; padding: 4px 0; }
+        summary.rti-summary::-webkit-details-marker { display: none; }
+        .rti-summary-sub { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted-text); margin-top: 2px; }
+        .rti-toggle-pill { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--white); font-size: 0.82rem; font-weight: 700; padding: 6px 15px; border-radius: 20px; white-space: nowrap; }
+        details.rti-dropdown[open] .rti-toggle-pill { background: linear-gradient(135deg, var(--secondary), var(--gold)); }
+        .rti-dropdown-body { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+        .rti-meta-bar { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 9px; margin-bottom: 16px; font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+        .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+        .badge-done { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background-color: #ffffff; color: var(--dark-text); }
+
+        .btn { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--white); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95rem; display: inline-block; text-decoration: none; }
+        .btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-light)); }
+
+        .social-tabs-wrap, .agri-links-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+        .social-link-tab, .agri-link-btn { font-size: 0.85rem; padding: 8px 16px; border-radius: 8px; color: #ffffff; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+
+        .token-receipt { margin-top: 16px; padding: 16px; border-radius: 12px; background-color: #f0fdfa; border: 2px solid var(--accent-light); }
+        .token-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px dashed #5eead4; padding-bottom: 10px; margin-bottom: 10px; }
+        .token-badge { background-color: var(--accent); color: #ffffff; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 0.92rem; }
+        .token-row { margin-bottom: 6px; font-size: 0.9rem; }
+        .token-status { margin-top: 10px; font-size: 0.84rem; color: #115e59; font-weight: 600; }
+        .token-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+        @media print {
+            body.printing-token * { visibility: hidden; }
+            body.printing-token .printing-active-receipt,
+            body.printing-token .printing-active-receipt * { visibility: visible; }
+            body.printing-token .printing-active-receipt { position: fixed; left: 0; top: 0; width: 100%; margin: 0; border: 2px solid #0f172a; background: #ffffff; }
+            body.printing-token .token-actions { display: none !important; }
+        }
+
+        .lightbox-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.92); z-index: 9999; align-items: center; justify-content: center; padding: 20px; flex-direction: column; }
         .lightbox-modal.open { display: flex; }
-        .lightbox-modal img { max-width: 92vw; max-height: 80vh; border-radius: 10px; background: #fff; }
-        .lightbox-close { position: fixed; top: 18px; right: 22px; background: var(--secondary); color: #fff; border: 0; width: 38px; height: 38px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; }
-        footer { background: var(--primary-dark); color: #cbd5e1; padding: 36px 3% 20px; margin-top: 38px; border-top: 4px solid var(--secondary); }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-bottom: 22px; }
-        footer h4 { color: #fff; margin-bottom: 10px; }
+        .lightbox-modal img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 12px; border: 3px solid var(--white); background: #ffffff; cursor: default; }
+        .lightbox-caption { color: #ffffff; margin-top: 12px; font-size: 1rem; font-weight: 600; text-align: center; }
+        .lightbox-close { position: fixed; top: 18px; right: 24px; background: var(--secondary); color: #ffffff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; font-weight: bold; }
+
+        footer { background: linear-gradient(180deg, var(--primary-dark) 0%, #090f24 100%); color: #cbd5e1; padding: 42px 3% 22px; margin-top: 44px; border-top: 4px solid var(--secondary); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        footer h4 { color: var(--white); font-weight: 700; margin-bottom: 15px; border-bottom: 2px solid var(--secondary); display: inline-block; padding-bottom: 5px; }
         footer ul { list-style: none; }
-        footer ul li { margin-bottom: 6px; font-size: 0.88rem; }
-        footer a { color: #cbd5e1; text-decoration: none; }
-        .copyright { text-align: center; border-top: 1px solid rgba(148,163,184,0.3); padding-top: 16px; font-size: 0.85rem; }
+        footer ul li { margin-bottom: 8px; font-size: 0.9rem; }
+        footer ul li a { color: #cbd5e1; text-decoration: none; }
+        .copyright { text-align: center; border-top: 1px solid rgba(148, 163, 184, 0.28); padding-top: 20px; font-size: 0.85rem; }
+
         .hidden, .search-hidden { display: none !important; }
     </style>
 </head>
 <body>
     <div id="photoLightbox" class="lightbox-modal" onclick="closeLightbox(event)">
-        <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+        <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="बंद करा">&times;</button>
         <img id="lightboxImg" src="" alt="">
-        <div id="lightboxCaption" style="color:#fff;margin-top:10px;font-weight:700;"></div>
+        <div id="lightboxCaption" class="lightbox-caption"></div>
     </div>
 
     <div class="top-bar">
         <div class="top-links">
-            <a href="https://rdd.maharashtra.gov.in/" target="_blank">ग्राम विकास विभाग</a>
+            <a href="https://rdd.maharashtra.gov.in/" target="_blank">महाराष्ट्र शासन - ग्राम विकास विभाग</a>
             <a href="https://egramswaraj.gov.in/" target="_blank">eGramSwaraj</a>
-            <a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank">आपले सरकार</a>
+            <a href="https://aaplesarkar.mahaonline.gov.in/" target="_blank">आपले सरकार (RTS)</a>
+            <a href="https://www.youtube.com/@GramvikasVibhagMaharashtra/videos" target="_blank" rel="noopener noreferrer">ग्रामविकास YouTube</a>
         </div>
         <div class="lang-search">
-            <input type="text" id="searchInput" class="search-box" placeholder="शोधा... / Search..." oninput="searchWebsite()">
-            <button type="button" class="clear-btn" onclick="clearSearch()">Clear</button>
-            <select id="langSelect" class="lang-btn" onchange="setLanguage(this.value)">
+            <input type="text" id="searchInput" class="search-box" placeholder="वेबसाइटवर शोधा... / Search..." onkeyup="searchWebsite()" oninput="searchWebsite()">
+            <button class="clear-btn" onclick="clearSearch()" id="clearSearchBtn">Clear</button>
+            <select id="langSelect" class="lang-btn" onchange="setLanguage(this.value)" aria-label="Language Select">
                 <option value="mr" selected style="color:#0f172a;">मराठी</option>
                 <option value="hi" style="color:#0f172a;">हिंदी</option>
                 <option value="en" style="color:#0f172a;">English</option>
             </select>
         </div>
     </div>
+
     <div id="searchStatus" class="search-status-bar"></div>
 
     <header>
         <div class="brand">
             <div class="emblem-column">
-                <img src="images/ASHOK.jpeg" alt="" class="ashoka-emblem-svg" onerror="this.onerror=null;this.src='ASHOK.jpeg';">
-                <div style="font-size:0.7rem;font-weight:800;color:var(--primary);">महाराष्ट्र शासन</div>
+                <img src="ASHOK.jpeg" alt="" class="ashoka-emblem-svg" onerror="this.onerror=null;this.src='badge.jpeg';">
+                <div class="emblem-placeholder">महाराष्ट्र<br>शासन</div>
             </div>
             <div class="brand-text">
                 <h1 class="lang-mr">ग्रामपंचायत तल्हारी</h1>
                 <h1 class="lang-hi hidden">ग्रामपंचायत तलहारी</h1>
                 <h1 class="lang-en hidden">Gram Panchayat Talhari</h1>
-                <p>ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३ (जनगणना कोड: ५४४३६४)</p>
-                <span class="abhiyan-tag">मुख्यमंत्री समृद्ध पंचायतराज अभियान</span>
+                <p class="lang-mr">ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३ (जनगणना कोड: ५४४३६४)</p>
+                <p class="lang-hi hidden">ता. किनवट, जि. नांदेड, महाराष्ट्र - 431803 (जनगणना कोड: 544364)</p>
+                <p class="lang-en hidden">Tal. Kinwat, Dist. Nanded, Maharashtra - 431803 (Census Code: 544364)</p>
+                <span class="abhiyan-tag lang-mr">मुख्यमंत्री समृद्ध पंचायतराज अभियान</span>
+                <span class="abhiyan-tag lang-hi hidden">मुख्यमंत्री समृद्ध पंचायतराज अभियान</span>
+                <span class="abhiyan-tag lang-en hidden">Mukhyamantri Samruddha Panchayat Raj Abhiyan</span>
             </div>
         </div>
-        <img src="images/LOGO.jpg" alt="" class="samruddha-logo-img" onerror="this.onerror=null;this.src='LOGO.jpg';">
-        <div class="header-leaders" id="leadersHeader">
-            <div class="top-leader-box"><img src="images/cm.jpeg" alt="" onerror="this.onerror=null;this.src='cm.jpeg';"><div class="top-leader-title">मा. मुख्यमंत्री</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
-            <div class="top-leader-box"><img src="images/dycm.jpeg" alt="" onerror="this.onerror=null;this.src='dycm.jpeg';"><div class="top-leader-title">मा. उपमुख्यमंत्री</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
-            <div class="top-leader-box"><img src="images/sunetra.jpeg" alt="" onerror="this.onerror=null;this.src='sunetra.jpeg';"><div class="top-leader-title">मा. उपमुख्यमंत्री</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
-            <div class="top-leader-box"><img src="images/gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='gramvikas.jpeg';"><div class="top-leader-title">मा. ग्रामविकास मंत्री</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
-            <div class="top-leader-box"><img src="images/mantri.jpeg" alt="" onerror="this.onerror=null;this.src='mantri.jpeg';"><div class="top-leader-title">मा. राज्यमंत्री</div><div class="top-leader-sub">ग्रामविकास विभाग</div></div>
+
+        <div class="header-center-logo">
+            <img src="LOGO.jpg" alt="" class="samruddha-logo-img" onerror="this.onerror=null;this.src='badge.jpeg';">
+        </div>
+
+        <div class="header-leaders">
+            <div class="top-leader-box"><img src="cm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title">मा. मुख्यमंत्री</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
+            <div class="top-leader-box"><img src="dycm.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title">मा. उपमुख्यमंत्री</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
+            <div class="top-leader-box"><img src="sunetra.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title">मा. उपमुख्यमंत्री</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
+            <div class="top-leader-box"><img src="gramvikas.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title">मा. ग्रामविकास मंत्री</div><div class="top-leader-sub">महाराष्ट्र राज्य</div></div>
+            <div class="top-leader-box"><img src="mantri.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="top-leader-title">मा. राज्यमंत्री</div><div class="top-leader-sub">ग्रामविकास विभाग</div></div>
         </div>
     </header>
 
@@ -173,15 +484,18 @@
         <ul>
             <li><a href="#home">मुख्यपृष्ठ</a></li>
             <li><a href="#about">ग्रामपंचायतीबद्दल</a></li>
-            <li><a href="#gallery">गॅलरी</a></li>
-            <li><a href="#dashboard">डॅशबोर्ड</a></li>
+            <li><a href="#gallery">छायाचित्रे व व्हिडिओ</a></li>
+            <li><a href="#dashboard">प्रगती डॅशबोर्ड</a></li>
             <li><a href="#projects">विकास कामे</a></li>
-            <li><a href="#schemes">योजना</a></li>
-            <li><a href="#notices">सूचना</a></li>
+            <li><a href="#schemes">योजना व लाभार्थी</a></li>
+            <li><a href="#notices">ग्रामसभा व सूचना</a></li>
             <li><a href="#finance">अर्थसंकल्प</a></li>
             <li><a href="#rti-4-1-b" class="rti-trigger">RTI ४(१)(ख)</a></li>
             <li><a href="#location-map">नकाशा</a></li>
+            <li><a href="#community-hub">संस्कृती व रोजगार</a></li>
+            <li><a href="#digital-library">डिजिटल ग्रंथालय</a></li>
             <li><a href="#services">नागरिक सेवा</a></li>
+            <li><a href="#environment">पर्यावरण व कृषी</a></li>
             <li><a href="#grievance">तक्रार व संपर्क</a></li>
             <li><a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" style="background:#c2410c;color:#fff;border-radius:6px;padding:8px 11px;">🔐 Admin</a></li>
         </ul>
@@ -201,47 +515,56 @@
             <div>
                 <h2>ग्रामपंचायत तल्हारी मध्ये आपले सहर्ष स्वागत आहे!</h2>
                 <p>"स्मार्ट व्हिलेज, एम्पावर्ड पीपल" — पारदर्शक कारभार, शाश्वत विकास आणि लोकसहभागातून समृद्ध गावाची निर्मिती.</p>
-                <a href="#gallery" class="btn" style="background:#fff;color:var(--primary-dark);">🖼️ छायाचित्रे व व्हिडिओ पहा</a>
+                <div class="suvichar-box"><strong>आजचा सुविचार:</strong> "स्वच्छ गाव, सुंदर गाव — हीच आपल्या प्रगतीची खरी ओळख."</div>
+                <div class="hero-cta-row">
+                    <a href="#gallery" class="btn" style="background:#fff;color:var(--primary-dark);">🖼️ छायाचित्रे व व्हिडिओ पहा</a>
+                    <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">🌤️ आजचे हवामान (IMD)</a>
+                </div>
             </div>
             <div class="gp-hero-card">
-                <img src="images/grampanchayat.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                <div style="margin-top:8px;font-weight:700;">ग्रामपंचायत तल्हारी (ता. किनवट, जि. नांदेड - ४३१८०३)</div>
+                <img src="grampanchayat.jpeg" alt="" onerror="this.onerror=null;this.src='CC ROAD.jpeg';">
+                <div class="gp-hero-caption">ग्रामपंचायत तल्हारी (ता. किनवट, जि. नांदेड - ४३१८०३)</div>
             </div>
         </div>
     </section>
 
     <div class="container">
         <h2 class="section-title">
-            <span>गाव एक दृष्टिक्षेपात</span>
+            <span>गाव एक दृष्टिक्षेपात (त्वरित माहिती)</span>
             <div class="scroll-controls-group">
                 <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', -220)">◀</button>
                 <button type="button" class="scroll-control-btn" id="btn-stats" onclick="toggleAutoScroll('statsTrack', 'btn-stats')">⏸ थांबवा</button>
                 <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', 220)">▶</button>
                 <select class="scroll-speed-select" onchange="setAutoScrollSpeed('statsTrack', this.value)">
-                    <option value="0.45">धीमा</option>
-                    <option value="1.1" selected>मध्यम</option>
-                    <option value="2.2">जलद</option>
+                    <option value="0.45">वेग: धीमा</option>
+                    <option value="1.1" selected>वेग: मध्यम</option>
+                    <option value="2.2">वेग: जलद</option>
                 </select>
             </div>
         </h2>
         <div class="auto-scroll-wrapper" id="statsWrapper">
             <div class="auto-scroll-track" id="statsTrack">
-                <div class="stat-card"><h3>२,४२४</h3><p>एकूण लोकसंख्या</p></div>
-                <div class="stat-card"><h3>१,६९०</h3><p>एकूण मतदार</p></div>
-                <div class="stat-card"><h3>०३</h3><p>एकूण प्रभाग</p></div>
+                <div class="stat-card"><h3>२,४२४</h3><p>एकूण लोकसंख्या (पु. १२२८, स्त्री. ११९६)</p></div>
+                <div class="stat-card"><h3>१,६९०</h3><p>एकूण मतदार संख्या</p></div>
+                <div class="stat-card"><h3>०३</h3><p>एकूण प्रभाग (वॉर्ड ०१, ०२, ०३)</p></div>
                 <div class="stat-card"><h3>२०८४.१० हे.</h3><p>एकूण क्षेत्रफळ</p></div>
                 <div class="stat-card"><h3>१,६२३ हे.</h3><p>वनक्षेत्र</p></div>
                 <div class="stat-card"><h3>६८%</h3><p>साक्षरता दर</p></div>
             </div>
         </div>
 
-        <section id="gallery" class="card" style="margin-bottom:28px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                <h3 style="margin:0;border:0;padding:0;">🖼️ छायाचित्रे व व्हिडिओ गॅलरी</h3>
+        <section id="gallery" class="card" style="margin-bottom: 35px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <h3 style="margin-bottom:0;border-bottom:none;padding-bottom:0;">🖼️ तल्हारी गाव छायाचित्रे व व्हिडिओ गॅलरी</h3>
                 <div class="scroll-controls-group">
                     <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -300)">◀</button>
                     <button type="button" class="scroll-control-btn" id="btn-gallery" onclick="toggleAutoScroll('galleryTrack', 'btn-gallery')">⏸ थांबवा</button>
                     <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', 300)">▶</button>
+                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('galleryTrack', this.value)">
+                        <option value="0.6">वेग: धीमा</option>
+                        <option value="1.4" selected>वेग: मध्यम</option>
+                        <option value="2.8">वेग: जलद</option>
+                    </select>
                 </div>
             </div>
             <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom:0;">
@@ -249,51 +572,81 @@
             </div>
         </section>
 
-        <section id="dashboard" class="card" style="margin-bottom:28px;">
-            <h3>📊 प्रगती डॅशबोर्ड</h3>
+        <section id="dashboard" class="card" style="margin-bottom: 35px;">
+            <h3>📊 डॅशबोर्ड: "माझे गाव, माझी प्रगती"</h3>
             <div class="grid-2" style="margin-bottom:0;">
                 <div>
-                    <div class="progress-item"><div class="progress-label"><span>हर घर जल</span><span>८०%</span></div><div class="progress-bar"><div class="progress-fill" style="width:80%;"></div></div></div>
-                    <div class="progress-item"><div class="progress-label"><span>स्वच्छता</span><span>१००%</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div></div>
-                    <div class="progress-item"><div class="progress-label"><span>वीज व सौर पथदिवे</span><span>९५%</span></div><div class="progress-bar"><div class="progress-fill" style="width:95%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>हर घर जल (नळजोडणी कव्हरेज)</span><span>८०%</span></div><div class="progress-bar"><div class="progress-fill" style="width:80%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>वैयक्तिक शौचालय व स्वच्छता कव्हरेज</span><span>१००%</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>घरगुती वीजपुरवठा व सौर पथदिवे</span><span>९५%</span></div><div class="progress-bar"><div class="progress-fill" style="width:95%;"></div></div></div>
                 </div>
                 <div>
-                    <div class="progress-item"><div class="progress-label"><span>निधी विनियोग</span><span>९२%</span></div><div class="progress-bar"><div class="progress-fill" style="width:92%;"></div></div></div>
-                    <div class="progress-item"><div class="progress-label"><span>तक्रार निवारण</span><span>९६%</span></div><div class="progress-bar"><div class="progress-fill" style="width:96%;"></div></div></div>
-                    <div class="progress-item"><div class="progress-label"><span>वनक्षेत्र व वृक्षारोपण</span><span>८८%</span></div><div class="progress-bar"><div class="progress-fill" style="width:88%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>१५ वा वित्त आयोग / DPDC / PESA निधी विनियोग</span><span>९२%</span></div><div class="progress-bar"><div class="progress-fill" style="width:92%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>तक्रार निवारण दर</span><span>९६%</span></div><div class="progress-bar"><div class="progress-fill" style="width:96%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>वनक्षेत्र व वृक्षारोपण संवर्धन</span><span>८८%</span></div><div class="progress-bar"><div class="progress-fill" style="width:88%;"></div></div></div>
                 </div>
             </div>
         </section>
 
-        <section id="about" class="card" style="margin-bottom:28px;">
-            <h3>२. ग्रामपंचायतीबद्दल व पदाधिकारी</h3>
-            <div class="subtab-bar">
-                <button type="button" class="subtab-btn active" onclick="openSubTab('about', 'about-info', this)">ओळख</button>
-                <button type="button" class="subtab-btn" onclick="openSubTab('about', 'about-officials', this)">पदाधिकारी</button>
-            </div>
-            <div id="about-info" class="subtab-panel active">
-                <p><strong>तल्हारी</strong> ग्रामपंचायतीमध्ये तल्हारी व झळकवाडी गावांचा समावेश आहे. कार्यालय वेळ: सकाळी ९:४५ ते सायं. ५:४५ | ई-मेल: tallasigp@gmail.com</p>
-            </div>
-            <div id="about-officials" class="subtab-panel">
-                <div class="grid-3" id="officialsGrid" style="margin-bottom:0;">
-                    <div class="official-card"><img src="images/sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='sarpanch.jpeg';"><div class="official-role">सरपंच</div><div class="official-name">सौ. जयश्री देविदास झळके</div><div class="official-save-badge">९०२२७२९९८१</div></div>
-                    <div class="official-card"><img src="images/sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='sachiv.jpeg';"><div class="official-role">ग्रामपंचायत अधिकारी</div><div class="official-name">श्री अनिल बिलोलवार</div><div class="official-save-badge">९४२३१७८४४२</div></div>
-                    <div class="official-card"><img src="images/operator.jpeg" alt="" onerror="this.onerror=null;this.src='operator.jpeg';"><div class="official-role">ऑपरेटर</div><div class="official-name">संदिप लक्ष्मण राठोड</div><div class="official-save-badge">CMS</div></div>
+        <section id="about" style="margin-bottom: 35px;">
+            <h2 class="section-title"><span>२. ग्रामपंचायतीबद्दल, इतिहास व पदाधिकारी रचना</span></h2>
+            <div class="card">
+                <div class="subtab-bar">
+                    <button type="button" class="subtab-btn active" onclick="openSubTab('about', 'about-info', this)">गावाची ओळख</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('about', 'about-officials', this)">पदाधिकारी व कर्मचारी</button>
+                    <button type="button" class="subtab-btn" onclick="openSubTab('about', 'about-emergency', this)">आपत्कालीन संपर्क</button>
                 </div>
+                <div id="about-info" class="subtab-panel active">
+                    <p><strong>तल्हारी</strong> ग्रामपंचायतीमध्ये <strong>तल्हारी</strong> व <strong>झळकवाडी</strong> गावांचा समावेश आहे. कार्यालय वेळ: सकाळी ९:४५ ते सायं. ५:४५ | ई-मेल: tallasigp@gmail.com</p>
+                </div>
+                <div id="about-officials" class="subtab-panel">
+                    <div class="grid-3" id="officialsGrid" style="margin-bottom:0;">
+                        <div class="official-card"><img src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role">सरपंच</div><div class="official-name">सौ. जयश्री देविदास झळके</div><div class="official-save-badge">CMS Sync</div></div>
+                        <div class="official-card"><img src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role">ग्रामपंचायत अधिकारी / ग्रामसेवक</div><div class="official-name">श्री अनिल बिलोलवार</div><div class="official-save-badge">CMS Sync</div></div>
+                        <div class="official-card"><img src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role">ऑपरेटर (Operator)</div><div class="official-name">संदिप लक्ष्मण राठोड</div><div class="official-save-badge">CMS Sync</div></div>
+                    </div>
+                </div>
+                <div id="about-emergency" class="subtab-panel">
+                    <ul><li>पोलीस: ११२ | रुग्णवाहिका: १०८ | महावितरण: १९१२ | आपत्ती कक्ष: १०७७</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="location-map" class="card" style="margin-bottom: 35px;">
+            <h3>📍 गावाचा नकाशा (तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३)</h3>
+            <div style="width:100%;height:320px;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+                <iframe src="https://www.google.com/maps?q=Talhari,+Kinwat,+Nanded,+Maharashtra+431803&output=embed" width="100%" height="100%" style="border:0;" loading="lazy" title="नकाशा"></iframe>
+            </div>
+        </section>
+
+        <section id="community-hub" class="card" style="margin-bottom: 35px;">
+            <h3>🏛️ संस्कृती, रोजगार, शिक्षण व भागीदार</h3>
+            <p>सेवा सहकारी सोसायटी, शेतकरी गट, जि.प. शाळा व अंगणवाडी उपक्रम.</p>
+        </section>
+
+        <section id="digital-library" class="card" style="margin-bottom: 35px;">
+            <h3>📚 डिजिटल ग्रंथालय व QR कोड</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
+                <div>
+                    <input type="url" id="libQrUrlInput" value="https://gptalhari.in/#digital-library" style="padding:8px 11px;border:1px solid var(--border);border-radius:8px;min-width:260px;">
+                    <button type="button" class="btn" onclick="renderDigitalLibraryQR()">QR अपडेट करा</button>
+                    <button type="button" class="btn btn-accent" onclick="downloadDigitalLibraryQR()">⬇️ QR PNG</button>
+                </div>
+                <div id="libQrCanvas" style="width:150px;height:150px;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--border);"></div>
             </div>
         </section><section id="projects">
             <h2 class="section-title">
                 <span>३. विकास कामे</span>
                 <div class="scroll-controls-group">
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', -340)">◀</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', -346)">◀</button>
                     <button type="button" class="scroll-control-btn" id="btn-projects" onclick="toggleAutoScroll('projectsTrack', 'btn-projects')">⏸ थांबवा</button>
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', 340)">▶</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', 346)">▶</button>
                 </div>
             </h2>
             <div class="auto-scroll-wrapper" id="projectsWrapper">
                 <div class="auto-scroll-track" id="projectsTrack"></div>
             </div>
-            <div class="table-responsive" style="margin-bottom:28px;">
+            <div class="table-responsive" style="margin-bottom: 35px;">
                 <table id="projectsTable">
                     <thead><tr><th>अ.क्र.</th><th>कामाचे नाव</th><th>योजनेचे नाव</th><th>स्थिती</th></tr></thead>
                     <tbody></tbody>
@@ -301,7 +654,7 @@
             </div>
         </section>
 
-        <section id="schemes" class="card" style="margin-bottom:28px;">
+        <section id="schemes" class="card" style="margin-bottom: 35px;">
             <h3>४. शासकीय योजना व लाभार्थी</h3>
             <div id="schemesDynamicContainer">
                 <details class="scheme-acc" open>
@@ -311,79 +664,56 @@
             </div>
         </section>
 
-        <section id="notices" class="card" style="margin-bottom:28px;">
-            <h3>५. सूचना व अर्ज नमुने (PDF)</h3>
-            <ul id="noticesDownloadsList">
+        <section id="notices" class="card" style="margin-bottom: 35px;">
+            <h3>५. ग्रामसभा सूचना व डाउनलोड विभाग</h3>
+            <ul>
                 <li>📄 <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
                 <li>📄 <a href="lagn.pdf" target="_blank" download="marriage-registration-form.pdf">विवाह नोंदणी अर्ज नमुना (PDF)</a></li>
-                <li>📄 <a href="8.pdf" target="_blank" download="namuna-no-8.pdf">नमुना नंबर ८ उतारा (PDF)</a></li>
-                <li>📄 <a href="bpl.pdf" target="_blank" download="bpl-form.pdf">BPL दाखला अर्ज (PDF)</a></li>
-                <li>📄 <a href="noc.pdf" target="_blank" download="noc-form.pdf">रहिवासी / NOC अर्ज (PDF)</a></li>
-                <li>📄 <a href="rti.pdf" target="_blank" download="rti-form.pdf">RTI अर्ज (PDF)</a></li>
             </ul>
         </section>
 
         <div class="grid-2">
-            <section id="location-map" class="card">
-                <h3>📍 गावाचा नकाशा (तल्हारी, ता. किनवट)</h3>
-                <div style="width:100%;height:280px;border-radius:10px;overflow:hidden;">
-                    <iframe src="https://www.google.com/maps?q=Talhari,+Kinwat,+Nanded,+Maharashtra+431803&output=embed" width="100%" height="100%" style="border:0;" loading="lazy"></iframe>
-                </div>
+            <section id="infrastructure" class="card">
+                <h3>६. ग्राम पायाभूत सुविधा</h3>
+                <ul><li>सिंचन: विहीर, बोअरवेल, तलाव; जि.प. शाळा व अंगणवाडी.</li></ul>
             </section>
             <section id="finance" class="card">
-                <h3>७. अर्थसंकल्प व कर भरणा</h3>
-                <p>१५ वा वित्त आयोग, DPDC, PESA व eGramSwaraj लेखा तपशील.</p>
-                <div style="text-align:center;margin-top:12px;">
-                    <img id="taxQrImg" src="images/qrcode.jpg" alt="" style="width:140px;height:140px;object-fit:cover;border-radius:10px;" onerror="this.onerror=null;this.src='qrcode.jpg';">
-                </div>
+                <h3>७. अर्थसंकल्प व पारदर्शकता</h3>
+                <ul><li>१५ वा वित्त आयोग, DPDC, PESA व eGramSwaraj लेखा तपशील.</li></ul>
             </section>
         </div>
 
-        <section id="rti-4-1-b" class="card" style="margin-bottom:28px;">
+        <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
             <details id="rtiDetails" class="rti-dropdown">
                 <summary class="rti-summary" onclick="updateRtiToggleLabel()">
-                    <div>७अ. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख) (१ ते १७ मुद्दे)</div>
+                    <div>७अ. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख)</div>
                     <span class="rti-toggle-pill" id="rtiTogglePill">▼ पहा</span>
                 </summary>
-                <div style="margin-top:14px;">
+                <div class="rti-dropdown-body">
                     <div class="table-responsive">
                         <table id="rtiTable">
-                            <thead><tr><th style="width:75px;">अ.क्र.</th><th style="width:30%;">विषय</th><th>तपशील</th></tr></thead>
-                            <tbody>
-                                <tr><td>१</td><td>संस्थेचा तपशील</td><td>ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३.</td></tr>
-                                <tr><td>१६</td><td>जनमाहिती अधिकारी</td><td>श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी).</td></tr>
-                            </tbody>
+                            <thead><tr><th>अ.क्र.</th><th>विषय</th><th>तपशील</th></tr></thead>
+                            <tbody></tbody>
                         </table>
                     </div>
                 </div>
             </details>
         </section>
 
-        <section id="services" class="card" style="margin-bottom:28px;">
-            <h3>८. नागरिक सेवा व ऑनलाइन अर्ज</h3>
-            <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitCertSimple(event)">
-                <input type="hidden" name="_captcha" value="false">
-                <div class="grid-2" style="margin-bottom:0;">
-                    <div class="form-group">
-                        <label>दाखल्याचा प्रकार *</label>
-                        <select name="certificate_type" required>
-                            <option value="जन्म / मृत्यू दाखला">जन्म / मृत्यू दाखला</option>
-                            <option value="विवाह नोंदणी प्रमाणपत्र">विवाह नोंदणी प्रमाणपत्र</option>
-                            <option value="नमुना नंबर ८ उतारा">नमुना नंबर ८ उतारा</option>
-                            <option value="BPL दाखला">BPL दाखला</option>
-                        </select>
-                    </div>
-                    <div class="form-group"><label>अर्जदाराचे नाव *</label><input type="text" name="applicant_name" required></div>
-                    <div class="form-group"><label>मोबाईल *</label><input type="tel" name="mobile" required></div>
-                    <div class="form-group"><label>प्रभाग / पत्ता *</label><input type="text" name="address" required></div>
-                </div>
-                <button type="submit" class="btn btn-accent">अर्ज पाठवा</button>
-                <div id="certStatusMsg" style="margin-top:10px;font-weight:700;color:#115e59;"></div>
-            </form>
+        <section id="services" class="card" style="margin-bottom: 35px;">
+            <h3>८. नागरिक सेवा व ऑनलाइन कर भरणा</h3>
+            <div style="text-align:center;">
+                <img id="taxQrImg" src="qrcode.jpg" alt="" style="width:150px;height:150px;object-fit:cover;border-radius:10px;" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
+            </div>
+        </section>
+
+        <section id="environment" class="card" style="margin-bottom: 35px;">
+            <h3>९. पर्यावरण व कृषी</h3>
+            <p>सोयाबीन, कापूस, हळद, ज्वारी, तूर, हरभरा व गहू; वनक्षेत्र संवर्धन.</p>
         </section>
 
         <section id="grievance" class="card">
-            <h3>१०. तक्रार निवारण व संपर्क</h3>
+            <h3>१०. नागरिक तक्रार निवारण व संपर्क</h3>
             <form id="grievanceForm" action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitGrievanceWithToken(event)">
                 <input type="hidden" name="token_id" id="grievanceTokenInput">
                 <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत तल्हारी">
@@ -394,19 +724,17 @@
                 <button type="submit" class="btn" id="grievanceSubmitBtn">सबमिट करा</button>
             </form>
             <div id="tokenSummaryCard" class="token-receipt" style="display:none;">
-                <div><strong>✅ तक्रार पावती:</strong> <span id="displayTokenId"></span></div>
-                <div id="displayTokenEmailStatus" style="margin-top:6px;font-weight:700;color:#115e59;"></div>
+                <div class="token-header"><strong>✅ तक्रार पावती</strong><span class="token-badge" id="displayTokenId"></span></div>
+                <div class="token-row"><strong>नाव:</strong> <span id="displayTokenName"></span></div>
+                <div class="token-status" id="displayTokenEmailStatus"></div>
             </div>
         </section>
     </div>
 
     <footer>
         <div class="footer-grid">
-            <div><h4>ग्रामपंचायत तल्हारी</h4><p>ता. किनवट, जि. नांदेड - ४३१८०३.<br>ई-मेल: tallasigp@gmail.com</p></div>
-            <div><h4>अ‍ॅडमिन व लिंक्स</h4><ul>
-                <li><a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">• 🔐 Pages CMS Admin Login</a></li>
-                <li><a href="https://egramswaraj.gov.in/" target="_blank">• eGramSwaraj</a></li>
-            </ul></div>
+            <div><h4>ग्रामपंचायत तल्हारी</h4><p>ता. किनवट, जि. नांदेड - ४३१८०३.</p></div>
+            <div><h4>अ‍ॅडमिन</h4><ul><li><a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">• 🔐 Pages CMS Admin Login</a></li></ul></div>
         </div>
         <div class="copyright"><p>© २०२६ ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड. सर्व हक्क राखीव.</p></div>
     </footer><script>
@@ -418,17 +746,11 @@
             return String(v ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
-        function mediaPath(p) {
-            const s = String(p || '').trim();
-            if (!s) return 'images/grampanchayat.jpeg';
-            return s.startsWith('images/') || s.startsWith('http') ? s : 'images/' + s;
-        }
-
         function openSubTab(sectionId, panelId, btnEl) {
-            const sec = document.getElementById(sectionId);
-            if (!sec) return;
-            sec.querySelectorAll('.subtab-panel').forEach(p => p.classList.remove('active'));
-            sec.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+            section.querySelectorAll('.subtab-panel').forEach(p => p.classList.remove('active'));
+            section.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
             document.getElementById(panelId)?.classList.add('active');
             btnEl?.classList.add('active');
         }
@@ -437,6 +759,7 @@
             const track = document.getElementById(trackId);
             const wrapper = document.getElementById(wrapperId);
             if (!track || !wrapper) return;
+
             track.querySelectorAll('.scroll-clone').forEach(el => el.remove());
             Array.from(track.children).forEach(item => {
                 const clone = item.cloneNode(true);
@@ -444,20 +767,29 @@
                 clone.setAttribute('aria-hidden', 'true');
                 track.appendChild(clone);
             });
+
             if (GP_SCROLL_STATE[trackId]?.rafId) cancelAnimationFrame(GP_SCROLL_STATE[trackId].rafId);
+
             const state = {
-                track, wrapper, offset: 0,
+                track,
+                wrapper,
+                offset: 0,
                 speed: GP_SCROLL_STATE[trackId]?.speed ?? speed,
                 userPaused: GP_SCROLL_STATE[trackId]?.userPaused ?? false,
-                hoverPaused: false, rafId: null
+                hoverPaused: false,
+                rafId: null
             };
+
             if (!wrapper.dataset.gpBound) {
                 wrapper.dataset.gpBound = '1';
                 wrapper.addEventListener('mouseenter', () => { state.hoverPaused = true; });
                 wrapper.addEventListener('mouseleave', () => { state.hoverPaused = false; });
             }
+
             track.style.transform = 'translate3d(0px, 0, 0)';
             GP_SCROLL_STATE[trackId] = state;
+            window.scrollControllers = GP_SCROLL_STATE;
+
             function loop() {
                 const half = track.scrollWidth / 2;
                 const playing = track.querySelector('video:not([paused])');
@@ -547,30 +879,16 @@
             }
         }
 
-        async function submitCertSimple(ev) {
-            ev.preventDefault();
-            const f = ev.target;
-            const out = document.getElementById('certStatusMsg');
-            try {
-                const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } });
-                out.textContent = r.ok ? `अर्ज ${GRIEVANCE_EMAIL} वर पाठवला.` : 'अर्ज नोंदवला.';
-                if (r.ok) f.reset();
-            } catch (_) {
-                out.textContent = 'नेटवर्क तपासा.';
-            }
-            return false;
-        }
-
         async function submitGrievanceWithToken(ev) {
             ev.preventDefault();
-            const f = ev.target;
+            const form = ev.target;
             const token = `GPTL-${Date.now().toString().slice(-6)}`;
             document.getElementById('grievanceTokenInput').value = token;
-            document.getElementById('displayTokenId').textContent = token;
+            document.getElementById('displayTokenId').textContent = `टोकन: ${token}`;
+            document.getElementById('displayTokenName').textContent = document.getElementById('grievanceName').value;
             try {
-                const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } });
-                document.getElementById('displayTokenEmailStatus').textContent = r.ok ? `ई-मेल ${GRIEVANCE_EMAIL} वर पाठवला.` : 'नोंदणी झाली.';
-                if (r.ok) f.reset();
+                const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+                document.getElementById('displayTokenEmailStatus').textContent = res.ok ? `ई-मेल ${GRIEVANCE_EMAIL} वर पाठवला.` : 'नोंदणी झाली.';
             } catch (_) {
                 document.getElementById('displayTokenEmailStatus').textContent = 'नेटवर्क तपासा.';
             }
@@ -592,32 +910,38 @@
                 if (site) {
                     const t = document.querySelector('marquee .lang-mr');
                     if (t && site.ticker_mr) t.textContent = site.ticker_mr;
+
                     if (site.copyright_year) {
                         const cp = document.querySelector('.copyright p');
                         if (cp) cp.textContent = `© ${esc(site.copyright_year)} ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड. सर्व हक्क राखीव.`;
                     }
+
                     if (site.qr_image) {
                         const qr = document.getElementById('taxQrImg');
-                        if (qr) qr.src = mediaPath(site.qr_image);
+                        if (qr) qr.src = esc(site.qr_image);
                     }
+
                     if (Array.isArray(site.stats) && site.stats.length) {
                         const el = document.getElementById('statsTrack');
                         if (el) el.innerHTML = site.stats.map(s => `<div class="stat-card"><h3>${esc(s.value_mr)}</h3><p>${esc(s.label_mr)}</p></div>`).join('');
                     }
+
                     if (Array.isArray(site.officials) && site.officials.length) {
                         const grid = document.getElementById('officialsGrid');
-                        if (grid) grid.innerHTML = site.officials.map(o => `<div class="official-card"><img src="${esc(mediaPath(o.photo))}" alt="" onerror="this.onerror=null;this.src='images/grampanchayat.jpeg';"><div class="official-role">${esc(o.role_mr)}</div><div class="official-name">${esc(o.name_mr)}</div><div class="official-save-badge">${esc(o.mobile || 'CMS')}</div></div>`).join('');
+                        if (grid) grid.innerHTML = site.officials.map(o => `<div class="official-card"><img src="${esc(o.photo || 'grampanchayat.jpeg')}" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role">${esc(o.role_mr)}</div><div class="official-name">${esc(o.name_mr)}</div><div class="official-save-badge">${esc(o.mobile || 'CMS')}</div></div>`).join('');
                     }
+
                     if (Array.isArray(site.downloads) && site.downloads.length) {
-                        const ul = document.getElementById('noticesDownloadsList');
-                        if (ul) ul.innerHTML = site.downloads.map(d => `<li>📄 <a href="${esc(mediaPath(d.file))}" target="_blank" download="${esc(d.file)}">${esc(d.title_mr)}</a></li>`).join('');
+                        const ul = document.querySelector('#notices ul');
+                        if (ul) ul.innerHTML = site.downloads.map(d => `<li>📄 <a href="${esc(d.file)}" target="_blank" download="${esc(d.file)}">${esc(d.title_mr)}</a></li>`).join('');
                     }
+
                     if (Array.isArray(site.gallery) && site.gallery.length) {
                         const gt = document.getElementById('galleryTrack');
                         if (gt) {
                             gt.innerHTML = site.gallery.map(g => {
-                                const src = esc(mediaPath(g.src));
-                                const fb = esc(mediaPath(g.fallback || 'grampanchayat.jpeg'));
+                                const src = esc(g.src);
+                                const fb = esc(g.fallback || 'grampanchayat.jpeg');
                                 const media = g.type === 'video' ? `<video src="${src}" poster="${fb}" controls playsinline preload="metadata"></video>` : `<img src="${src}" alt="" onerror="this.onerror=null;this.src='${fb}';">`;
                                 return `<div class="gallery-card"><div class="gallery-media-box">${media}</div></div>`;
                             }).join('');
@@ -641,18 +965,20 @@
                         const tb = document.querySelector('#projectsTable tbody');
                         if (tb) tb.innerHTML = proj.works.map(w => `<tr><td>${esc(w.sr_no)}</td><td>${esc(w.name_mr)}</td><td>${esc(w.scheme_mr)}</td><td><span class="badge badge-done">${esc(w.status_mr)}</span></td></tr>`).join('');
                         const pt = document.getElementById('projectsTrack');
-                        if (pt) pt.innerHTML = proj.works.map(w => `<div class="project-scroll-card"><div class="project-scroll-top"><span>#${esc(w.sr_no)}</span><span class="badge badge-done">${esc(w.status_mr)}</span></div><h4>${esc(w.name_mr)}</h4><div>${esc(w.scheme_mr)}</div></div>`).join('');
+                        if (pt) pt.innerHTML = proj.works.map(w => `<div class="project-scroll-card"><div class="project-scroll-top"><span>#${esc(w.sr_no)}</span><span class="badge badge-done">${esc(w.status_mr)}</span></div><h4>${esc(w.name_mr)}</h4><div class="project-scroll-meta">${esc(w.scheme_mr)}</div></div>`).join('');
                     }
                 }
 
                 if (schemes?.items?.length) {
                     const box = document.getElementById('schemesDynamicContainer');
-                    if (box) box.innerHTML = schemes.items.map((it, i) => `<details class="scheme-acc" ${i === 0 ? 'open' : ''}><summary>${esc(it.title_mr)}</summary><div class="scheme-acc-body"><p><strong>लाभ:</strong> ${esc(it.benefit_mr)}</p><p><strong>पात्रता:</strong> ${esc(it.eligibility_mr)}</p><p><strong>कागदपत्रे:</strong> ${esc(it.documents_mr)}</p></div></details>`).join('');
+                    if (box) {
+                        box.innerHTML = schemes.items.map((it, i) => `<details class="scheme-acc" ${i === 0 ? 'open' : ''}><summary>${esc(it.title_mr)}</summary><div class="scheme-acc-body"><p><strong>लाभ:</strong> ${esc(it.benefit_mr)}</p><p><strong>पात्रता:</strong> ${esc(it.eligibility_mr)}</p><p><strong>कागदपत्रे:</strong> ${esc(it.documents_mr)}</p></div></details>`).join('');
+                    }
                 }
 
                 if (rti?.points?.length) {
                     const tb = document.querySelector('#rtiTable tbody');
-                    if (tb) tb.innerHTML = rti.points.map(p => `<tr><td>${esc(p.sr_no)}</td><td><strong>${esc(p.topic_mr)}</strong></td><td>${esc(p.details_mr)}</td></tr>`).join('');
+                    if (tb) tb.innerHTML = rti.points.map(p => `<tr><td><strong>${esc(p.sr_no)}</strong></td><td><strong>${esc(p.topic_mr)}</strong></td><td>${esc(p.details_mr)}</td></tr>`).join('');
                 }
             } catch (err) {
                 console.warn('CMS sync fallback:', err);
@@ -663,15 +989,7 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('a.rti-trigger').forEach(a => a.addEventListener('click', e => {
-                e.preventDefault();
-                const d = document.getElementById('rtiDetails');
-                if (d) { d.open = true; updateRtiToggleLabel(); }
-                document.getElementById('rti-4-1-b')?.scrollIntoView({ behavior: 'smooth' });
-            }));
-            loadAllGpCmsData();
-        });
+        document.addEventListener('DOMContentLoaded', loadAllGpCmsData);
     </script>
 </body>
 </html>
