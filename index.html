@@ -7,25 +7,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* HD Terracotta-Indigo-Teal Theme Palette */
-            --primary: #1e3a8a;          /* Deep Royal Indigo */
-            --primary-dark: #172554;     /* Midnight Navy */
-            --primary-light: #2563eb;    /* Crisp Azure */
-            --secondary: #c2410c;        /* Rich Terracotta Saffron */
-            --secondary-light: #ea580c;  /* Warm Ember */
-            --accent: #0f766e;           /* Deep Emerald Teal */
-            --accent-light: #0d9488;     /* Fresh Teal */
-            --gold: #d97706;             /* Warm Amber Gold */
-
-            --light-bg: #f4f6fa;         /* Clean HD Warm Slate */
-            --surface: #ffffff;          /* Pure Crisp Card Surface */
-            --surface-soft: #f8fafc;     /* Soft Elevated Panel */
-            --dark-text: #0f172a;        /* High-Contrast Ink */
-            --muted-text: #475569;       /* Balanced Secondary Text */
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --primary-light: #2563eb;
+            --secondary: #c2410c;
+            --secondary-light: #ea580c;
+            --accent: #0f766e;
+            --accent-light: #0d9488;
+            --gold: #d97706;
+            --light-bg: #f4f6fa;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --dark-text: #0f172a;
+            --muted-text: #475569;
             --white: #ffffff;
-            --border: #cbd5e1;           /* Subtle Structural Border */
+            --border: #cbd5e1;
             --border-strong: #94a3b8;
-
             --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
             --shadow-md: 0 10px 25px rgba(23, 37, 84, 0.10);
             --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
@@ -38,9 +35,7 @@
             font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             background:
@@ -70,7 +65,6 @@
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
         }
 
-        /* Sub-tabs Bar & Panels */
         .subtab-bar {
             display: flex;
             flex-wrap: wrap;
@@ -92,11 +86,7 @@
             transition: all 0.2s ease;
         }
 
-        .subtab-btn:hover {
-            background: #e2e8f0;
-            border-color: var(--primary-light);
-        }
-
+        .subtab-btn:hover { background: #e2e8f0; border-color: var(--primary-light); }
         .subtab-btn.active {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: var(--white);
@@ -104,15 +94,9 @@
             box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
         }
 
-        .subtab-panel {
-            display: none;
-        }
+        .subtab-panel { display: none; }
+        .subtab-panel.active { display: block; }
 
-        .subtab-panel.active {
-            display: block;
-        }
-
-        /* Top Government Bar */
         .top-bar {
             background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 60%, #1e40af 100%);
             color: var(--white);
@@ -133,17 +117,9 @@
             font-weight: 500;
             transition: color 0.2s ease;
         }
+        .top-links a:hover { color: #fde68a; }
 
-        .top-links a:hover {
-            color: #fde68a;
-        }
-
-        .lang-search {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .lang-search { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
         .lang-btn {
             background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
@@ -157,11 +133,7 @@
             box-shadow: 0 3px 10px rgba(194, 65, 12, 0.28);
             transition: transform 0.2s ease, filter 0.2s ease;
         }
-
-        .lang-btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
-        }
+        .lang-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
         .clear-btn {
             background-color: rgba(15, 23, 42, 0.72);
@@ -172,12 +144,8 @@
             cursor: pointer;
             font-weight: 600;
             font-size: 0.82rem;
-            transition: background-color 0.2s ease;
         }
-
-        .clear-btn:hover {
-            background-color: #0f172a;
-        }
+        .clear-btn:hover { background-color: #0f172a; }
 
         .search-box {
             padding: 6px 12px;
@@ -188,13 +156,8 @@
             font-size: 0.85rem;
             min-width: 220px;
             outline: none;
-            transition: box-shadow 0.2s ease, border-color 0.2s ease;
         }
-
-        .search-box:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28);
-        }
+        .search-box:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28); }
 
         .search-status-bar {
             background: linear-gradient(90deg, #fffbeb, #fef3c7);
@@ -206,7 +169,6 @@
             display: none;
         }
 
-        /* Header Branding + Center Logo + Top Leader Strip */
         header {
             background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             padding: 13px 1.8%;
@@ -220,12 +182,7 @@
             gap: 8px;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            flex: 0 0 auto;
-        }
+        .brand { display: flex; align-items: center; gap: 11px; flex: 0 0 auto; }
 
         .emblem-column {
             display: flex;
@@ -241,41 +198,10 @@
             box-shadow: var(--shadow-sm);
         }
 
-        .ashoka-emblem-svg {
-            width: 48px;
-            height: 56px;
-            object-fit: contain;
-            display: block;
-            border-radius: 6px;
-        }
-
-        .emblem-placeholder {
-            background: transparent;
-            color: var(--primary);
-            border-radius: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            text-align: center;
-            font-size: 0.7rem;
-            padding: 0 2px;
-            line-height: 1.15;
-        }
-
-        .brand-text h1 {
-            color: var(--primary-dark);
-            font-size: 1.34rem;
-            font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -0.2px;
-        }
-
-        .brand-text p {
-            color: var(--muted-text);
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
+        .ashoka-emblem-svg { width: 48px; height: 56px; object-fit: contain; display: block; border-radius: 6px; }
+        .emblem-placeholder { color: var(--primary); font-weight: 800; text-align: center; font-size: 0.7rem; line-height: 1.15; }
+        .brand-text h1 { color: var(--primary-dark); font-size: 1.34rem; font-weight: 800; line-height: 1.2; }
+        .brand-text p { color: var(--muted-text); font-size: 0.75rem; font-weight: 600; }
 
         .abhiyan-tag {
             display: inline-block;
@@ -289,36 +215,11 @@
             font-weight: 700;
         }
 
-        .header-center-logo {
-            flex: 0 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 6px;
-        }
+        .header-center-logo { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 0 6px; }
+        .samruddha-logo-img { width: 132px; height: 132px; object-fit: contain; display: block; transition: transform 0.22s ease; }
+        .samruddha-logo-img:hover { transform: scale(1.04); }
 
-        .samruddha-logo-img {
-            width: 132px;
-            height: 132px;
-            object-fit: contain;
-            display: block;
-            background: transparent;
-            transition: transform 0.22s ease;
-        }
-
-        .samruddha-logo-img:hover {
-            transform: scale(1.04);
-        }
-
-        .header-leaders {
-            display: flex;
-            align-items: stretch;
-            gap: 6px;
-            flex-wrap: nowrap;
-            justify-content: flex-end;
-            flex: 0 0 auto;
-        }
-
+        .header-leaders { display: flex; align-items: stretch; gap: 6px; flex-wrap: nowrap; justify-content: flex-end; flex: 0 0 auto; }
         .top-leader-box {
             display: flex;
             flex-direction: column;
@@ -332,96 +233,26 @@
             width: 92px;
             min-height: 120px;
             box-shadow: var(--shadow-sm);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-
-        .top-leader-box:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--primary-light);
-        }
-
-        .top-leader-box img {
-            width: 62px;
-            height: 72px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 2px solid var(--primary);
-            background-color: #e2e8f0;
-            margin-bottom: 3px;
-        }
-
-        .top-leader-title {
-            font-size: 0.65rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            line-height: 1.15;
-        }
-
-        .top-leader-sub {
-            font-size: 0.59rem;
-            color: var(--muted-text);
-            line-height: 1.1;
-            margin-top: 1px;
-        }
+        .top-leader-box:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary-light); }
+        .top-leader-box img { width: 62px; height: 72px; object-fit: cover; border-radius: 8px; border: 2px solid var(--primary); margin-bottom: 3px; }
+        .top-leader-title { font-size: 0.65rem; font-weight: 700; color: var(--primary-dark); line-height: 1.15; }
+        .top-leader-sub { font-size: 0.59rem; color: var(--muted-text); line-height: 1.1; margin-top: 1px; }
 
         @media(max-width: 1260px) {
-            header {
-                flex-wrap: wrap;
-                justify-content: center;
-                text-align: center;
-                padding: 12px 3%;
-                gap: 14px;
-            }
-            .brand {
-                flex: 0 1 auto;
-                justify-content: center;
-            }
-            .header-center-logo {
-                flex: 0 1 auto;
-                padding: 0 10px;
-            }
-            .samruddha-logo-img {
-                width: 138px;
-                height: 138px;
-            }
-            .header-leaders {
-                width: 100%;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 10px;
-            }
-            .top-leader-box {
-                width: 106px;
-                min-height: 126px;
-            }
-            .top-leader-box img {
-                width: 68px;
-                height: 78px;
-            }
+            header { flex-wrap: wrap; justify-content: center; text-align: center; padding: 12px 3%; gap: 14px; }
+            .header-leaders { width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .top-leader-box { width: 106px; min-height: 126px; }
+            .top-leader-box img { width: 68px; height: 78px; }
         }
-
         @media(max-width: 768px) {
-            .brand {
-                flex-direction: column;
-                width: 100%;
-            }
-            .samruddha-logo-img {
-                width: 122px;
-                height: 122px;
-            }
-            .top-leader-box {
-                width: 96px;
-                min-height: 116px;
-                padding: 5px;
-            }
-            .top-leader-box img {
-                width: 58px;
-                height: 68px;
-            }
+            .brand { flex-direction: column; width: 100%; }
+            .samruddha-logo-img { width: 122px; height: 122px; }
+            .top-leader-box { width: 96px; min-height: 116px; padding: 5px; }
+            .top-leader-box img { width: 58px; height: 68px; }
         }
 
-        /* Navigation */
         nav {
             background: rgba(23, 37, 84, 0.96);
             backdrop-filter: blur(12px);
@@ -431,61 +262,14 @@
             box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 0 2.5%; }
+        nav ul li a { display: block; color: #f8fafc; text-decoration: none; padding: 11px 8px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+        nav ul li a:hover { background-color: var(--secondary); color: #ffffff; }
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2.5%;
-            gap: 0;
-        }
+        .ticker-wrap { background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 50%, #fff7ed 100%); padding: 8px 2.5%; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+        .ticker-title { background: linear-gradient(135deg, var(--secondary), var(--secondary-light)); color: #ffffff; padding: 3px 12px; font-size: 0.84rem; font-weight: 700; border-radius: 5px; margin-right: 15px; white-space: nowrap; }
+        marquee { font-size: 0.9rem; font-weight: 600; color: var(--dark-text); }
 
-        nav ul li a {
-            display: block;
-            color: #f8fafc;
-            text-decoration: none;
-            padding: 11px 8px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: background-color 0.22s ease, color 0.22s ease;
-        }
-
-        nav ul li a:hover {
-            background-color: var(--secondary);
-            color: #ffffff;
-        }
-
-        /* News Ticker */
-        .ticker-wrap {
-            background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 50%, #fff7ed 100%);
-            padding: 8px 2.5%;
-            display: flex;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .ticker-title {
-            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
-            color: #ffffff;
-            padding: 3px 12px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            border-radius: 5px;
-            margin-right: 15px;
-            white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(194, 65, 12, 0.25);
-        }
-
-        marquee {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--dark-text);
-        }
-
-        /* Hero Section */
         .hero {
             position: relative;
             background:
@@ -496,1004 +280,148 @@
             border-bottom: 4px solid var(--gold);
             overflow: hidden;
         }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 82% 20%, rgba(251, 191, 36, 0.14), transparent 46%);
-            pointer-events: none;
-        }
-
-        .hero-inner {
-            position: relative;
-            z-index: 1;
-            max-width: 1380px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.35fr 0.85fr;
-            gap: 32px;
-            align-items: center;
-        }
-
-        @media(max-width: 850px) {
-            .hero-inner {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .hero-cta-row {
-                justify-content: center;
-            }
-        }
-
-        .hero h2 {
-            font-size: 2.05rem;
-            font-weight: 800;
-            margin-bottom: 12px;
-            line-height: 1.3;
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
-        }
-
-        .hero p {
-            font-size: 1.03rem;
-            margin-bottom: 18px;
-            color: #eff6ff;
-        }
-
-        .suvichar-box {
-            background: rgba(15, 23, 42, 0.42);
-            backdrop-filter: blur(10px);
-            display: inline-block;
-            padding: 11px 22px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
-        }
-
-        .hero-cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-
-        .gp-hero-card {
-            background: rgba(255, 255, 255, 0.14);
-            border: 1.5px solid rgba(255, 255, 255, 0.38);
-            border-radius: 16px;
-            padding: 12px;
-            backdrop-filter: blur(12px);
-            text-align: center;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .gp-hero-card img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 11px;
-            display: block;
-            background-color: var(--primary-dark);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-        }
-
-        .gp-hero-caption {
-            margin-top: 10px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        /* Container & Sections */
-        .container {
-            max-width: 1380px;
-            margin: 0 auto;
-            padding: 34px 3%;
-        }
-
-        .section-title {
-            color: var(--primary-dark);
-            font-size: 1.5rem;
-            font-weight: 800;
-            border-left: 5px solid var(--secondary);
-            padding-left: 14px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        /* Interactive Auto-Scroll Strip & Controls */
-        .auto-scroll-wrapper {
-            position: relative;
-            overflow-x: auto;
-            overflow-y: hidden;
-            scrollbar-width: thin;
-            width: 100%;
-            border-radius: 14px;
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-            border: 1px solid var(--border);
-            padding: 16px 12px;
-            margin-bottom: 24px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .auto-scroll-track {
-            display: flex;
-            gap: 16px;
-            width: max-content;
-            will-change: transform;
-        }
-
-        .scroll-controls-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .scroll-control-btn {
-            background-color: #ffffff;
-            color: var(--dark-text);
-            border: 1px solid var(--border-strong);
-            padding: 4px 11px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            line-height: 1.3;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-        }
-
-        .scroll-control-btn:hover {
-            background-color: var(--primary);
-            color: var(--white);
-            border-color: var(--primary);
-        }
-
-        .scroll-speed-select {
-            background-color: #ffffff;
-            color: var(--dark-text);
-            border: 1px solid var(--border-strong);
-            padding: 4px 9px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .auto-scroll-track .stat-card {
-            min-width: 210px;
-            max-width: 235px;
-            flex-shrink: 0;
-            margin-bottom: 0;
-        }
-
-        .stat-card {
-            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid var(--primary);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
-            border-top-color: var(--secondary);
-        }
-
-        .stat-card h3 {
-            font-size: 1.7rem;
-            font-weight: 800;
-            color: var(--secondary);
-            margin-bottom: 5px;
-        }
-
-        .stat-card p {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--muted-text);
-        }
-
-        .auto-scroll-track .gallery-card {
-            width: 270px;
-            flex-shrink: 0;
-        }
-
-        .gallery-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .gallery-media-box {
-            width: 100%;
-            height: 190px;
-            background-color: #0f172a;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .gallery-media-box img,
-        .gallery-media-box video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .official-card {
-            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 18px 14px;
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .official-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .official-card img {
-            width: 118px;
-            height: 134px;
-            object-fit: cover;
-            border-radius: 11px;
-            border: 2.5px solid var(--primary);
-            background-color: #e2e8f0;
-            margin: 0 auto 10px;
-            display: block;
-            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
-        }
-
-        .official-role {
-            font-weight: 800;
-            color: var(--primary-dark);
-            font-size: 0.98rem;
-        }
-
-        .official-name {
-            font-size: 0.94rem;
-            font-weight: 700;
-            color: var(--dark-text);
-            margin: 4px 0 8px;
-        }
-
-        .official-save-badge {
-            display: inline-block;
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #115e59;
-            background: #ccfbf1;
-            border: 1px solid #5eead4;
-            padding: 2px 10px;
-            border-radius: 12px;
-        }
-
-        .project-scroll-card {
-            width: 332px;
-            flex-shrink: 0;
-            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid var(--border);
-            border-left: 5px solid var(--accent);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .project-scroll-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .project-scroll-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.82rem;
-            color: var(--muted-text);
-            font-weight: 700;
-        }
-
-        .project-scroll-card h4 {
-            color: var(--primary-dark);
-            font-size: 1rem;
-            font-weight: 700;
-            line-height: 1.4;
-        }
-
-        .project-scroll-meta {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #334155;
-            background: #f1f5f9;
-            padding: 7px 10px;
-            border-radius: 8px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 22px;
-            margin-bottom: 35px;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 25px;
-            margin-bottom: 35px;
-        }
-
-        @media(max-width: 600px) {
-            .grid-2 { grid-template-columns: 1fr; }
-        }
-
-        .card {
-            background: var(--surface);
-            padding: 24px;
-            border-radius: 14px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid #e2e8f0;
-            transition: box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-
-        .card:hover {
-            box-shadow: var(--shadow-md);
-            border-color: #cbd5e1;
-        }
-
-        .card h3 {
-            color: var(--primary-dark);
-            margin-bottom: 14px;
-            font-size: 1.18rem;
-            font-weight: 800;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 9px;
-        }
-
-        .card ul {
-            padding-left: 20px;
-        }
-
-        .card ul li {
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-        }
-
-        .scheme-links-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
-            margin-bottom: 12px;
-        }
-
-        .scheme-action-link {
-            display: inline-block;
-            font-size: 0.82rem;
-            font-weight: 700;
-            padding: 5px 12px;
-            border-radius: 7px;
-            color: #ffffff;
-            text-decoration: none;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-            transition: transform 0.2s ease, filter 0.2s ease;
-        }
-
-        .scheme-action-link:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
-        }
-
-        /* Certificate Inline Action & Form Styles */
-        .cert-list {
-            list-style: none !important;
-            padding-left: 0 !important;
-        }
-
-        .cert-item {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid var(--primary);
-            border-radius: 10px;
-            padding: 11px 14px;
-            margin-bottom: 12px !important;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .cert-item:hover {
-            border-color: #94a3b8;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .cert-item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .cert-title {
-            font-weight: 700;
-            color: var(--primary-dark);
-            font-size: 0.96rem;
-        }
-
-        .cert-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            align-items: center;
-        }
-
-        .cert-pdf-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: #eff6ff;
-            color: var(--primary-dark);
-            border: 1px solid #bfdbfe;
-            padding: 5px 11px;
-            border-radius: 7px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: background-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .cert-pdf-btn:hover {
-            background: #dbeafe;
-            transform: translateY(-1px);
-        }
-
-        .cert-online-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-light));
-            color: #ffffff;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 7px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
-            transition: transform 0.2s ease, filter 0.2s ease;
-        }
-
-        .cert-online-btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
-        }
-
-        .cert-inline-form-box {
-            display: none;
-            margin-top: 12px;
-            padding: 15px;
-            background: #ffffff;
-            border: 1.5px solid #5eead4;
-            border-radius: 10px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .cert-inline-form-box.open {
-            display: block;
-        }
-
-        .cert-form-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-            padding-bottom: 7px;
-            border-bottom: 1px dashed #cbd5e1;
-        }
-
-        .cert-form-topbar strong {
-            color: var(--accent);
-            font-size: 0.92rem;
-        }
-
-        .cert-form-close {
-            background: #f1f5f9;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 2px 9px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .cert-form-close:hover {
-            background: #e2e8f0;
-        }
-
-        .cert-grid-fields {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-            gap: 10px;
-        }
-
-        .cert-inline-form-box .form-group {
-            margin-bottom: 10px;
-        }
-
-        .cert-inline-form-box .form-group label {
-            font-size: 0.82rem;
-            margin-bottom: 3px;
-        }
-
-        .cert-inline-form-box .form-group input,
-        .cert-inline-form-box .form-group select,
-        .cert-inline-form-box .form-group textarea {
-            padding: 8px 10px;
-            font-size: 0.88rem;
-        }
-
-        .progress-item {
-            margin-bottom: 16px;
-        }
-
-        .progress-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.92rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--dark-text);
-        }
-
-        .progress-bar {
-            background: #e2e8f0;
-            height: 12px;
-            border-radius: 999px;
-            overflow: hidden;
-            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent-light));
-            border-radius: 999px;
-        }
-
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            border-radius: 12px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--white);
-            margin-bottom: 0;
-            font-size: 0.92rem;
-        }
-
-        th, td {
-            padding: 12px 15px;
-            border: 1px solid var(--border);
-            text-align: left;
-            vertical-align: top;
-        }
-
-        th {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-            color: var(--white);
-            font-weight: 700;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f8fafc;
-        }
-
-        tr:hover td {
-            background-color: #eff6ff;
-        }
-
-        details.rti-dropdown {
-            width: 100%;
-        }
-
-        summary.rti-summary {
-            list-style: none;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            color: var(--primary-dark);
-            font-size: 1.15rem;
-            font-weight: 800;
-            padding: 4px 0;
-            user-select: none;
-        }
-
-        summary.rti-summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .rti-summary-sub {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--muted-text);
-            margin-top: 2px;
-        }
-
-        .rti-toggle-pill {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: var(--white);
-            font-size: 0.82rem;
-            font-weight: 700;
-            padding: 6px 15px;
-            border-radius: 20px;
-            white-space: nowrap;
-            transition: background 0.2s ease;
-        }
-
-        details.rti-dropdown[open] .rti-toggle-pill {
-            background: linear-gradient(135deg, var(--secondary), var(--gold));
-        }
-
-        .rti-dropdown-body {
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .rti-meta-bar {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
-            padding: 12px 16px;
-            border-radius: 9px;
-            margin-bottom: 16px;
-            font-size: 0.9rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .badge {
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
+        .hero-inner { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center; }
+        @media(max-width: 850px) { .hero-inner { grid-template-columns: 1fr; text-align: center; } .hero-cta-row { justify-content: center; } }
+        .hero h2 { font-size: 2.05rem; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+        .hero p { font-size: 1.03rem; margin-bottom: 18px; color: #eff6ff; }
+        .suvichar-box { background: rgba(15, 23, 42, 0.42); display: inline-block; padding: 11px 22px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.28); font-size: 0.95rem; margin-bottom: 20px; }
+        .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .gp-hero-card { background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.38); border-radius: 16px; padding: 12px; text-align: center; box-shadow: var(--shadow-lg); }
+        .gp-hero-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 11px; display: block; }
+        .gp-hero-caption { margin-top: 10px; font-size: 0.92rem; font-weight: 700; color: #ffffff; }
+
+        .container { max-width: 1380px; margin: 0 auto; padding: 34px 3%; }
+        .section-title { color: var(--primary-dark); font-size: 1.5rem; font-weight: 800; border-left: 5px solid var(--secondary); padding-left: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+        .auto-scroll-wrapper { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; width: 100%; border-radius: 14px; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border: 1px solid var(--border); padding: 16px 12px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+        .auto-scroll-track { display: flex; gap: 16px; width: max-content; will-change: transform; }
+        .scroll-controls-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .scroll-control-btn { background-color: #ffffff; color: var(--dark-text); border: 1px solid var(--border-strong); padding: 4px 11px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .scroll-control-btn:hover { background-color: var(--primary); color: var(--white); border-color: var(--primary); }
+        .scroll-speed-select { background-color: #ffffff; color: var(--dark-text); border: 1px solid var(--border-strong); padding: 4px 9px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+
+        .auto-scroll-track .stat-card { min-width: 210px; max-width: 235px; flex-shrink: 0; }
+        .stat-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); padding: 20px; border-radius: 12px; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0; border-top: 4px solid var(--primary); }
+        .stat-card h3 { font-size: 1.7rem; font-weight: 800; color: var(--secondary); margin-bottom: 5px; }
+        .stat-card p { font-size: 0.9rem; font-weight: 700; color: var(--muted-text); }
+
+        .auto-scroll-track .gallery-card { width: 270px; flex-shrink: 0; }
+        .gallery-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+        .gallery-media-box { width: 100%; height: 190px; background-color: #0f172a; position: relative; overflow: hidden; }
+        .gallery-media-box img, .gallery-media-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .official-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid var(--border); border-radius: 12px; padding: 18px 14px; text-align: center; box-shadow: var(--shadow-sm); }
+        .official-card img { width: 118px; height: 134px; object-fit: cover; border-radius: 11px; border: 2.5px solid var(--primary); margin: 0 auto 10px; display: block; }
+        .official-role { font-weight: 800; color: var(--primary-dark); font-size: 0.98rem; }
+        .official-name { font-size: 0.94rem; font-weight: 700; color: var(--dark-text); margin: 4px 0 8px; }
+        .official-save-badge { display: inline-block; font-size: 0.76rem; font-weight: 700; color: #115e59; background: #ccfbf1; border: 1px solid #5eead4; padding: 2px 10px; border-radius: 12px; }
+
+        .project-scroll-card { width: 332px; flex-shrink: 0; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        .project-scroll-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted-text); font-weight: 700; }
+        .project-scroll-card h4 { color: var(--primary-dark); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+        .project-scroll-meta { font-size: 0.85rem; font-weight: 600; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 8px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-bottom: 35px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; margin-bottom: 35px; }
+        @media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .card { background: var(--surface); padding: 24px; border-radius: 14px; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0; }
+        .card h3 { color: var(--primary-dark); margin-bottom: 14px; font-size: 1.18rem; font-weight: 800; border-bottom: 2px solid #e2e8f0; padding-bottom: 9px; }
+        .card ul { padding-left: 20px; }
+        .card ul li { margin-bottom: 8px; font-size: 0.95rem; }
+
+        .scheme-links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 12px; }
+        .scheme-action-link { display: inline-block; font-size: 0.82rem; font-weight: 700; padding: 5px 12px; border-radius: 7px; color: #ffffff; text-decoration: none; }
+
+        .cert-list { list-style: none !important; padding-left: 0 !important; }
+        .cert-item { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--primary); border-radius: 10px; padding: 11px 14px; margin-bottom: 12px !important; }
+        .cert-item-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .cert-title { font-weight: 700; color: var(--primary-dark); font-size: 0.96rem; }
+        .cert-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+        .cert-pdf-btn { display: inline-flex; align-items: center; gap: 4px; background: #eff6ff; color: var(--primary-dark); border: 1px solid #bfdbfe; padding: 5px 11px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+        .cert-online-btn { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: #ffffff; border: none; padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .cert-inline-form-box { display: none; margin-top: 12px; padding: 15px; background: #ffffff; border: 1.5px solid #5eead4; border-radius: 10px; }
+        .cert-inline-form-box.open { display: block; }
+        .cert-form-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px dashed #cbd5e1; }
+        .cert-form-topbar strong { color: var(--accent); font-size: 0.92rem; }
+        .cert-form-close { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+        .cert-grid-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
+
+        .progress-item { margin-bottom: 16px; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+        .progress-bar { background: #e2e8f0; height: 12px; border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent-light)); border-radius: 999px; }
+
+        .table-responsive { width: 100%; overflow-x: auto; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 0.92rem; }
+        th, td { padding: 12px 15px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: var(--white); font-weight: 700; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+
+        details.rti-dropdown { width: 100%; }
+        summary.rti-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--primary-dark); font-size: 1.15rem; font-weight: 800; padding: 4px 0; }
+        summary.rti-summary::-webkit-details-marker { display: none; }
+        .rti-summary-sub { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted-text); margin-top: 2px; }
+        .rti-toggle-pill { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--white); font-size: 0.82rem; font-weight: 700; padding: 6px 15px; border-radius: 20px; white-space: nowrap; }
+        details.rti-dropdown[open] .rti-toggle-pill { background: linear-gradient(135deg, var(--secondary), var(--gold)); }
+        .rti-dropdown-body { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+        .rti-meta-bar { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 9px; margin-bottom: 16px; font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+        .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
         .badge-done { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
         .badge-ongoing { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
         .badge-planned { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
 
-        .form-group {
-            margin-bottom: 15px;
-        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background-color: #ffffff; color: var(--dark-text); }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--dark-text);
-        }
+        .btn { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--white); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95rem; display: inline-block; text-decoration: none; }
+        .btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-light)); }
 
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            background-color: #ffffff;
-            color: var(--dark-text);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
+        .social-tabs-wrap, .agri-links-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+        .social-link-tab, .agri-link-btn { font-size: 0.85rem; padding: 8px 16px; border-radius: 8px; color: #ffffff; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
 
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
-        }
-
-        .btn {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: var(--white);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.95rem;
-            display: inline-block;
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
-            transition: transform 0.2s ease, filter 0.2s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
-        }
-
-        .btn-accent {
-            background: linear-gradient(135deg, var(--accent), var(--accent-light));
-            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
-        }
-
-        .social-tabs-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .social-link-tab {
-            font-size: 0.85rem;
-            padding: 8px 16px;
-            border-radius: 8px;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 3px 9px rgba(15, 23, 42, 0.15);
-            transition: transform 0.2s ease, filter 0.2s ease;
-        }
-
-        .social-link-tab:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.06);
-        }
-
-        .agri-links-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .agri-link-btn {
-            font-size: 0.82rem;
-            padding: 6px 12px;
-            border-radius: 7px;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-block;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-            transition: transform 0.2s ease;
-        }
-
-        .agri-link-btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .token-receipt {
-            margin-top: 16px;
-            padding: 16px;
-            border-radius: 12px;
-            background-color: #f0fdfa;
-            border: 2px solid var(--accent-light);
-            color: var(--dark-text);
-        }
-
-        .token-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            border-bottom: 1px dashed #5eead4;
-            padding-bottom: 10px;
-            margin-bottom: 10px;
-        }
-
-        .token-badge {
-            background-color: var(--accent);
-            color: #ffffff;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.92rem;
-            letter-spacing: 0.4px;
-        }
-
-        .token-row {
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-        }
-
-        .token-status {
-            margin-top: 10px;
-            font-size: 0.84rem;
-            color: #115e59;
-            font-weight: 600;
-        }
-
-        .token-actions {
-            margin-top: 14px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .token-receipt { margin-top: 16px; padding: 16px; border-radius: 12px; background-color: #f0fdfa; border: 2px solid var(--accent-light); }
+        .token-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px dashed #5eead4; padding-bottom: 10px; margin-bottom: 10px; }
+        .token-badge { background-color: var(--accent); color: #ffffff; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 0.92rem; }
+        .token-row { margin-bottom: 6px; font-size: 0.9rem; }
+        .token-status { margin-top: 10px; font-size: 0.84rem; color: #115e59; font-weight: 600; }
+        .token-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 
         @media print {
             body.printing-token * { visibility: hidden; }
             body.printing-token .printing-active-receipt,
             body.printing-token .printing-active-receipt * { visibility: visible; }
-            body.printing-token .printing-active-receipt {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 100%;
-                margin: 0;
-                border: 2px solid #0f172a;
-                background: #ffffff;
-            }
+            body.printing-token .printing-active-receipt { position: fixed; left: 0; top: 0; width: 100%; margin: 0; border: 2px solid #0f172a; background: #ffffff; }
             body.printing-token .token-actions { display: none !important; }
         }
 
-        .lightbox-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(8px);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            flex-direction: column;
-        }
+        .lightbox-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.92); z-index: 9999; align-items: center; justify-content: center; padding: 20px; flex-direction: column; }
+        .lightbox-modal.open { display: flex; }
+        .lightbox-modal img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 12px; border: 3px solid var(--white); background: #ffffff; cursor: default; }
+        .lightbox-caption { color: #ffffff; margin-top: 12px; font-size: 1rem; font-weight: 600; text-align: center; }
+        .lightbox-close { position: fixed; top: 18px; right: 24px; background: var(--secondary); color: #ffffff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; font-weight: bold; }
 
-        .lightbox-modal.open {
-            display: flex;
-        }
+        footer { background: linear-gradient(180deg, var(--primary-dark) 0%, #090f24 100%); color: #cbd5e1; padding: 42px 3% 22px; margin-top: 44px; border-top: 4px solid var(--secondary); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        footer h4 { color: var(--white); font-weight: 700; margin-bottom: 15px; border-bottom: 2px solid var(--secondary); display: inline-block; padding-bottom: 5px; }
+        footer ul { list-style: none; }
+        footer ul li { margin-bottom: 8px; font-size: 0.9rem; }
+        footer ul li a { color: #cbd5e1; text-decoration: none; }
+        .copyright { text-align: center; border-top: 1px solid rgba(148, 163, 184, 0.28); padding-top: 20px; font-size: 0.85rem; }
 
-        .lightbox-modal img {
-            max-width: 92vw;
-            max-height: 78vh;
-            object-fit: contain;
-            border-radius: 12px;
-            border: 3px solid var(--white);
-            background: #ffffff;
-            cursor: default;
-            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
-        }
-
-        .lightbox-caption {
-            color: #ffffff;
-            margin-top: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-align: center;
-            max-width: 90vw;
-        }
-
-        .lightbox-close {
-            position: fixed;
-            top: 18px;
-            right: 24px;
-            background: var(--secondary);
-            color: #ffffff;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            font-size: 1.4rem;
-            line-height: 1;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        footer {
-            background: linear-gradient(180deg, var(--primary-dark) 0%, #090f24 100%);
-            color: #cbd5e1;
-            padding: 42px 3% 22px;
-            margin-top: 44px;
-            border-top: 4px solid var(--secondary);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        footer h4 {
-            color: var(--white);
-            font-weight: 700;
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--secondary);
-            display: inline-block;
-            padding-bottom: 5px;
-        }
-
-        footer ul {
-            list-style: none;
-        }
-
-        footer ul li {
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-        }
-
-        footer ul li a {
-            color: #cbd5e1;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        footer ul li a:hover {
-            color: #fde68a;
-        }
-
-        .copyright {
-            text-align: center;
-            border-top: 1px solid rgba(148, 163, 184, 0.28);
-            padding-top: 20px;
-            font-size: 0.85rem;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .search-hidden {
-            display: none !important;
-        }
+        .hidden, .search-hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <!-- Photo Lightbox Modal -->
     <div id="photoLightbox" class="lightbox-modal" onclick="closeLightbox(event)">
         <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="बंद करा">&times;</button>
         <img id="lightboxImg" src="" alt="">
         <div id="lightboxCaption" class="lightbox-caption"></div>
     </div>
 
-    <!-- Top Bar -->
     <div class="top-bar">
         <div class="top-links">
             <a href="https://rdd.maharashtra.gov.in/" target="_blank">महाराष्ट्र शासन - ग्राम विकास विभाग</a>
@@ -1508,17 +436,13 @@
         </div>
     </div>
 
-    <!-- Search Result Status Message -->
     <div id="searchStatus" class="search-status-bar"></div>
 
-    <!-- Header -->
     <header>
         <div class="brand">
             <div class="emblem-column">
                 <img src="ASHOK.jpeg" alt="" class="ashoka-emblem-svg" onerror="this.onerror=null;this.src='badge.jpeg';">
-                <div class="emblem-placeholder">
-                    महाराष्ट्र<br>शासन
-                </div>
+                <div class="emblem-placeholder">महाराष्ट्र<br>शासन</div>
             </div>
             <div class="brand-text">
                 <h1 class="lang-mr">ग्रामपंचायत तल्हारी</h1>
@@ -1573,7 +497,6 @@
         </div>
     </header>
 
-    <!-- Navigation Menu -->
     <nav>
         <ul>
             <li><a href="#home" class="lang-mr">मुख्यपृष्ठ</a><a href="#home" class="lang-en hidden">Home</a></li>
@@ -1585,13 +508,14 @@
             <li><a href="#notices" class="lang-mr">ग्रामसभा व सूचना</a><a href="#notices" class="lang-en hidden">Notices</a></li>
             <li><a href="#finance" class="lang-mr">अर्थसंकल्प व पारदर्शकता</a><a href="#finance" class="lang-en hidden">Finance</a></li>
             <li><a href="#rti-4-1-b" class="rti-trigger lang-mr">RTI ४(१)(ख)</a><a href="#rti-4-1-b" class="rti-trigger lang-en hidden">RTI 4(1)(b)</a></li>
+            <li><a href="#location-map" class="lang-mr">नकाशा</a><a href="#location-map" class="lang-en hidden">Map</a></li>
+            <li><a href="#community-hub" class="lang-mr">संस्कृती व रोजगार</a><a href="#community-hub" class="lang-en hidden">Culture & Jobs</a></li>
             <li><a href="#services" class="lang-mr">नागरिक सेवा</a><a href="#services" class="lang-en hidden">Services</a></li>
             <li><a href="#environment" class="lang-mr">पर्यावरण व कृषी</a><a href="#environment" class="lang-en hidden">Env & Agri</a></li>
             <li><a href="#grievance" class="lang-mr">तक्रार व संपर्क</a><a href="#grievance" class="lang-en hidden">Contact</a></li>
         </ul>
     </nav>
 
-    <!-- News Ticker -->
     <div class="ticker-wrap">
         <span class="ticker-title lang-mr">ताज्या सूचना</span>
         <span class="ticker-title lang-en hidden">Latest Alerts</span>
@@ -1601,7 +525,6 @@
         </marquee>
     </div>
 
-    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-inner">
             <div>
@@ -1615,15 +538,10 @@
                     <span class="lang-en hidden">"Clean Village, Beautiful Village — The true identity of our progress."</span>
                 </div>
                 <div class="hero-cta-row">
-                    <a href="#gallery" class="btn" style="background: #ffffff; color: var(--primary-dark);">
-                        🖼️ <span class="lang-mr">छायाचित्रे व व्हिडिओ पहा</span><span class="lang-en hidden">View Photo & Video Gallery</span>
-                    </a>
-                    <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">
-                        🌤️ <span class="lang-mr">आजचे हवामान (IMD / किनवट-नांदेड)</span><span class="lang-en hidden">Live Weather (IMD / Kinwat-Nanded)</span>
-                    </a>
+                    <a href="#gallery" class="btn" style="background: #ffffff; color: var(--primary-dark);">🖼️ <span class="lang-mr">छायाचित्रे व व्हिडिओ पहा</span><span class="lang-en hidden">View Photo & Video Gallery</span></a>
+                    <a href="https://mausam.imd.gov.in/" target="_blank" class="btn btn-accent">🌤️ <span class="lang-mr">आजचे हवामान (IMD / किनवट-नांदेड)</span><span class="lang-en hidden">Live Weather (IMD / Kinwat-Nanded)</span></a>
                 </div>
             </div>
-
             <div class="gp-hero-card">
                 <img src="grampanchayat.jpeg" alt="" onerror="this.onerror=null;this.src='CC ROAD.jpeg';">
                 <div class="gp-hero-caption lang-mr">ग्रामपंचायत तल्हारी (ता. किनवट, जि. नांदेड - ४३१८०३)</div>
@@ -1634,15 +552,14 @@
 
     <div class="container">
 
-        <!-- 1. Auto-Scrolling Quick Stats -->
         <h2 class="section-title">
             <span class="lang-mr">गाव एक दृष्टिक्षेपात (त्वरित माहिती)</span>
             <span class="lang-en hidden">Village at a Glance (Quick Facts)</span>
             <div class="scroll-controls-group">
-                <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', -220)" title="डावीकडे सरकवा">◀</button>
+                <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', -220)">◀</button>
                 <button type="button" class="scroll-control-btn" id="btn-stats" onclick="toggleAutoScroll('statsTrack', 'btn-stats')">⏸ थांबवा</button>
-                <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', 220)" title="उजवीकडे सरकवा">▶</button>
-                <select class="scroll-speed-select" onchange="setAutoScrollSpeed('statsTrack', this.value)" aria-label="स्क्रोल वेग">
+                <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('statsTrack', 220)">▶</button>
+                <select class="scroll-speed-select" onchange="setAutoScrollSpeed('statsTrack', this.value)">
                     <option value="0.45">वेग: धीमा</option>
                     <option value="1.1" selected>वेग: मध्यम</option>
                     <option value="2.2">वेग: जलद</option>
@@ -1651,180 +568,95 @@
         </h2>
         <div class="auto-scroll-wrapper" id="statsWrapper">
             <div class="auto-scroll-track" id="statsTrack">
-                <div class="stat-card">
-                    <h3>२,४२४</h3>
-                    <p class="lang-mr">एकूण लोकसंख्या (पु. १२२८, स्त्री. ११९६)</p>
-                    <p class="lang-en hidden">Total Population (M: 1228, F: 1196)</p>
-                </div>
-                <div class="stat-card">
-                    <h3>१,६९०</h3>
-                    <p class="lang-mr">एकूण मतदार संख्या</p>
-                    <p class="lang-en hidden">Total Voters</p>
-                </div>
-                <div class="stat-card">
-                    <h3>०३</h3>
-                    <p class="lang-mr">एकूण प्रभाग (वॉर्ड ०१, ०२, ०३)</p>
-                    <p class="lang-en hidden">Total Wards (01, 02, 03)</p>
-                </div>
-                <div class="stat-card">
-                    <h3>२०८४.१० हे.</h3>
-                    <p class="lang-mr">एकूण क्षेत्रफळ (२०.८४ चौ.कि.मी.)</p>
-                    <p class="lang-en hidden">Total Area (20.84 sq.km)</p>
-                </div>
-                <div class="stat-card">
-                    <h3>१,६२३ हे.</h3>
-                    <p class="lang-mr">वनक्षेत्र (२०११ जनगणना)</p>
-                    <p class="lang-en hidden">Forest Area (2011 Census)</p>
-                </div>
-                <div class="stat-card">
-                    <h3>६८%</h3>
-                    <p class="lang-mr">साक्षरता दर</p>
-                    <p class="lang-en hidden">Literacy Rate</p>
-                </div>
+                <div class="stat-card"><h3>२,४२४</h3><p class="lang-mr">एकूण लोकसंख्या (पु. १२२८, स्त्री. ११९६)</p><p class="lang-en hidden">Total Population (M: 1228, F: 1196)</p></div>
+                <div class="stat-card"><h3>१,६९०</h3><p class="lang-mr">एकूण मतदार संख्या</p><p class="lang-en hidden">Total Voters</p></div>
+                <div class="stat-card"><h3>०३</h3><p class="lang-mr">एकूण प्रभाग (वॉर्ड ०१, ०२, ०३)</p><p class="lang-en hidden">Total Wards (01, 02, 03)</p></div>
+                <div class="stat-card"><h3>२०८४.१० हे.</h3><p class="lang-mr">एकूण क्षेत्रफळ (२०.८४ चौ.कि.मी.)</p><p class="lang-en hidden">Total Area (20.84 sq.km)</p></div>
+                <div class="stat-card"><h3>१,६२३ हे.</h3><p class="lang-mr">वनक्षेत्र (२०११ जनगणना)</p><p class="lang-en hidden">Forest Area (2011 Census)</p></div>
+                <div class="stat-card"><h3>६८%</h3><p class="lang-mr">साक्षरता दर</p><p class="lang-en hidden">Literacy Rate</p></div>
             </div>
         </div>
 
-        <!-- 2. Auto-Scrolling Gallery -->
         <section id="gallery" class="card" style="margin-bottom: 35px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
-                    🖼️ तल्हारी गाव छायाचित्रे व व्हिडिओ गॅलरी
-                </h3>
-                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
-                    🖼️ Talhari Photos & Videos Gallery
-                </h3>
+                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तल्हारी गाव छायाचित्रे व व्हिडिओ गॅलरी</h3>
+                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ Talhari Photos & Videos Gallery</h3>
                 <div class="scroll-controls-group">
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -300)" title="डावीकडे सरकवा">◀</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -300)">◀</button>
                     <button type="button" class="scroll-control-btn" id="btn-gallery" onclick="toggleAutoScroll('galleryTrack', 'btn-gallery')">⏸ थांबवा</button>
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', 300)" title="उजवीकडे सरकवा">▶</button>
-                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('galleryTrack', this.value)" aria-label="स्क्रोल वेग">
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', 300)">▶</button>
+                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('galleryTrack', this.value)">
                         <option value="0.6">वेग: धीमा</option>
                         <option value="1.4" selected>वेग: मध्यम</option>
                         <option value="2.8">वेग: जलद</option>
                     </select>
                 </div>
             </div>
-
             <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
                 <div class="auto-scroll-track" id="galleryTrack"></div>
             </div>
         </section>
 
-        <!-- Progress Dashboard -->
         <section id="dashboard" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">📊 डॅशबोर्ड: "माझे गाव, माझी प्रगती" (समृद्ध पंचायत प्रगती मीटर)</h3>
             <h3 class="lang-en hidden">📊 Dashboard: "My Village, My Progress" (Progress Meter)</h3>
             <div class="grid-2" style="margin-bottom: 0;">
                 <div>
-                    <div class="progress-item">
-                        <div class="progress-label"><span>हर घर जल (नळजोडणी कव्हरेज)</span><span>८०%</span></div>
-                        <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
-                    </div>
-                    <div class="progress-item">
-                        <div class="progress-label"><span>वैयक्तिक शौचालय व स्वच्छता कव्हरेज</span><span>१००%</span></div>
-                        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
-                    </div>
-                    <div class="progress-item">
-                        <div class="progress-label"><span>घरगुती वीजपुरवठा व सौर पथदिवे</span><span>९५%</span></div>
-                        <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
-                    </div>
+                    <div class="progress-item"><div class="progress-label"><span>हर घर जल (नळजोडणी कव्हरेज)</span><span>८०%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>वैयक्तिक शौचालय व स्वच्छता कव्हरेज</span><span>१००%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>घरगुती वीजपुरवठा व सौर पथदिवे</span><span>९५%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div></div>
                 </div>
                 <div>
-                    <div class="progress-item">
-                        <div class="progress-label"><span>१५ वा वित्त आयोग / DPDC / PESA निधी विनियोग</span><span>९२%</span></div>
-                        <div class="progress-bar"><div class="progress-fill" style="width: 92%;"></div></div>
-                    </div>
-                    <div class="progress-item">
-                        <div class="progress-label"><span>तक्रार निवारण दर (Citizen Grievances Solved)</span><span>९६%</span></div>
-                        <div class="progress-bar"><div class="progress-fill" style="width: 96%;"></div></div>
-                    </div>
-                    <div class="progress-item">
-                        <div class="progress-label"><span>वनक्षेत्र व वृक्षारोपण संवर्धन</span><span>८८%</span></div>
-                        <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
-                    </div>
+                    <div class="progress-item"><div class="progress-label"><span>१५ वा वित्त आयोग / DPDC / PESA निधी विनियोग</span><span>९२%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 92%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>तक्रार निवारण दर (Citizen Grievances Solved)</span><span>९६%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 96%;"></div></div></div>
+                    <div class="progress-item"><div class="progress-label"><span>वनक्षेत्र व वृक्षारोपण संवर्धन</span><span>८८%</span></div><div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div></div>
                 </div>
             </div>
         </section>
 
-        <!-- About Gram Panchayat & Hierarchy (with Sub-tabs) -->
         <section id="about" style="margin-bottom: 35px;">
             <h2 class="section-title">
                 <span class="lang-mr">२. ग्रामपंचायतीबद्दल, इतिहास व पदाधिकारी रचना</span>
                 <span class="lang-en hidden">2. About Gram Panchayat, History & Leadership</span>
             </h2>
-
             <div class="card">
                 <div class="subtab-bar" role="tablist">
                     <button type="button" class="subtab-btn active" onclick="openSubTab('about', 'about-info', this)">गावाची ओळख व भूगोल</button>
                     <button type="button" class="subtab-btn" onclick="openSubTab('about', 'about-officials', this)">पदाधिकारी, सदस्य व कर्मचारी</button>
                     <button type="button" class="subtab-btn" onclick="openSubTab('about', 'about-emergency', this)">आपत्कालीन संपर्क</button>
                 </div>
-
                 <div id="about-info" class="subtab-panel active">
                     <h3 class="lang-mr">गावाची ओळख, इतिहास व भूगोल</h3>
                     <h3 class="lang-en hidden">Village Profile, History & Geography</h3>
                     <p class="lang-mr"><strong>तल्हारी</strong> हे महाराष्ट्र राज्यातील नांदेड जिल्ह्यातील किनवट तालुक्यात वसलेले एक ग्रामीण महसुली गाव आहे. गावाचा पिनकोड <strong>४३१८०३</strong> असून जनगणना कोड <strong>५४४३६४</strong> आहे. तल्हारी ग्रामपंचायतीमध्ये <strong>तल्हारी</strong> व <strong>झळकवाडी</strong> या गावांचा समावेश आहे.</p>
                     <p class="lang-en hidden"><strong>Talhari</strong> is a rural revenue village in Kinwat taluka of Nanded district, Maharashtra, with pincode <strong>431803</strong> and census code <strong>544364</strong>. Talhari Gram Panchayat comprises <strong>Talhari</strong> and <strong>Jhalkawadi</strong>.</p>
                     <br>
-                    <p class="lang-mr"><strong>थोडक्यात इतिहास:</strong> किनवट तालुक्यातील जुन्या ग्रामीण वस्त्यांपैकी एक असलेले तल्हारी पारंपरिक शेती, पशुपालन व निसर्गाशी निगडित आहे. सामाजिक जीवनात शेती, ग्रामदैवत, सण-उत्सव, रूढी-परंपरा व सामूहिक सहकार्याला महत्त्व आहे. स्थापनेचा नेमका कालखंड, पूर्वीचे नाव किंवा ऐतिहासिक घटनांची अधिकृत लेखी नोंद उपलब्ध नसल्याने त्याबाबत निश्चित दावा करता येत नाही.</p>
-                    <p class="lang-en hidden"><strong>Brief History:</strong> An old settlement in Kinwat taluka rooted in agriculture, animal husbandry, and nature, valuing village deities, festivals, traditions, and collective cooperation. Exact founding period, former name, or historical events lack official written records.</p>
-                    <br>
-                    <p class="lang-mr"><strong>भौगोलिक वैशिष्ट्ये:</strong> एकूण क्षेत्रफळ <strong>२०८४.१० हेक्टर (२०.८४ चौ.कि.मी.)</strong> असून <strong>१,६२३ हेक्टर</strong> वनक्षेत्र (२०११ जनगणना) आहे. उन्हाळा उष्ण, पावसाळ्यात पाऊस व हिवाळ्यात थंड हवामान असते.</p>
-                    <p class="lang-en hidden"><strong>Geography:</strong> Total area is <strong>2,084.10 hectares (20.84 sq.km)</strong> with <strong>1,623 hectares</strong> forest area (2011 Census), experiencing hot summers, monsoon rains, and cool winters.</p>
+                    <p class="lang-mr"><strong>थोडक्यात इतिहास:</strong> किनवट तालुक्यातील जुन्या ग्रामीण वस्त्यांपैकी एक असलेले तल्हारी पारंपरिक शेती, पशुपालन व निसर्गाशी निगडित आहे.</p>
+                    <p class="lang-en hidden"><strong>Brief History:</strong> An old settlement in Kinwat taluka rooted in agriculture, animal husbandry, and nature.</p>
                     <br>
                     <p><strong>कार्यालय वेळ:</strong> सकाळी ९:४५ ते सायं. ५:४५</p>
                     <p><strong>पत्ता:</strong> ग्रामपंचायत कार्यालय, तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</p>
                     <p><strong>ई-मेल:</strong> tallasigp@gmail.com</p>
                 </div>
-
                 <div id="about-officials" class="subtab-panel">
-                    <h3 class="lang-mr">पदाधिकारी, सदस्य, कर्मचारी व फोटो</h3>
-                    <h3 class="lang-en hidden">Office Bearers, Members, Staff & Photos</h3>
                     <ul style="margin-bottom: 20px;">
                         <li><strong>सरपंच:</strong> सौ. जयश्री देविदास झळके (मो. ९०२२७२९९८१)</li>
                         <li><strong>उपसरपंच:</strong> श्री कैलास भावराव ढोले (प्रभाग ०१)</li>
                         <li><strong>ग्रामपंचायत अधिकारी / ग्रामसेवक:</strong> श्री अनिल बिलोलवार (मो. ९४२३१७८४४२)</li>
-                        <li><strong>सदस्य (प्रभाग ०१):</strong> श्री कैलास भावराव ढोले (उपसरपंच)</li>
                         <li><strong>सदस्य (प्रभाग ०२):</strong> श्री गोविंद शंकरगौड रेड्डीवार, सौ. रुक्माबाई लक्ष्मण खोकले, सौ. इंताबाई लक्ष्मण राठोड, श्री विठ्ठल भावराव वानोळे</li>
                         <li><strong>सदस्य (प्रभाग ०३):</strong> सौ. कलाबाई नारायण झळके, श्री मारोती माधव हुरदुके, सौ. सुनिता संतोष राठोड</li>
-                        <li><strong>कर्मचारी व स्थानिक कार्यकर्ते:</strong> संदिप लक्ष्मण राठोड (ऑपरेटर), देविदास लिंबाजी ढोले (ग्रा.पं. सेवक), वैजनाथ गणेश राठोड (पा.पु. सेवक), विजय मंगीलाल राठोड (रोजगार सेवक)</li>
-                        <li><strong>वरिष्ठ कार्यालय:</strong> गटविकास अधिकारी, पंचायत समिती किनवट / मुख्य कार्यकारी अधिकारी, जि.प. नांदेड.</li>
+                        <li><strong>कर्मचारी:</strong> संदिप लक्ष्मण राठोड (ऑपरेटर), देविदास लिंबाजी ढोले (ग्रा.पं. सेवक), वैजनाथ गणेश राठोड (पा.पु. सेवक), विजय मंगीलाल राठोड (रोजगार सेवक)</li>
                     </ul>
-
                     <div class="grid-3" style="margin-bottom: 0;">
-                        <div class="official-card">
-                            <img id="previewSarpanchImg" src="sarpanch.jpeg" data-default-src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                            <div class="official-role lang-mr">सरपंच</div>
-                            <div class="official-role lang-en hidden">Sarpanch</div>
-                            <div class="official-name">सौ. जयश्री देविदास झळके</div>
-                            <div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div>
-                        </div>
-
-                        <div class="official-card">
-                            <img id="previewGramsevakImg" src="sachiv.jpeg" data-default-src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                            <div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div>
-                            <div class="official-role lang-en hidden">GP Officer / Gramsevak</div>
-                            <div class="official-name">श्री अनिल बिलोलवार</div>
-                            <div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div>
-                        </div>
-
-                        <div class="official-card">
-                            <img id="previewOperatorImg" src="operator.jpeg" data-default-src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';">
-                            <div class="official-role lang-mr">ऑपरेटर (Operator)</div>
-                            <div class="official-role lang-en hidden">Operator</div>
-                            <div class="official-name">संदिप लक्ष्मण राठोड</div>
-                            <div class="official-save-badge" id="status-operator">मूळ फोटो</div>
-                        </div>
+                        <div class="official-card"><img id="previewSarpanchImg" src="sarpanch.jpeg" data-default-src="sarpanch.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role lang-mr">सरपंच</div><div class="official-role lang-en hidden">Sarpanch</div><div class="official-name">सौ. जयश्री देविदास झळके</div><div class="official-save-badge" id="status-sarpanch">मूळ फोटो</div></div>
+                        <div class="official-card"><img id="previewGramsevakImg" src="sachiv.jpeg" data-default-src="sachiv.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role lang-mr">ग्रामपंचायत अधिकारी / ग्रामसेवक</div><div class="official-role lang-en hidden">GP Officer / Gramsevak</div><div class="official-name">श्री अनिल बिलोलवार</div><div class="official-save-badge" id="status-gramsevak">मूळ फोटो</div></div>
+                        <div class="official-card"><img id="previewOperatorImg" src="operator.jpeg" data-default-src="operator.jpeg" alt="" onerror="this.onerror=null;this.src='grampanchayat.jpeg';"><div class="official-role lang-mr">ऑपरेटर (Operator)</div><div class="official-role lang-en hidden">Operator</div><div class="official-name">संदिप लक्ष्मण राठोड</div><div class="official-save-badge" id="status-operator">मूळ फोटो</div></div>
                     </div>
                 </div>
-
                 <div id="about-emergency" class="subtab-panel">
-                    <h3 class="lang-mr">आपत्कालीन व महत्त्वाचे संपर्क</h3>
-                    <h3 class="lang-en hidden">Emergency & Key Contacts</h3>
                     <ul>
                         <li><strong>पोलीस स्टेशन (किनवट):</strong> ११२ / ०२४६९-२२२०३३</li>
                         <li><strong>रुग्णवाहिका सेवा:</strong> १०८ / १०२</li>
-                        <li><strong>प्राथमिक आरोग्य केंद्र (PHC):</strong> जवळचे आरोग्य केंद्र, ता. किनवट</li>
                         <li><strong>महावितरण (MSEB) तक्रार:</strong> १९१२ / १८००-२३३-३४३५</li>
                         <li><strong>अग्निशमन दल:</strong> १०१</li>
                         <li><strong>आपत्ती व्यवस्थापन कक्ष (नांदेड):</strong> १०७७</li>
@@ -1833,175 +665,102 @@
             </div>
         </section>
 
-        <!-- 3. Key Projects & Initiatives -->
+        <!-- गावाचा व कार्यालयाचा नकाशा (Google Maps) -->
+        <section id="location-map" class="card" style="margin-bottom: 35px;">
+            <h3 class="lang-mr">📍 गावाचा नकाशा (तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३)</h3>
+            <h3 class="lang-en hidden">📍 Village Map (Talhari, Tal. Kinwat, Dist. Nanded - 431803)</h3>
+            <div style="width: 100%; height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+                <iframe
+                    src="https://www.google.com/maps?q=Talhari,+Kinwat,+Nanded,+Maharashtra+431803&output=embed"
+                    width="100%" height="100%" style="border:0;" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" title="ग्रामपंचायत तल्हारी नकाशा">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- संस्कृती, रोजगार, शिक्षण व भागीदार -->
+        <section id="community-hub" class="card" style="margin-bottom: 35px;">
+            <h3 class="lang-mr">🏛️ संस्कृती, रोजगार, शिक्षण व भागीदार</h3>
+            <h3 class="lang-en hidden">🏛️ Culture, Jobs, Education & Partners</h3>
+            <div class="subtab-bar" role="tablist">
+                <button type="button" class="subtab-btn active" onclick="openSubTab('community-hub', 'hub-culture', this)">आमचे गाव व संस्कृती</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('community-hub', 'hub-jobs', this)">रोजगार व टॅलेंट डायरेक्टरी</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('community-hub', 'hub-edu', this)">शिक्षण व युवक कोपरा</button>
+                <button type="button" class="subtab-btn" onclick="openSubTab('community-hub', 'hub-partners', this)">NGO / CSR भागीदार</button>
+            </div>
+            <div id="hub-culture" class="subtab-panel active">
+                <p id="cms-culture">पारंपरिक सण-उत्सव, ग्रामदैवत यात्रा, लोककला व वनसंपदा; जुन्या फोटोंची नोंद व ज्येष्ठांच्या आठवणी संकलनाधीन.</p>
+            </div>
+            <div id="hub-jobs" class="subtab-panel">
+                <p id="cms-jobs">सेवा सहकारी सोसायटी, ०३ शेतकरी गट व स्थानिक कुशल कारागिरांची (सुतार, गवंडी, वायरमन, टेलर) यादी अद्ययावत करणे सुरू.</p>
+            </div>
+            <div id="hub-edu" class="subtab-panel">
+                <p id="cms-edu">जि.प. शाळा, अंगणवाडी, शिष्यवृत्ती व महाडीबीटी मार्गदर्शन, क्रीडा व युवा सहभाग.</p>
+            </div>
+            <div id="hub-partners" class="subtab-panel">
+                <p id="cms-partners">ग्राम विकास विभाग, जि.प. नांदेड व पंचायत समिती किनवट; NGO/CSR नोंदी ग्रामसभा मान्यतेनंतर जोडल्या जातील.</p>
+            </div>
+        </section>
+
         <section id="projects">
             <h2 class="section-title">
                 <span class="lang-mr">३. भाग : विकास कामे</span>
                 <span class="lang-en hidden">3. Part - 04 : Development Works</span>
                 <div class="scroll-controls-group">
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', -346)" title="डावीकडे सरकवा">◀</button>
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', -346)">◀</button>
                     <button type="button" class="scroll-control-btn" id="btn-projects" onclick="toggleAutoScroll('projectsTrack', 'btn-projects')">⏸ थांबवा</button>
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', 346)" title="उजवीकडे सरकवा">▶</button>
-                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('projectsTrack', this.value)" aria-label="स्क्रोल वेग">
+                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('projectsTrack', 346)">▶</button>
+                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('projectsTrack', this.value)">
                         <option value="0.45">वेग: धीमा</option>
                         <option value="1.1" selected>वेग: मध्यम</option>
                         <option value="2.2">वेग: जलद</option>
                     </select>
                 </div>
             </h2>
-
             <div class="auto-scroll-wrapper" id="projectsWrapper">
                 <div class="auto-scroll-track" id="projectsTrack">
-                    <div class="project-scroll-card">
-                        <div class="project-scroll-top">
-                            <span>#०१ • विकास कामे</span>
-                            <span class="badge badge-done">पूर्ण</span>
-                        </div>
-                        <h4>शाळा खोली बांधकाम</h4>
-                        <div class="project-scroll-meta">योजनेचे नाव: डोंगरी विकास कार्यक्रम</div>
-                    </div>
-                    <div class="project-scroll-card">
-                        <div class="project-scroll-top">
-                            <span>#०२ • विकास कामे</span>
-                            <span class="badge badge-done">पूर्ण</span>
-                        </div>
-                        <h4>सी.सी. (CC) रस्ता व नाली बांधकाम</h4>
-                        <div class="project-scroll-meta">योजनेचे नाव: ठक्कर बाप्पा आदिवासी वस्ती</div>
-                    </div>
-                    <div class="project-scroll-card">
-                        <div class="project-scroll-top">
-                            <span>#०३ • विकास कामे</span>
-                            <span class="badge badge-done">पूर्ण</span>
-                        </div>
-                        <h4>सी.सी. (CC) रस्ता बांधकाम</h4>
-                        <div class="project-scroll-meta">योजनेचे नाव: वसंतराव नाईक तांडा वस्ती सुधार</div>
-                    </div>
-                    <div class="project-scroll-card">
-                        <div class="project-scroll-top">
-                            <span>#०४ • विकास कामे</span>
-                            <span class="badge badge-done">पूर्ण</span>
-                        </div>
-                        <h4>सी.सी. (CC) रस्ता व नाली बांधकाम</h4>
-                        <div class="project-scroll-meta">योजनेचे नाव: संत सेवालाल महाराज तांडा समृद्धी योजना</div>
-                    </div>
-                    <div class="project-scroll-card">
-                        <div class="project-scroll-top">
-                            <span>#०५ • विकास कामे</span>
-                            <span class="badge badge-done">पूर्ण</span>
-                        </div>
-                        <h4>सेग्रिगेशन शेड (Segregation Shed) बांधकाम</h4>
-                        <div class="project-scroll-meta">योजनेचे नाव: १५ वा वित्त आयोग</div>
-                    </div>
-                    <div class="project-scroll-card">
-                        <div class="project-scroll-top">
-                            <span>#०६ • विकास कामे</span>
-                            <span class="badge badge-done">पूर्ण</span>
-                        </div>
-                        <h4>सार्वजनिक शौचालय</h4>
-                        <div class="project-scroll-meta">योजनेचे नाव: १५ वा वित्त आयोग</div>
-                    </div>
-                    <div class="project-scroll-card">
-                        <div class="project-scroll-top">
-                            <span>#०७ • विकास कामे</span>
-                            <span class="badge badge-done">पूर्ण</span>
-                        </div>
-                        <h4>तलाठी सज्जा कार्यालय</h4>
-                        <div class="project-scroll-meta">योजनेचे नाव: डी.पी.डी.सी. (DPDC)</div>
-                    </div>
-                    <div class="project-scroll-card">
-                        <div class="project-scroll-top">
-                            <span>#०८ • विकास कामे</span>
-                            <span class="badge badge-done">पूर्ण</span>
-                        </div>
-                        <h4>जि. प. शाळा / अंगणवाडी डिजिटल (Digital) करणे</h4>
-                        <div class="project-scroll-meta">योजनेचे नाव: पेसा (PESA) योजना</div>
-                    </div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०१ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>शाळा खोली बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: डोंगरी विकास कार्यक्रम</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०२ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सी.सी. (CC) रस्ता व नाली बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: ठक्कर बाप्पा आदिवासी वस्ती</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०३ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सी.सी. (CC) रस्ता बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: वसंतराव नाईक तांडा वस्ती सुधार</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०४ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सी.सी. (CC) रस्ता व नाली बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: संत सेवालाल महाराज तांडा समृद्धी योजना</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०५ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सेग्रिगेशन शेड (Segregation Shed) बांधकाम</h4><div class="project-scroll-meta">योजनेचे नाव: १५ वा वित्त आयोग</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०६ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>सार्वजनिक शौचालय</h4><div class="project-scroll-meta">योजनेचे नाव: १५ वा वित्त आयोग</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०७ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>तलाठी सज्जा कार्यालय</h4><div class="project-scroll-meta">योजनेचे नाव: डी.पी.डी.सी. (DPDC)</div></div>
+                    <div class="project-scroll-card"><div class="project-scroll-top"><span>#०८ • विकास कामे</span><span class="badge badge-done">पूर्ण</span></div><h4>जि. प. शाळा / अंगणवाडी डिजिटल (Digital) करणे</h4><div class="project-scroll-meta">योजनेचे नाव: पेसा (PESA) योजना</div></div>
                 </div>
             </div>
-
             <div class="table-responsive" style="margin-bottom: 35px;">
                 <table id="projectsTable">
-                    <thead>
-                        <tr>
-                            <th>अ.क्र.</th>
-                            <th>कामाचे नाव</th>
-                            <th>योजनेचे नाव</th>
-                            <th>कामाची स्थिती</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>अ.क्र.</th><th>कामाचे नाव</th><th>योजनेचे नाव</th><th>कामाची स्थिती</th></tr></thead>
                     <tbody>
-                        <tr>
-                            <td>०१</td>
-                            <td>शाळा खोली बांधकाम</td>
-                            <td>डोंगरी विकास कार्यक्रम</td>
-                            <td><span class="badge badge-done">पूर्ण</span></td>
-                        </tr>
-                        <tr>
-                            <td>०२</td>
-                            <td>सी.सी. (CC) रस्ता व नाली बांधकाम</td>
-                            <td>ठक्कर बाप्पा आदिवासी वस्ती</td>
-                            <td><span class="badge badge-done">पूर्ण</span></td>
-                        </tr>
-                        <tr>
-                            <td>०३</td>
-                            <td>सी.सी. (CC) रस्ता बांधकाम</td>
-                            <td>वसंतराव नाईक तांडा वस्ती सुधार</td>
-                            <td><span class="badge badge-done">पूर्ण</span></td>
-                        </tr>
-                        <tr>
-                            <td>०४</td>
-                            <td>सी.सी. (CC) रस्ता व नाली बांधकाम</td>
-                            <td>संत सेवालाल महाराज तांडा समृद्धी योजना</td>
-                            <td><span class="badge badge-done">पूर्ण</span></td>
-                        </tr>
-                        <tr>
-                            <td>०५</td>
-                            <td>सेग्रिगेशन शेड (Segregation Shed) बांधकाम</td>
-                            <td>१५ वा वित्त आयोग</td>
-                            <td><span class="badge badge-done">पूर्ण</span></td>
-                        </tr>
-                        <tr>
-                            <td>०६</td>
-                            <td>सार्वजनिक शौचालय</td>
-                            <td>१५ वा वित्त आयोग</td>
-                            <td><span class="badge badge-done">पूर्ण</span></td>
-                        </tr>
-                        <tr>
-                            <td>०७</td>
-                            <td>तलाठी सज्जा कार्यालय</td>
-                            <td>डी.पी.डी.सी. (DPDC)</td>
-                            <td><span class="badge badge-done">पूर्ण</span></td>
-                        </tr>
-                        <tr>
-                            <td>०८</td>
-                            <td>जि. प. शाळा / अंगणवाडी डिजिटल (Digital) करणे</td>
-                            <td>पेसा (PESA) योजना</td>
-                            <td><span class="badge badge-done">पूर्ण</span></td>
-                        </tr>
+                        <tr><td>०१</td><td>शाळा खोली बांधकाम</td><td>डोंगरी विकास कार्यक्रम</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०२</td><td>सी.सी. (CC) रस्ता व नाली बांधकाम</td><td>ठक्कर बाप्पा आदिवासी वस्ती</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०३</td><td>सी.सी. (CC) रस्ता बांधकाम</td><td>वसंतराव नाईक तांडा वस्ती सुधार</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०४</td><td>सी.सी. (CC) रस्ता व नाली बांधकाम</td><td>संत सेवालाल महाराज तांडा समृद्धी योजना</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०५</td><td>सेग्रिगेशन शेड (Segregation Shed) बांधकाम</td><td>१५ वा वित्त आयोग</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०६</td><td>सार्वजनिक शौचालय</td><td>१५ वा वित्त आयोग</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०७</td><td>तलाठी सज्जा कार्यालय</td><td>डी.पी.डी.सी. (DPDC)</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
+                        <tr><td>०८</td><td>जि. प. शाळा / अंगणवाडी डिजिटल (Digital) करणे</td><td>पेसा (PESA) योजना</td><td><span class="badge badge-done">पूर्ण</span></td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- Schemes & Notices (with Sub-tabs) -->
         <div class="grid-2">
             <section id="schemes" class="card">
                 <h3 class="lang-mr">४. शासकीय योजना व लाभार्थी माहिती</h3>
                 <h3 class="lang-en hidden">4. Government Schemes & Beneficiaries</h3>
-
                 <div class="subtab-bar" role="tablist">
                     <button type="button" class="subtab-btn active" onclick="openSubTab('schemes', 'schemes-housing', this)">घरकुल योजना</button>
                     <button type="button" class="subtab-btn" onclick="openSubTab('schemes', 'schemes-welfare', this)">इतर कल्याणकारी योजना</button>
                 </div>
-
                 <div id="schemes-housing" class="subtab-panel active">
                     <ul>
-                        <li>
-                            <strong>प्रधानमंत्री आवास योजना (PMAY) घरकुल योजना:</strong> ३६८ लाभार्थी.
+                        <li><strong>प्रधानमंत्री आवास योजना (PMAY) घरकुल योजना:</strong> ३६८ लाभार्थी.
                             <div class="scheme-links-row">
-                                <a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx" target="_blank" rel="noopener noreferrer" class="scheme-action-link" style="background-color: #c2410c;">🌐 अधिकृत संकेतस्थळ (PMAY-G Login)</a>
-                                <a href="https://pmayg.dord.gov.in/netiay/advancesearch.aspx" target="_blank" rel="noopener noreferrer" class="scheme-action-link" style="background-color: #1e3a8a;">🔍 लाभार्थी यादी / नाव शोधा (PMAY-G Search)</a>
-                                <a href="https://report.pmayg.dord.gov.in/netiay/PhysicalProgressReport/PhysicalProgresReport_SPPMAYG.aspx" target="_blank" rel="noopener noreferrer" class="scheme-action-link" style="background-color: #0f766e;">📊 भौतिक प्रगती अहवाल (Physical Progress Report)</a>
+                                <a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx" target="_blank" class="scheme-action-link" style="background-color: #c2410c;">🌐 PMAY-G Login</a>
+                                <a href="https://pmayg.dord.gov.in/netiay/advancesearch.aspx" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🔍 लाभार्थी यादी</a>
+                                <a href="https://report.pmayg.dord.gov.in/netiay/PhysicalProgressReport/PhysicalProgresReport_SPPMAYG.aspx" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">📊 भौतिक प्रगती</a>
                             </div>
                         </li>
                         <li><strong>रमाई आवास योजना:</strong> ०८ लाभार्थी.</li>
@@ -2009,18 +768,11 @@
                         <li><strong>मोदी आवास योजना:</strong> २२ लाभार्थी.</li>
                     </ul>
                 </div>
-
                 <div id="schemes-welfare" class="subtab-panel">
                     <ul>
-                        <li>
-                            <strong>मनरेगा (MREGS):</strong> ४० लाभार्थी / कामे.
-                            <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a>
-                        </li>
+                        <li><strong>मनरेगा (MREGS):</strong> ४० लाभार्थी / कामे. <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank">[अधिकृत संकेतस्थळ]</a></li>
                         <li><strong>उज्ज्वला योजना:</strong> ३२५ लाभार्थी.</li>
-                        <li>
-                            <strong>लाडकी बहीण योजना:</strong> ६०० लाभार्थी.
-                            <a href="https://sjsa.maharashtra.gov.in/" target="_blank">[सामाजिक न्याय विभाग]</a>
-                        </li>
+                        <li><strong>लाडकी बहीण योजना:</strong> ६०० लाभार्थी. <a href="https://sjsa.maharashtra.gov.in/" target="_blank">[सामाजिक न्याय विभाग]</a></li>
                     </ul>
                 </div>
             </section>
@@ -2028,19 +780,16 @@
             <section id="notices" class="card">
                 <h3 class="lang-mr">५. ग्रामसभा सूचना व डाउनलोड विभाग</h3>
                 <h3 class="lang-en hidden">5. Gram Sabha Notices & Downloads</h3>
-
                 <div class="subtab-bar" role="tablist">
                     <button type="button" class="subtab-btn active" onclick="openSubTab('notices', 'notices-alerts', this)">ग्रामसभा व कर सूचना</button>
                     <button type="button" class="subtab-btn" onclick="openSubTab('notices', 'notices-downloads', this)">अर्ज नमुने व डाउनलोड</button>
                 </div>
-
                 <div id="notices-alerts" class="subtab-panel active">
                     <ul>
                         <li>📌 <strong>ग्रामसभा सूचना:</strong> <a href="https://meetingonline.gov.in/" target="_blank">मासिक व विशेष ग्रामसभा नोटीस आणि इतिवृत्त नोंदी (Meeting Online)</a></li>
                         <li>📌 <strong>कर भरणा आवाहन:</strong> घरपट्टी व पाणीपट्टी भरणा मोहीम.</li>
                     </ul>
                 </div>
-
                 <div id="notices-downloads" class="subtab-panel">
                     <ul>
                         <li>📄 <a href="birthdeathform.pdf" target="_blank" download="birth-death-form.pdf">जन्म / मृत्यू नोंदणी अर्ज नमुना (PDF)</a></li>
@@ -2049,68 +798,45 @@
                         <li>📄 <a href="bpl.pdf" target="_blank" download="bpl-certificate-form.pdf">दारिद्र्यरेषेखालील (BPL) दाखला अर्ज नमुना (PDF)</a></li>
                         <li>📄 <a href="noc.pdf" target="_blank" download="residence-noc-form.pdf">रहिवासी व ना-हरकत प्रमाणपत्र (NOC) अर्ज नमुना (PDF)</a></li>
                         <li>📄 <a href="rti.pdf" target="_blank" download="rti-form.pdf">माहितीचा अधिकार (RTI) अर्ज नमुना (PDF)</a></li>
-                        <li>📄 <a href="#rti-4-1-b" class="rti-trigger">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता (क्लिक करून पहा)</a></li>
+                        <li>📄 <a href="#rti-4-1-b" class="rti-trigger">माहितीचा अधिकार कलम ४(१)(ख) — १ ते १७ मुद्दे तक्ता</a></li>
                     </ul>
                 </div>
             </section>
         </div>
 
-        <!-- Infrastructure & Budget Transparency (with Sub-tabs) -->
         <div class="grid-2">
             <section id="infrastructure" class="card">
                 <h3 class="lang-mr">६. ग्राम पायाभूत सुविधा व महत्त्व</h3>
                 <h3 class="lang-en hidden">6. Village Infrastructure & Significance</h3>
-
                 <div class="subtab-bar" role="tablist">
                     <button type="button" class="subtab-btn active" onclick="openSubTab('infrastructure', 'infra-overview', this)">गावाचे महत्त्व व संस्था</button>
                     <button type="button" class="subtab-btn" onclick="openSubTab('infrastructure', 'infra-facilities', this)">सिंचन, शिक्षण व आरोग्य</button>
                 </div>
-
                 <div id="infra-overview" class="subtab-panel active">
-                    <ul>
-                        <li><strong>गावाचे महत्त्व:</strong> तल्हारी हे नैसर्गिक साधनसंपत्तीने समृद्ध ग्रामीण गाव असून शेती, वनसंपदा, पारंपरिक संस्कृती व सामाजिक एकोपा ही प्रमुख वैशिष्ट्ये आहेत. सर्वांगीण विकासासाठी शिक्षण, आरोग्य, पाणीपुरवठा, रस्ते व कृषी विकासाला प्राधान्य दिले जाते.</li>
-                        <li><strong>सहकारी संस्था व शेतकरी गट:</strong> सेवा सहकारी सोसायटी व ०३ शेतकरी गट.</li>
-                    </ul>
+                    <ul><li><strong>गावाचे महत्त्व:</strong> तल्हारी हे नैसर्गिक साधनसंपत्तीने समृद्ध ग्रामीण गाव असून शेती, वनसंपदा व सामाजिक एकोपा ही प्रमुख वैशिष्ट्ये आहेत.</li><li><strong>सहकारी संस्था:</strong> सेवा सहकारी सोसायटी व ०३ शेतकरी गट.</li></ul>
                 </div>
-
                 <div id="infra-facilities" class="subtab-panel">
-                    <ul>
-                        <li><strong>सिंचन सुविधा:</strong> विहीर, बोअरवेल व तलाव.</li>
-                        <li><strong>शिक्षण व आरोग्य:</strong> जि.प. शाळा, अंगणवाडी व आरोग्य सुविधा.</li>
-                    </ul>
+                    <ul><li><strong>सिंचन सुविधा:</strong> विहीर, बोअरवेल व तलाव.</li><li><strong>शिक्षण व आरोग्य:</strong> जि.प. शाळा, अंगणवाडी व आरोग्य सुविधा.</li></ul>
                 </div>
             </section>
 
             <section id="finance" class="card">
                 <h3 class="lang-mr">७. अर्थसंकल्प व आर्थिक पारदर्शकता</h3>
                 <h3 class="lang-en hidden">7. Finance & Budget Transparency</h3>
-
                 <div class="subtab-bar" role="tablist">
                     <button type="button" class="subtab-btn active" onclick="openSubTab('finance', 'finance-sources', this)">निधीचे स्त्रोत</button>
                     <button type="button" class="subtab-btn" onclick="openSubTab('finance', 'finance-allocation', this)">खर्चाचे विभाजन</button>
                 </div>
-
                 <div id="finance-sources" class="subtab-panel active">
-                    <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>निधी व आर्थिक नियोजन:</strong></p>
-                    <ul>
-                        <li><strong>उत्पन्नाचे व निधीचे स्त्रोत:</strong> १५ वा वित्त आयोग, DPDC, PESA, ठक्कर बाप्पा आदिवासी विकास कार्यक्रम, समृद्ध योजना व कर वसुली.</li>
-                    </ul>
+                    <ul><li><strong>उत्पन्नाचे व निधीचे स्त्रोत:</strong> १५ वा वित्त आयोग, DPDC, PESA, ठक्कर बाप्पा आदिवासी विकास कार्यक्रम, समृद्ध योजना व कर वसुली.</li></ul>
                     <a href="https://egramswaraj.gov.in/" target="_blank" class="btn" style="margin-top: 10px; font-size: 0.85rem;">eGramSwaraj वर लेखा तपशील पहा</a>
                 </div>
-
                 <div id="finance-allocation" class="subtab-panel">
-                    <ul>
-                        <li><strong>खर्चाचे विभाजन:</strong></li>
-                        <li>• पाणीपुरवठा व स्वच्छता व्यवस्थापन: ३०%</li>
-                        <li>• रस्ते, गटारे व पायाभूत सुविधा: ४०%</li>
-                        <li>• शिक्षण, आरोग्य व महिला-बालकल्याण: १५%</li>
-                        <li>• दिवाबत्ती व कार्यालयीन प्रशासन: १५%</li>
-                    </ul>
+                    <ul><li>• पाणीपुरवठा व स्वच्छता व्यवस्थापन: ३०%</li><li>• रस्ते, गटारे व पायाभूत सुविधा: ४०%</li><li>• शिक्षण, आरोग्य व महिला-बालकल्याण: १५%</li><li>• दिवाबत्ती व कार्यालयीन प्रशासन: १५%</li></ul>
                 </div>
             </section>
         </div>
 
-        <!-- RTI Section 4(1)(b) - 17 Points -->
         <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
             <details id="rtiDetails" class="rti-dropdown">
                 <summary class="rti-summary" onclick="updateRtiToggleLabel()">
@@ -2122,183 +848,37 @@
                     </div>
                     <span class="rti-toggle-pill" id="rtiTogglePill">▼ पहा / Open</span>
                 </summary>
-
                 <div class="rti-dropdown-body">
                     <div class="rti-meta-bar">
-                        <div class="lang-mr">
-                            <strong>ग्रामपंचायत कार्यालय:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ &nbsp;|&nbsp;
-                            <strong>ई-मेल:</strong> tallasigp@gmail.com
-                        </div>
-                        <div class="lang-en hidden">
-                            <strong>Gram Panchayat Office:</strong> Talhari, Tal. Kinwat, Dist. Nanded - 431803 &nbsp;|&nbsp;
-                            <strong>Email:</strong> tallasigp@gmail.com
-                        </div>
+                        <div><strong>ग्रामपंचायत कार्यालय:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ &nbsp;|&nbsp; <strong>ई-मेल:</strong> tallasigp@gmail.com</div>
                     </div>
-
                     <div class="table-responsive">
                         <table id="rtiTable">
-                            <thead>
-                                <tr>
-                                    <th style="width: 75px;">
-                                        <span class="lang-mr">अ.क्र.</span>
-                                        <span class="lang-en hidden">Sr. No.</span>
-                                    </th>
-                                    <th style="width: 28%;">
-                                        <span class="lang-mr">कलम ४(१)(ख) अंतर्गत विषय</span>
-                                        <span class="lang-en hidden">Section 4(1)(b) Subject</span>
-                                    </th>
-                                    <th>
-                                        <span class="lang-mr">ग्रामपंचायत तल्हारी चा तपशील</span>
-                                        <span class="lang-en hidden">Gram Panchayat Talhari Details</span>
-                                    </th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th style="width: 75px;">अ.क्र.</th><th style="width: 28%;">विषय</th><th>ग्रामपंचायत तल्हारी चा तपशील</th></tr></thead>
                             <tbody>
-                                <tr>
-                                    <td><strong>१ / 1</strong></td>
-                                    <td><strong class="lang-mr">संस्थेचा तपशील, कार्ये व कर्तव्ये</strong><strong class="lang-en hidden">Particulars of Organisation, Functions & Duties</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- <strong>संस्थेचे नाव:</strong> ग्रामपंचायत कार्यालय तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ (जनगणना कोड ५४४३६४; समावेश: तल्हारी व झळकवाडी).<br>- <strong>स्थापना व कायदा:</strong> महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ अंतर्गत स्थापित स्थानिक स्वराज्य संस्था.<br>- <strong>मुख्य कार्ये:</strong> गावाचा सर्वांगीण विकास, पाणीपुरवठा, स्वच्छता व दिवाबत्ती व्यवस्था, जन्म-मृत्यू व विवाह नोंदणी, मालमत्ता कर आकारणी व वसुली, तसेच केंद्र व राज्य शासनाच्या विविध विकास योजनांची अंमलबजावणी करणे.</div>
-                                        <div class="lang-en hidden">- <strong>Organisation Name:</strong> Gram Panchayat Office Talhari, Tal. Kinwat, Dist. Nanded - 431803 (Census Code 544364; includes Talhari and Jhalkawadi).<br>- <strong>Establishment & Act:</strong> Local self-government body established under the Maharashtra Village Panchayats Act, 1959.<br>- <strong>Key Functions:</strong> Overall development, water supply, sanitation and street lighting, birth, death and marriage registration, property tax assessment and collection, and implementation of welfare schemes.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>२ / 2</strong></td>
-                                    <td><strong class="lang-mr">अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये</strong><strong class="lang-en hidden">Powers & Duties of Officers and Employees</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- <strong>सरपंच व उपसरपंच:</strong> ग्रामपंचायतीचे प्रशासकीय, धोरणात्मक व सभेचे अधिकार व जबाबदाऱ्या.<br>- <strong>ग्रामपंचायत अधिकारी / ग्रामसेवक:</strong> कार्यालयाचे प्रशासकीय प्रमुख, सर्व अभिलेख व दप्तरे अद्ययावत ठेवणे, ठरावांची अंमलबजावणी करणे, आर्थिक व्यवहार व लेखापरीक्षण सांभाळणे.<br>- <strong>ऑपरेटर, साथी सेवक, रोजगार सेवक व इतर कर्मचारी:</strong> संगणकीय नोंदी, ऑनलाइन पोर्टल कामकाज व नेमून दिलेली दैनंदिन कार्यालयीन व क्षेत्रीय कामे पार पाडणे.</div>
-                                        <div class="lang-en hidden">- <strong>Sarpanch & Up-Sarpanch:</strong> Administrative, policy, and meeting powers and responsibilities of the Gram Panchayat.<br>- <strong>Gram Panchayat Officer / Gramsevak:</strong> Administrative head of the office, maintaining records and registers, executing resolutions, managing financial transactions and audit.<br>- <strong>Operator, Saathi Sevak, Rojgar Sevak & Other Staff:</strong> Digital records, online portal work, and assigned daily office and field duties.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>३ / 3</strong></td>
-                                    <td><strong class="lang-mr">निर्णय प्रक्रियेत अनुसरण्यात येणारी कार्यपद्धती</strong><strong class="lang-en hidden">Procedure Followed in Decision-Making Process</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- गावातील विकासकामे व धोरणात्मक निर्णय <strong>ग्रामसभा</strong> आणि विहित कार्यपद्धतीनुसार घेतले जातात.<br>- प्राप्त अर्जांची छाननी ग्रामपंचायत अधिकाऱ्यांमार्फत होऊन सरपंच, सदस्य व वरिष्ठ स्तरावरील मान्यतेनुसार कार्यवाही होते.</div>
-                                        <div class="lang-en hidden">- Village development works and policy decisions are taken through the <strong>Gram Sabha</strong> and prescribed procedures.<br>- Applications are scrutinized by Gram Panchayat officials and processed with approval from leadership and higher authorities.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>४ / 4</strong></td>
-                                    <td><strong class="lang-mr">कार्ये पार पाडण्यासाठी निश्चित केलेली मानके</strong><strong class="lang-en hidden">Norms Set for Discharge of Functions</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- जन्म / मृत्यू / विवाह दाखला: ३ ते ७ कार्यदिवस<br>- नमुना नं. ८ उतारा / थकबाकी नसल्याचा दाखला: ३ ते ७ कार्यदिवस<br>- बांधकाम परवाना / NOC: १५ ते ३० कार्यदिवस<br>- तक्रार निवारण: ७ ते १५ दिवस</div>
-                                        <div class="lang-en hidden">- Birth / Death / Marriage Certificate: 3 to 7 working days<br>- Namuna No. 8 Extract / No-Dues: 3 to 7 working days<br>- Building Permission / NOC: 15 to 30 working days<br>- Grievance Redressal: 7 to 15 days</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>५ / 5</strong></td>
-                                    <td><strong class="lang-mr">नियम, विनियम, सूचना व अभिलेख</strong><strong class="lang-en hidden">Rules, Regulations, Instructions & Records</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९, लेखासंहिता २०११, लोकसेवा हक्क अधिनियम २०१५, माहिती अधिकार अधिनियम २००५ व शासन निर्णय (GR).</div>
-                                        <div class="lang-en hidden">- Maharashtra Village Panchayats Act 1959, Accounting Code 2011, RTS Act 2015, RTI Act 2005, and Government Resolutions.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>६ / 6</strong></td>
-                                    <td><strong class="lang-mr">दस्तऐवजांच्या प्रवर्गांचे विवरण</strong><strong class="lang-en hidden">Statement of Categories of Documents</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- ग्रामसभा व सभा इतिवृत्त रजिस्टर, मालमत्ता कर रजिस्टर (नमुना नं. ८ व ९), जन्म-मृत्यू-विवाह नोंदवही, रोकड वही (Cash Book), लेजर व मोजमाप पुस्तिका (M.B.).</div>
-                                        <div class="lang-en hidden">- Gram Sabha proceedings register, Property tax registers (Namuna No. 8 & 9), Birth/death/marriage registers, Cash Book, ledger, and Measurement Book.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>७ / 7</strong></td>
-                                    <td><strong class="lang-mr">धोरण तयार करताना जनतेचा सहभाग</strong><strong class="lang-en hidden">Arrangements for Consultation with Public</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- वार्षिक विकास आराखडा (GPDP) व लाभार्थी निवड ग्रामसभेच्या मान्यतेने व ग्रामस्थांच्या सहभागातून केली जाते.</div>
-                                        <div class="lang-en hidden">- GPDP and beneficiary selection are carried out with Gram Sabha approval and citizen participation.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>८ / 8</strong></td>
-                                    <td><strong class="lang-mr">मंडळे, परिषदा व समित्यांची माहिती</strong><strong class="lang-en hidden">Boards, Councils & Committees</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- पाणीपुरवठा व स्वच्छता समिती, शालेय व्यवस्थापन व आरोग्य/पोषण समिती, तंटामुक्त गाव समिती व जैवविविधता समिती.</div>
-                                        <div class="lang-en hidden">- Water Supply & Sanitation Committee, School & Health/Nutrition Committee, Tanta Mukta Gaon & Biodiversity Committee.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>९ / 9</strong></td>
-                                    <td><strong class="lang-mr">अधिकारी व कर्मचाऱ्यांची निर्देशिका</strong><strong class="lang-en hidden">Directory of Officers and Employees</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- सरपंच: सौ. जयश्री देविदास झळके (९०२२७२९९८१)<br>- उपसरपंच: श्री कैलास भावराव ढोले (प्रभाग ०१)<br>- ग्रामपंचायत अधिकारी / ग्रामसेवक: श्री अनिल बिलोलवार (९४२३१७८४४२)<br>- ई-मेल: tallasigp@gmail.com</div>
-                                        <div class="lang-en hidden">- Sarpanch: Sau. Jayshree Devidas Jhalke (9022729981)<br>- Up-Sarpanch: Shri Kailas Bhavrao Dhole (Ward 01)<br>- Gram Panchayat Officer / Gramsevak: Shri Anil Bilolwar (9423178442)<br>- Email: tallasigp@gmail.com</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>१० / 10</strong></td>
-                                    <td><strong class="lang-mr">अधिकारी व कर्मचाऱ्यांचे मासिक वेतन</strong><strong class="lang-en hidden">Monthly Remuneration of Officers and Employees</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- जि.प. नांदेड वेतनश्रेणी, शासन तरतुदी आणि करार / किमान वेतन कायद्यानुसार नियमानुसार वेतन.</div>
-                                        <div class="lang-en hidden">- As per ZP Nanded pay scales, government rules, and contract / Minimum Wages norms.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>११ / 11</strong></td>
-                                    <td><strong class="lang-mr">अर्थसंकल्पीय तरतूद (Budget)</strong><strong class="lang-en hidden">Budget Allocation</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- स्वनिधी, १५ वा वित्त आयोग, DPDC, PESA व इतर अनुदानाचा तपशील सूचना फलकावर व eGramSwaraj वर उपलब्ध.</div>
-                                        <div class="lang-en hidden">- Own fund, 15th Finance Commission, DPDC, PESA, and other grants displayed on GP notice board and eGramSwaraj.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>१२ / 12</strong></td>
-                                    <td><strong class="lang-mr">अर्थसहाय्य (Subsidy) कार्यक्रमांची अंमलबजावणी</strong><strong class="lang-en hidden">Manner of Execution of Subsidy Programmes</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- PMAY (३६८), रमाई (०८), शबरी (३२) व मोदी आवास (२२) घरकुल, मनरेगा (४०), उज्ज्वला (३२५) व लाडकी बहीण (६००) योजनांचे लाभ पात्रता निकषांनुसार दिले जातात.</div>
-                                        <div class="lang-en hidden">- PMAY (368), Ramai (08), Shabari (32) & Modi housing (22), MREGS (40), Ujjwala (325), and Ladki Bahin (600) benefits are provided per eligibility norms.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>१३ / 13</strong></td>
-                                    <td><strong class="lang-mr">सवलती, परवाने व प्राधिकारपत्रे</strong><strong class="lang-en hidden">Concessions, Permits or Authorisations</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- बांधकाम परवाने, व्यवसाय NOC व नळ जोडणी परवान्यांची नोंद स्वतंत्र रजिस्टरमध्ये ठेवली जाते.</div>
-                                        <div class="lang-en hidden">- Building permissions, business NOCs, and water connection permits are maintained in dedicated registers.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>१४ / 14</strong></td>
-                                    <td><strong class="lang-mr">इलेक्ट्रॉनिक स्वरूपात उपलब्ध माहिती</strong><strong class="lang-en hidden">Information Available in Electronic Form</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- अधिकृत वेबसाइट, ई-मेल (tallasigp@gmail.com), eGramSwaraj, आपले सरकार, CRS व स्वच्छ भारत मिशन पोर्टल.</div>
-                                        <div class="lang-en hidden">- Official website, email (tallasigp@gmail.com), eGramSwaraj, Aaple Sarkar, CRS, and Swachh Bharat Mission portal.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>१५ / 15</strong></td>
-                                    <td><strong class="lang-mr">माहिती मिळवण्यासाठी नागरिकांना सुविधा</strong><strong class="lang-en hidden">Facilities Available to Citizens for Information</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- कार्यालयीन वेळेत (सकाळी ९:४५ ते सायं. ५:४५) सूचना फलक व विहित शुल्कात अभिलेख पाहणी सुविधा.</div>
-                                        <div class="lang-en hidden">- Notice board and record inspection on payment of prescribed fees during working hours (9:45 AM–5:45 PM).</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>१६ / 16</strong></td>
-                                    <td><strong class="lang-mr">जनमाहिती अधिकाऱ्यांची नावे व तपशील</strong><strong class="lang-en hidden">Names & Particulars of PIOs</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- जनमाहिती अधिकारी (PIO): श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी / ग्रामसेवक), ग्रा.पं. तल्हारी, ता. किनवट, जि. नांदेड.<br>- प्रथम अपिलीय अधिकारी: गटविकास अधिकारी / विस्तार अधिकारी (पंचायत), पंचायत समिती किनवट.</div>
-                                        <div class="lang-en hidden">- PIO: Shri Anil Bilolwar (Gram Panchayat Officer / Gramsevak), GP Talhari, Tal. Kinwat, Dist. Nanded.<br>- First Appellate Authority: Block Development Officer / Extension Officer (Panchayat), Panchayat Samiti Kinwat.</div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>१७ / 17</strong></td>
-                                    <td><strong class="lang-mr">विहित केलेली इतर माहिती</strong><strong class="lang-en hidden">Other Prescribed Information</strong></td>
-                                    <td>
-                                        <div class="lang-mr">- वार्षिक प्रशासनिक अहवाल, लेखापरीक्षण अहवाल, ग्रामसभा इतिवृत्त व शासनाने विहित केलेली इतर माहिती.</div>
-                                        <div class="lang-en hidden">- Annual administrative report, audit report, Gram Sabha proceedings, and other notified disclosures.</div>
-                                    </td>
-                                </tr>
+                                <tr><td><strong>१</strong></td><td><strong>संस्थेचा तपशील, कार्ये व कर्तव्ये</strong></td><td>ग्रामपंचायत कार्यालय तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ (जनगणना कोड ५४४३६४; समावेश: तल्हारी व झळकवाडी).</td></tr>
+                                <tr><td><strong>२</strong></td><td><strong>अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये</strong></td><td>सरपंच, उपसरपंच, ग्रामपंचायत अधिकारी/ग्रामसेवक व कर्मचारी यांचे विहित कर्तव्ये.</td></tr>
+                                <tr><td><strong>३</strong></td><td><strong>निर्णय प्रक्रिया</strong></td><td>ग्रामसभा आणि विहित कार्यपद्धतीनुसार निर्णय घेतले जातात.</td></tr>
+                                <tr><td><strong>४</strong></td><td><strong>निश्चित केलेली मानके</strong></td><td>जन्म/मृत्यू/विवाह/नमुना ८: ३ ते ७ कार्यदिवस; बांधकाम परवाना/NOC: १५ ते ३० कार्यदिवस; तक्रार निवारण: ७ ते १५ दिवस.</td></tr>
+                                <tr><td><strong>५</strong></td><td><strong>नियम व विनियम</strong></td><td>महाराष्ट्र ग्रामपंचायत अधिनियम १९५९, लेखासंहिता २०११, RTS २०१५, RTI २००५ व शासन निर्णय.</td></tr>
+                                <tr><td><strong>६</strong></td><td><strong>दस्तऐवजांचे प्रवर्ग</strong></td><td>इतिवृत्त रजिस्टर, नमुना नं. ८ व ९, जन्म-मृत्यू नोंदवही, रोकड वही व M.B.</td></tr>
+                                <tr><td><strong>७</strong></td><td><strong>जनतेचा सहभाग</strong></td><td>GPDP व लाभार्थी निवड ग्रामसभेच्या मान्यतेने केली जाते.</td></tr>
+                                <tr><td><strong>८</strong></td><td><strong>समित्यांची माहिती</strong></td><td>पाणीपुरवठा व स्वच्छता, शालेय व्यवस्थापन व आरोग्य/पोषण, तंटामुक्त गाव व जैवविविधता समिती.</td></tr>
+                                <tr><td><strong>९</strong></td><td><strong>अधिकारी निर्देशिका</strong></td><td>सरपंच: सौ. जयश्री देविदास झळके (९०२२७२९९८१) | ग्रामसेवक: श्री अनिल बिलोलवार (९४२३१७८४४२).</td></tr>
+                                <tr><td><strong>१०</strong></td><td><strong>मासिक वेतन</strong></td><td>जि.प. नांदेड वेतनश्रेणी व शासन नियमानुसार.</td></tr>
+                                <tr><td><strong>११</strong></td><td><strong>अर्थसंकल्पीय तरतूद</strong></td><td>स्वनिधी, १५ वा वित्त आयोग, DPDC, PESA व इतर अनुदानाचा तपशील eGramSwaraj वर उपलब्ध.</td></tr>
+                                <tr><td><strong>१२</strong></td><td><strong>अर्थसहाय्य कार्यक्रम</strong></td><td>PMAY (३६८), रमाई (०८), शबरी (३२), मोदी आवास (२२), मनरेगा (४०), उज्ज्वला (३२५) व लाडकी बहीण (६००).</td></tr>
+                                <tr><td><strong>१३</strong></td><td><strong>परवाने व सवलती</strong></td><td>बांधकाम परवाने, व्यवसाय NOC व नळ जोडणी परवान्यांची स्वतंत्र नोंदवही.</td></tr>
+                                <tr><td><strong>१४</strong></td><td><strong>इलेक्ट्रॉनिक माहिती</strong></td><td>अधिकृत वेबसाइट, tallasigp@gmail.com, eGramSwaraj, आपले सरकार व CRS.</td></tr>
+                                <tr><td><strong>१५</strong></td><td><strong>नागरिकांसाठी सुविधा</strong></td><td>कार्यालयीन वेळेत (सकाळी ९:४५ ते सायं. ५:४५) सूचना फलक व अभिलेख पाहणी.</td></tr>
+                                <tr><td><strong>१६</strong></td><td><strong>जनमाहिती अधिकारी (PIO)</strong></td><td>श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी / ग्रामसेवक) | प्रथम अपिलीय अधिकारी: गटविकास अधिकारी, प.स. किनवट.</td></tr>
+                                <tr><td><strong>१७</strong></td><td><strong>इतर विहित माहिती</strong></td><td>वार्षिक प्रशासनिक व लेखापरीक्षण अहवाल.</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </details>
-        </section>
-
-        <!-- Citizen Services & Online Payment (with Sub-tabs & Detailed Inline Online Certificate Forms) -->
-        <section id="services" class="card" style="margin-bottom: 35px;">
+        </section><section id="services" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">८. नागरिक सेवा, दाखले आणि ऑनलाइन कर भरणा</h3>
             <h3 class="lang-en hidden">8. Citizen Services, Certificates & Tax Payment</h3>
 
@@ -2314,7 +894,6 @@
                         <p style="font-size: 0.9rem; margin-top: 6px; margin-bottom: 12px;">प्रत्येक दाखल्यासाठी आवश्यक माहिती व कागदपत्रांच्या तपशीलासहित अर्ज फॉर्म दिलेला आहे. नमुना PDF डाउनलोड करा किंवा संबंधित दाखल्यासमोर <strong>"ऑनलाइन अर्ज करा"</strong> वर क्लिक करा:</p>
 
                         <ul class="cert-list">
-                            <!-- 1. Birth & Death Certificate -->
                             <li class="cert-item">
                                 <div class="cert-item-header">
                                     <span class="cert-title">१. जन्म व मृत्यू दाखला</span>
@@ -2329,7 +908,7 @@
                                         <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-birthdeath')">✕ बंद करा</button>
                                     </div>
                                     <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
-                                        <strong>आवश्यक माहिती व कागदपत्रे:</strong> अर्जदाराचे ओळखपत्र (आधार/मतदान कार्ड), जन्म/मृत्यू दिनांक व ठिकाण, आई-वडिलांचे/नातेवाईकांचे नाव व रुग्णालय/वैद्यकीय पुरावा तपशील.
+                                        <strong>आवश्यक माहिती व कागदपत्रे:</strong> अर्जदाराचे ओळखपत्र, जन्म/मृत्यू दिनांक व ठिकाण, आई-वडिलांचे/नातेवाईकांचे नाव व रुग्णालय/वैद्यकीय पुरावा तपशील.
                                     </p>
                                     <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'जन्म / मृत्यू दाखला')">
                                         <input type="hidden" name="certificate_type" value="जन्म / मृत्यू दाखला">
@@ -2354,8 +933,8 @@
                                                 <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
                                             </div>
                                             <div class="form-group">
-                                                <label>अर्जदाराचे ओळखपत्र (आधार / मतदान क्र.) *</label>
-                                                <input type="text" name="applicant_id_proof" required placeholder="उदा. आधार शेवटचे ४ अंक / मतदान क्र.">
+                                                <label>अर्जदाराचे ओळखपत्र क्रमांक *</label>
+                                                <input type="text" name="applicant_id_proof" required placeholder="उदा. मतदान कार्ड / शासकीय ओळख क्र.">
                                             </div>
                                             <div class="form-group">
                                                 <label>संबंधित व्यक्तीचे पूर्ण नाव *</label>
@@ -2375,7 +954,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label>जोडलेले पुरावे / कागदपत्रांचा तपशील (उदा. रुग्णालय दाखला, ओळखपत्र)</label>
+                                            <label>जोडलेले पुरावे / कागदपत्रांचा तपशील</label>
                                             <input type="text" name="attached_docs_info" placeholder="कोणते पुरावे सोबत देत आहात / कार्यालयात सादर करणार आहात ते लिहा">
                                         </div>
                                         <div class="form-group">
@@ -2392,7 +971,6 @@
                                 </div>
                             </li>
 
-                            <!-- 2. Marriage Registration Certificate -->
                             <li class="cert-item">
                                 <div class="cert-item-header">
                                     <span class="cert-title">२. विवाह नोंदणी प्रमाणपत्र</span>
@@ -2407,7 +985,7 @@
                                         <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-marriage')">✕ बंद करा</button>
                                     </div>
                                     <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
-                                        <strong>विवाह प्रमाणपत्रासाठी आवश्यक तपशील:</strong> वर व वधूचे पूर्ण नाव, जन्मतारीख/वय, विवाह दिनांक व ठिकाण, वर-वधू व साक्षीदारांचे ओळखपत्र क्रमांक आणि विवाह पुरावा (लग्नपत्रिका/फोटो/साक्षीदार) तपशील.
+                                        <strong>विवाह प्रमाणपत्रासाठी आवश्यक तपशील:</strong> वर व वधूचे पूर्ण नाव, विवाह दिनांक व ठिकाण, ओळखपत्र क्रमांक आणि साक्षीदारांची माहिती.
                                     </p>
                                     <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'विवाह नोंदणी प्रमाणपत्र')">
                                         <input type="hidden" name="certificate_type" value="विवाह नोंदणी प्रमाणपत्र">
@@ -2425,7 +1003,7 @@
                                                 <input type="text" name="wife_name" required placeholder="पत्नीचे पूर्ण नाव">
                                             </div>
                                             <div class="form-group">
-                                                <label>वर-वधू ओळखपत्र क्र. (आधार/मतदान/पॅन) *</label>
+                                                <label>वर-वधू ओळखपत्र तपशील *</label>
                                                 <input type="text" name="couple_id_proof" required placeholder="वर व वधूचे ओळखपत्र तपशील">
                                             </div>
                                             <div class="form-group">
@@ -2450,11 +1028,11 @@
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label>विवाह पुरावा / कागदपत्रांचा तपशील (उदा. लग्नपत्रिका, वय/रहिवासी पुरावा, फोटो)</label>
+                                            <label>विवाह पुरावा / कागदपत्रांचा तपशील *</label>
                                             <input type="text" name="marriage_proof_docs" required placeholder="कोणते पुरावे सोबत आहेत ते नमूद करा">
                                         </div>
                                         <div class="form-group">
-                                            <label>आवश्यक कागदपत्र / लग्नपत्रिका / ओळखपत्र फाइल </label>
+                                            <label>आवश्यक कागदपत्र / लग्नपत्रिका / ओळखपत्र फाइल</label>
                                             <input type="file" name="marriage_files" accept=".pdf,.jpg,.jpeg,.png" multiple>
                                         </div>
                                         <div class="form-group">
@@ -2467,7 +1045,6 @@
                                 </div>
                             </li>
 
-                            <!-- 3. Namuna No. 8 Extract -->
                             <li class="cert-item">
                                 <div class="cert-item-header">
                                     <span class="cert-title">३. नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)</span>
@@ -2482,7 +1059,7 @@
                                         <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-namuna8')">✕ बंद करा</button>
                                     </div>
                                     <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
-                                        <strong>नमुना नं. ८ साठी आवश्यक माहिती:</strong> संबंधित व्यक्तीने <strong>ओळखपत्रासोबत मालमत्ता क्रमांक</strong> नमूद करणे आवश्यक आहे; तसेच प्रभाग क्रमांक, मोबाईल नंबर व उताऱ्याचे कारण भरावे.
+                                        <strong>नमुना नं. ८ साठी आवश्यक माहिती:</strong> संबंधित व्यक्तीने ओळखपत्रासोबत मालमत्ता क्रमांक, प्रभाग क्रमांक, मोबाईल नंबर व उताऱ्याचे कारण भरावे.
                                     </p>
                                     <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'नमुना नंबर ८ चा उतारा')">
                                         <input type="hidden" name="certificate_type" value="नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)">
@@ -2505,7 +1082,7 @@
                                             </div>
                                             <div class="form-group">
                                                 <label>ओळखपत्र प्रकार व क्रमांक *</label>
-                                                <input type="text" name="id_proof_with_property" required placeholder="उदा. आधार / मतदान कार्ड क्र.">
+                                                <input type="text" name="id_proof_with_property" required placeholder="उदा. मतदान कार्ड / पॅन क्र.">
                                             </div>
                                             <div class="form-group">
                                                 <label>मोबाईल क्रमांक *</label>
@@ -2525,7 +1102,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label>ओळखपत्र फाइल जोडा (ऐच्छिक — आधार / मतदान / पॅन)</label>
+                                            <label>ओळखपत्र फाइल जोडा (ऐच्छिक)</label>
                                             <input type="file" name="id_proof_file" accept=".pdf,.jpg,.jpeg,.png">
                                         </div>
                                         <div class="form-group">
@@ -2538,7 +1115,6 @@
                                 </div>
                             </li>
 
-                            <!-- 4. BPL Certificate -->
                             <li class="cert-item">
                                 <div class="cert-item-header">
                                     <span class="cert-title">४. दारिद्र्यरेषेखालील (BPL) दाखला</span>
@@ -2553,7 +1129,7 @@
                                         <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-bpl')">✕ बंद करा</button>
                                     </div>
                                     <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
-                                        <strong>BPL दाखल्यासाठी आवश्यक माहिती:</strong> कुटुंब प्रमुखाचे/अर्जदाराचे नाव, BPL यादी/सर्व्हे क्रमांक, रेशन कार्ड क्रमांक, ओळखपत्र क्रमांक आणि दाखल्याचे कारण नमूद करणे आवश्यक आहे.
+                                        <strong>BPL दाखल्यासाठी आवश्यक माहिती:</strong> कुटुंब प्रमुखाचे/अर्जदाराचे नाव, BPL सर्व्हे क्रमांक, रेशन कार्ड क्रमांक, ओळखपत्र तपशील व दाखल्याचे कारण.
                                     </p>
                                     <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'दारिद्र्यरेषेखालील (BPL) दाखला')">
                                         <input type="hidden" name="certificate_type" value="दारिद्र्यरेषेखालील (BPL) दाखला">
@@ -2579,7 +1155,7 @@
                                                 <input type="text" name="ration_card" required placeholder="पिवळे / केशरी रेशन कार्ड क्र.">
                                             </div>
                                             <div class="form-group">
-                                                <label>ओळखपत्र क्रमांक (आधार / मतदान कार्ड) *</label>
+                                                <label>ओळखपत्र तपशील *</label>
                                                 <input type="text" name="bpl_id_proof" required placeholder="ओळखपत्र तपशील">
                                             </div>
                                             <div class="form-group">
@@ -2609,7 +1185,6 @@
                                 </div>
                             </li>
 
-                            <!-- Other PDF Forms -->
                             <li class="cert-item" style="border-left-color: var(--muted-text);">
                                 <div class="cert-item-header">
                                     <span class="cert-title">५. रहिवासी दाखला व ना-हरकत प्रमाणपत्र (NOC)</span>
@@ -2653,7 +1228,6 @@
             </div>
         </section>
 
-        <!-- Environment & Grievance (with Sub-tabs) -->
         <section id="environment" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">९. पर्यावरण, शाश्वत विकास आणि कृषी (प्रमुख पिके, हवामान व बाजारभाव)</h3>
             <h3 class="lang-en hidden">9. Environment, Sustainability & Agriculture (Major Crops, Weather & Market Rates)</h3>
@@ -2675,10 +1249,10 @@
             <div id="env-market" class="subtab-panel">
                 <p style="margin-bottom: 8px;"><strong>कृषी सल्ला — सोयाबीन, कापूस, हळद, ज्वारी, तूर व रब्बी पिकांसाठी बाजारभाव व हवामान अपडेट्स:</strong></p>
                 <div class="agri-links-wrap">
-                    <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background-color: #1e3a8a;">📊 MSAMB पणन मंडळ (महाराष्ट्र बाजारभाव)</a>
-                    <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #c2410c;">📈 Agmarknet (सोयाबीन, कापूस, हळद, तूर दर)</a>
-                    <a href="https://enam.gov.in/web/" target="_blank" class="agri-link-btn" style="background-color: #0f766e;">🌾 eNAM राष्ट्रीय कृषी बाजार (नांदेड / महाराष्ट्र)</a>
-                    <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #0369a1;">🌦️ IMD हवामान विभाग (हवामान अंदाज)</a>
+                    <a href="https://www.msamb.com/" target="_blank" class="agri-link-btn" style="background-color: #1e3a8a;">📊 MSAMB पणन मंडळ</a>
+                    <a href="https://agmarknet.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #c2410c;">📈 Agmarknet</a>
+                    <a href="https://enam.gov.in/web/" target="_blank" class="agri-link-btn" style="background-color: #0f766e;">🌾 eNAM राष्ट्रीय कृषी बाजार</a>
+                    <a href="https://mausam.imd.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #0369a1;">🌦️ IMD हवामान विभाग</a>
                     <a href="https://krishi.maharashtra.gov.in/" target="_blank" class="agri-link-btn" style="background-color: #166534;">🌱 कृषी विभाग, महाराष्ट्र शासन</a>
                 </div>
             </div>
@@ -2740,6 +1314,16 @@
                         <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">💾 पावती डाउनलोड करा (.TXT)</button>
                     </div>
                 </div>
+
+                <!-- तक्रार स्थिती ट्रॅकिंग -->
+                <div class="card" style="margin-top: 20px; background: #f8fafc;">
+                    <h4>🔍 तक्रार / अर्ज स्थिती तपासा (Token Lookup)</h4>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                        <input type="text" id="tokenLookupInput" class="search-box" placeholder="उदा. GPTL-20261225-1234">
+                        <button type="button" class="btn btn-accent" onclick="lookupTokenStatus()">स्थिती पहा</button>
+                    </div>
+                    <p id="tokenLookupResult" style="margin-top:10px; font-size:0.9rem; color:var(--muted-text);"></p>
+                </div>
             </div>
 
             <div id="grievance-contact-panel" class="subtab-panel">
@@ -2754,22 +1338,15 @@
                 <br>
                 <h4>महत्त्वाचे शासकीय दुवे</h4>
                 <div class="social-tabs-wrap">
-                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #1d4ed8;">
-                        📘 Facebook
-                    </a>
-                    <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #c2410c, #be185d, #6d28d9);">
-                        📸 Instagram
-                    </a>
-                    <a href="https://www.youtube.com/@GramvikasVibhagMaharashtra/videos" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #dc2626;">
-                        ▶️ YouTube (ग्रामविकास विभाग)
-                    </a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #1d4ed8;">📘 Facebook</a>
+                    <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #c2410c, #be185d, #6d28d9);">📸 Instagram</a>
+                    <a href="https://www.youtube.com/@GramvikasVibhagMaharashtra/videos" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #dc2626;">▶️ YouTube (ग्रामविकास विभाग)</a>
                 </div>
             </div>
         </section>
 
     </div>
 
-    <!-- Sitemap & Footer -->
     <footer>
         <div class="footer-grid">
             <div>
@@ -2781,6 +1358,8 @@
                 <ul>
                     <li><a href="#home">• मुख्यपृष्ठ (गाव एक दृष्टिक्षेपात)</a></li>
                     <li><a href="#about">• ग्रामपंचायतीबद्दल व पदाधिकारी</a></li>
+                    <li><a href="#location-map">• गावाचा नकाशा</a></li>
+                    <li><a href="#community-hub">• संस्कृती, रोजगार व शिक्षण</a></li>
                     <li><a href="#gallery">• छायाचित्रे व व्हिडिओ</a></li>
                     <li><a href="#dashboard">• प्रगती डॅशबोर्ड</a></li>
                     <li><a href="#projects">• प्रमुख विकास कामे</a></li>
@@ -2847,14 +1426,12 @@
             { type: 'image', src: 'SEGRIGATIONSHED.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'SHIV SWARAJY DIN.jpeg', fallback: 'grampanchayat.jpeg' },
             { type: 'image', src: 'VRUKSHLAGWAD.jpeg', fallback: 'BIRTHDAY.jpeg' },
-            { type: 'image', src: 'BIRTHDAY.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
             { type: 'image', src: 'WALLCOMPUND.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
             { type: 'image', src: 'ZPPS.jpeg', fallback: 'BIRTHDAY.jpeg' },
             { type: 'image', src: 'CCROAD.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'panipurvthakam.jpeg', fallback: 'grampanchayat.jpeg' },
             { type: 'image', src: 'papukam.jpeg', fallback: 'BIRTHDAY.jpeg' },
             { type: 'image', src: 'pesadin.jpeg', fallback: 'AROGY SHIBIR.jpeg' },
-            { type: 'image', src: 'AROGY SHIBIR.jpeg', fallback: 'grampanchayat.jpeg' },
             { type: 'image', src: 'GRAMSABHA.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'CCDRAINAGE.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'SHUDH PANIPURVTHA.jpeg', fallback: 'grampanchayat.jpeg' },
@@ -2869,33 +1446,18 @@
         function openSubTab(sectionId, panelId, btnEl) {
             const section = document.getElementById(sectionId);
             if (!section) return;
-
-            section.querySelectorAll('.subtab-panel').forEach(panel => {
-                panel.classList.remove('active');
-            });
-            section.querySelectorAll('.subtab-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-
+            section.querySelectorAll('.subtab-panel').forEach(panel => panel.classList.remove('active'));
+            section.querySelectorAll('.subtab-btn').forEach(btn => btn.classList.remove('active'));
             const targetPanel = document.getElementById(panelId);
-            if (targetPanel) {
-                targetPanel.classList.add('active');
-            }
-            if (btnEl) {
-                btnEl.classList.add('active');
-            }
+            if (targetPanel) targetPanel.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
         }
 
-        function toggleCertForm(boxId, btnEl) {
+        function toggleCertForm(boxId) {
             const targetBox = document.getElementById(boxId);
             if (!targetBox) return;
-
             const isAlreadyOpen = targetBox.classList.contains('open');
-
-            document.querySelectorAll('.cert-inline-form-box').forEach(box => {
-                box.classList.remove('open');
-            });
-
+            document.querySelectorAll('.cert-inline-form-box').forEach(box => box.classList.remove('open'));
             if (!isAlreadyOpen) {
                 targetBox.classList.add('open');
                 targetBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2904,9 +1466,7 @@
 
         function closeCertForm(boxId) {
             const targetBox = document.getElementById(boxId);
-            if (targetBox) {
-                targetBox.classList.remove('open');
-            }
+            if (targetBox) targetBox.classList.remove('open');
         }
 
         function generateCertTokenId() {
@@ -2921,7 +1481,6 @@
         function downloadCertReceipt(tokenId) {
             const data = certReceiptStore[tokenId];
             if (!data) return;
-
             const lines = [
                 '============================================================',
                 'ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३',
@@ -2934,7 +1493,6 @@
                 `प्राप्तकर्ता कार्यालय ई-मेल : ${GRIEVANCE_EMAIL}`,
                 '============================================================'
             ];
-
             const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -2955,10 +1513,7 @@
             const subjectInput = form.querySelector('.cert-subject-input');
 
             const tokenId = generateCertTokenId();
-            const nowText = new Date().toLocaleString('mr-IN', {
-                dateStyle: 'medium',
-                timeStyle: 'short'
-            });
+            const nowText = new Date().toLocaleString('mr-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
             if (tokenInput) tokenInput.value = tokenId;
             if (subjectInput) subjectInput.value = `[${tokenId}] [तल्हारी दाखला अर्ज] ${certTitle}`;
@@ -2968,30 +1523,21 @@
                 const labelEl = group.querySelector('label');
                 const inputEl = group.querySelector('input:not([type="file"]), select, textarea');
                 if (labelEl && inputEl && inputEl.value.trim()) {
-                    collectedFields.push({
-                        label: labelEl.textContent.replace('*', '').trim(),
-                        value: inputEl.value.trim()
-                    });
+                    collectedFields.push({ label: labelEl.textContent.replace('*', '').trim(), value: inputEl.value.trim() });
                 }
             });
 
             form.querySelectorAll('input[type="file"]').forEach(fileInput => {
                 const labelEl = fileInput.closest('.form-group')?.querySelector('label');
                 if (fileInput.files && fileInput.files.length > 0) {
-                    const fileNames = Array.from(fileInput.files).map(f => f.name).join(', ');
                     collectedFields.push({
-                        label: (labelEl ? labelEl.textContent.replace('*', '').trim() : 'जोडलेली फाइल'),
-                        value: fileNames
+                        label: labelEl ? labelEl.textContent.replace('*', '').trim() : 'जोडलेली फाइल',
+                        value: Array.from(fileInput.files).map(f => f.name).join(', ')
                     });
                 }
             });
 
-            certReceiptStore[tokenId] = {
-                tokenId,
-                time: nowText,
-                certType: certTitle,
-                fields: collectedFields
-            };
+            certReceiptStore[tokenId] = { tokenId, time: nowText, certType: certTitle, fields: collectedFields };
 
             if (submitBtn) {
                 submitBtn.disabled = true;
@@ -3001,13 +1547,8 @@
             let statusMsg = '';
             try {
                 const formData = new FormData(form);
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                });
+                const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
                 const result = await response.json();
-
                 if (response.ok && (result.success === 'true' || result.success === true)) {
                     statusMsg = `तुमचा ऑनलाइन अर्ज यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ग्रामपंचायत ई-मेलवर पाठवला आहे. कृपया संदर्भ क्रमांकासाठी हा Token ID जतन करा.`;
                     form.reset();
@@ -3019,16 +1560,10 @@
             } finally {
                 if (receiptSlot) {
                     const receiptId = `cert-receipt-${tokenId}`;
-                    const rowsHtml = collectedFields.map(f =>
-                        `<div class="token-row"><strong>${f.label}:</strong> ${f.value}</div>`
-                    ).join('');
-
+                    const rowsHtml = collectedFields.map(f => `<div class="token-row"><strong>${f.label}:</strong> ${f.value}</div>`).join('');
                     receiptSlot.innerHTML = `
                         <div id="${receiptId}" class="token-receipt">
-                            <div class="token-header">
-                                <strong>✅ ऑनलाइन दाखला अर्ज पावती</strong>
-                                <span class="token-badge">टोकन: ${tokenId}</span>
-                            </div>
+                            <div class="token-header"><strong>✅ ऑनलाइन दाखला अर्ज पावती</strong><span class="token-badge">टोकन: ${tokenId}</span></div>
                             <div class="token-row"><strong>ग्रामपंचायत:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</div>
                             <div class="token-row"><strong>प्रमाणपत्राचा प्रकार:</strong> ${certTitle}</div>
                             <div class="token-row"><strong>नोंदणी दिनांक व वेळ:</strong> ${nowText}</div>
@@ -3038,17 +1573,14 @@
                                 <button type="button" class="btn" onclick="printTokenReceipt('${receiptId}')">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
                                 <button type="button" class="btn btn-accent" onclick="downloadCertReceipt('${tokenId}')">💾 पावती डाउनलोड करा (.TXT)</button>
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                     receiptSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }
-
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.textContent = '✅ ऑनलाइन अर्ज सबमिट करा';
                 }
             }
-
             return false;
         }
 
@@ -3056,27 +1588,19 @@
             if (!mediaBox || mediaBox.dataset.fallbackApplied === '1') return;
             mediaBox.dataset.fallbackApplied = '1';
             mediaBox.innerHTML = '';
-
             const fallbackImg = document.createElement('img');
             fallbackImg.src = item.poster || item.fallback || FALLBACK_PHOTOS[index % FALLBACK_PHOTOS.length];
             fallbackImg.alt = '';
-            fallbackImg.onerror = function () {
-                this.onerror = null;
-                this.src = 'grampanchayat.jpeg';
-            };
-            fallbackImg.addEventListener('click', function () {
-                openLightbox(this);
-            });
+            fallbackImg.onerror = function () { this.onerror = null; this.src = 'grampanchayat.jpeg'; };
+            fallbackImg.addEventListener('click', function () { openLightbox(this); });
             mediaBox.appendChild(fallbackImg);
         }
 
         function createGalleryCardElement(item, index) {
             const card = document.createElement('div');
             card.className = 'gallery-card';
-
             const mediaBox = document.createElement('div');
             mediaBox.className = 'gallery-media-box';
-
             const fallbackPhoto = item.fallback || FALLBACK_PHOTOS[index % FALLBACK_PHOTOS.length];
 
             if (item.type === 'video') {
@@ -3086,32 +1610,19 @@
                 video.controls = true;
                 video.playsInline = true;
                 video.preload = 'metadata';
-
-                video.addEventListener('error', function () {
-                    replaceVideoWithFallbackImage(mediaBox, item, index);
+                video.addEventListener('error', () => replaceVideoWithFallbackImage(mediaBox, item, index));
+                video.addEventListener('loadedmetadata', () => {
+                    if (!video.videoWidth && !video.videoHeight) replaceVideoWithFallbackImage(mediaBox, item, index);
                 });
-
-                video.addEventListener('loadedmetadata', function () {
-                    if (!video.videoWidth && !video.videoHeight) {
-                        replaceVideoWithFallbackImage(mediaBox, item, index);
-                    }
-                });
-
                 mediaBox.appendChild(video);
             } else {
                 const img = document.createElement('img');
                 img.src = item.src;
                 img.alt = '';
-                img.onerror = function () {
-                    this.onerror = null;
-                    this.src = fallbackPhoto;
-                };
-                img.addEventListener('click', function () {
-                    openLightbox(this);
-                });
+                img.onerror = function () { this.onerror = null; this.src = fallbackPhoto; };
+                img.addEventListener('click', function () { openLightbox(this); });
                 mediaBox.appendChild(img);
             }
-
             card.appendChild(mediaBox);
             return card;
         }
@@ -3119,11 +1630,8 @@
         function renderGalleryItems() {
             const track = document.getElementById('galleryTrack');
             if (!track) return;
-
             track.innerHTML = '';
-            GALLERY_MEDIA_ITEMS.forEach((item, idx) => {
-                track.appendChild(createGalleryCardElement(item, idx));
-            });
+            GALLERY_MEDIA_ITEMS.forEach((item, idx) => track.appendChild(createGalleryCardElement(item, idx)));
 
             const originals = Array.from(track.children);
             originals.forEach((origCard, idx) => {
@@ -3131,33 +1639,20 @@
                 const clone = origCard.cloneNode(true);
                 clone.setAttribute('aria-hidden', 'true');
                 clone.classList.add('scroll-clone');
-
                 const cloneMediaBox = clone.querySelector('.gallery-media-box');
                 const cloneVideo = clone.querySelector('video');
                 const cloneImg = clone.querySelector('img');
-
                 if (cloneVideo && itemData && cloneMediaBox) {
-                    cloneVideo.addEventListener('error', function () {
-                        replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx);
-                    });
-                    cloneVideo.addEventListener('loadedmetadata', function () {
-                        if (!cloneVideo.videoWidth && !cloneVideo.videoHeight) {
-                            replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx);
-                        }
+                    cloneVideo.addEventListener('error', () => replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx));
+                    cloneVideo.addEventListener('loadedmetadata', () => {
+                        if (!cloneVideo.videoWidth && !cloneVideo.videoHeight) replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx);
                     });
                 }
-
                 if (cloneImg) {
                     const fallbackPhoto = (itemData && itemData.fallback) || FALLBACK_PHOTOS[idx % FALLBACK_PHOTOS.length];
-                    cloneImg.addEventListener('error', function () {
-                        this.onerror = null;
-                        this.src = fallbackPhoto;
-                    });
-                    cloneImg.addEventListener('click', function () {
-                        openLightbox(this);
-                    });
+                    cloneImg.addEventListener('error', function () { this.onerror = null; this.src = fallbackPhoto; });
+                    cloneImg.addEventListener('click', function () { openLightbox(this); });
                 }
-
                 track.appendChild(clone);
             });
         }
@@ -3167,14 +1662,11 @@
                 const imgEl = document.getElementById(imgId);
                 const statusEl = document.getElementById(statusId);
                 if (!imgEl) return;
-
                 try {
                     const savedDataUrl = localStorage.getItem(OFFICIAL_STORAGE_PREFIX + roleKey);
                     if (savedDataUrl) {
                         imgEl.src = savedDataUrl;
-                        if (statusEl) {
-                            statusEl.textContent = '✓ सेव्ह केलेला फोटो';
-                        }
+                        if (statusEl) statusEl.textContent = '✓ सेव्ह केलेला फोटो';
                     }
                 } catch (e) {}
             });
@@ -3190,8 +1682,7 @@
 
             if (!scrollControllers[trackId]) {
                 if (trackId !== 'galleryTrack') {
-                    const originals = Array.from(track.children);
-                    originals.forEach(item => {
+                    Array.from(track.children).forEach(item => {
                         const clone = item.cloneNode(true);
                         clone.setAttribute('aria-hidden', 'true');
                         clone.classList.add('scroll-clone');
@@ -3199,27 +1690,16 @@
                     });
                 }
 
-                const state = {
-                    track,
-                    wrapper,
-                    offset: 0,
-                    speed: initialSpeed,
-                    userPaused: false,
-                    hoverPaused: false
-                };
-
+                const state = { track, wrapper, offset: 0, speed: initialSpeed, userPaused: false, hoverPaused: false };
                 wrapper.addEventListener('mouseenter', () => { state.hoverPaused = true; });
                 wrapper.addEventListener('mouseleave', () => { state.hoverPaused = false; });
-
                 scrollControllers[trackId] = state;
 
                 function step() {
                     const halfWidth = track.scrollWidth / 2;
                     if (halfWidth > 0 && !state.userPaused && !state.hoverPaused) {
                         state.offset += state.speed;
-                        if (state.offset >= halfWidth) {
-                            state.offset -= halfWidth;
-                        }
+                        if (state.offset >= halfWidth) state.offset -= halfWidth;
                         track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
                     }
                     requestAnimationFrame(step);
@@ -3232,44 +1712,33 @@
             const state = scrollControllers[trackId];
             const btn = document.getElementById(btnId);
             if (!state) return;
-
             state.userPaused = !state.userPaused;
-            if (btn) {
-                btn.textContent = state.userPaused ? '▶ सुरू करा' : '⏸ थांबवा';
-            }
+            if (btn) btn.textContent = state.userPaused ? '▶ सुरू करा' : '⏸ थांबवा';
         }
 
         function stepAutoScroll(trackId, deltaPx) {
             const state = scrollControllers[trackId];
             if (!state) return;
-
             const halfWidth = state.track.scrollWidth / 2;
             if (halfWidth <= 0) return;
-
             state.offset = (state.offset + deltaPx) % halfWidth;
-            if (state.offset < 0) {
-                state.offset += halfWidth;
-            }
+            if (state.offset < 0) state.offset += halfWidth;
             state.track.style.transform = `translate3d(-${state.offset}px, 0, 0)`;
         }
 
         function setAutoScrollSpeed(trackId, speedVal) {
             const state = scrollControllers[trackId];
-            if (!state) return;
-            state.speed = parseFloat(speedVal) || 1.1;
+            if (state) state.speed = parseFloat(speedVal) || 1.1;
         }
 
         function updateRtiToggleLabel() {
             const detailsEl = document.getElementById('rtiDetails');
             const pillEl = document.getElementById('rtiTogglePill');
             if (!detailsEl || !pillEl) return;
-
             setTimeout(() => {
-                if (detailsEl.open) {
-                    pillEl.textContent = currentLang === 'mr' ? '▲ बंद करा / Close' : '▲ Close';
-                } else {
-                    pillEl.textContent = currentLang === 'mr' ? '▼ पहा / Open' : '▼ Open';
-                }
+                pillEl.textContent = detailsEl.open
+                    ? (currentLang === 'mr' ? '▲ बंद करा / Close' : '▲ Close')
+                    : (currentLang === 'mr' ? '▼ पहा / Open' : '▼ Open');
             }, 0);
         }
 
@@ -3280,9 +1749,7 @@
                 detailsEl.open = true;
                 updateRtiToggleLabel();
             }
-            if (sectionEl) {
-                sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            if (sectionEl) sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function generateTokenId() {
@@ -3297,11 +1764,7 @@
         function printTokenReceipt(targetId) {
             const summaryCard = document.getElementById(targetId || 'tokenSummaryCard');
             if (!summaryCard || summaryCard.style.display === 'none') return;
-
-            document.querySelectorAll('.printing-active-receipt').forEach(el => {
-                el.classList.remove('printing-active-receipt');
-            });
-
+            document.querySelectorAll('.printing-active-receipt').forEach(el => el.classList.remove('printing-active-receipt'));
             summaryCard.classList.add('printing-active-receipt');
             document.body.classList.add('printing-token');
             window.print();
@@ -3313,7 +1776,6 @@
 
         function downloadTokenReceipt() {
             if (!lastReceiptData) return;
-
             const content = [
                 '============================================================',
                 'ग्रामपंचायत तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३',
@@ -3328,7 +1790,6 @@
                 `प्राप्तकर्ता ई-मेल       : ${GRIEVANCE_EMAIL}`,
                 '============================================================'
             ].join('\n');
-
             const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -3340,39 +1801,44 @@
             URL.revokeObjectURL(url);
         }
 
+        function lookupTokenStatus() {
+            const input = document.getElementById('tokenLookupInput');
+            const out = document.getElementById('tokenLookupResult');
+            if (!input || !out) return;
+            const token = input.value.trim().toUpperCase();
+            if (!token) {
+                out.textContent = 'कृपया टोकन क्रमांक टाका.';
+                return;
+            }
+            if (lastReceiptData && lastReceiptData.tokenId.toUpperCase() === token) {
+                out.textContent = `टोकन ${token}: नोंदवले गेले (${lastReceiptData.time}) — ग्रामपंचायत कार्यालयाकडे पाठवले आहे.`;
+            } else if (certReceiptStore[token]) {
+                const cert = certReceiptStore[token];
+                out.textContent = `टोकन ${token}: ${cert.certType} अर्ज नोंदवला गेला (${cert.time}).`;
+            } else {
+                out.textContent = `टोकन ${token} या ब्राउझरमध्ये आढळले नाही; अधिकृत स्थितीसाठी ${GRIEVANCE_EMAIL} किंवा कार्यालयाशी संपर्क साधा.`;
+            }
+        }
+
         async function submitGrievanceWithToken(event) {
             event.preventDefault();
-
             const form = document.getElementById('grievanceForm');
             const submitBtn = document.getElementById('grievanceSubmitBtn');
             const name = document.getElementById('grievanceName')?.value.trim() || '';
             const mobile = document.getElementById('grievanceMobile')?.value.trim() || '';
             const category = document.getElementById('grievanceCategory')?.value || '';
             const message = document.getElementById('grievanceMessage')?.value.trim() || '';
-
             if (!name || !mobile || !message) return false;
 
             const tokenId = generateTokenId();
-            const nowText = new Date().toLocaleString('mr-IN', {
-                dateStyle: 'medium',
-                timeStyle: 'short'
-            });
-
-            lastReceiptData = {
-                tokenId,
-                time: nowText,
-                name,
-                mobile,
-                category,
-                message
-            };
+            const nowText = new Date().toLocaleString('mr-IN', { dateStyle: 'medium', timeStyle: 'short' });
+            lastReceiptData = { tokenId, time: nowText, name, mobile, category, message };
 
             document.getElementById('grievanceTokenInput').value = tokenId;
             document.getElementById('grievanceSubject').value = `[${tokenId}] [तल्हारी] ${category} - ${name}`;
 
             const summaryCard = document.getElementById('tokenSummaryCard');
             const emailStatusEl = document.getElementById('displayTokenEmailStatus');
-
             document.getElementById('displayTokenId').textContent = `टोकन: ${tokenId}`;
             document.getElementById('displayTokenTime').textContent = nowText;
             document.getElementById('displayTokenName').textContent = name;
@@ -3387,18 +1853,13 @@
 
             try {
                 const formData = new FormData(form);
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                });
+                const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
                 const result = await response.json();
-
                 if (response.ok && (result.success === 'true' || result.success === true)) {
                     emailStatusEl.textContent = `तक्रार यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ईमेलवर पाठवली आहे. कृपया संदर्भ क्रमांकासाठी हा Token ID जतन करा.`;
                     form.reset();
                 } else {
-                    emailStatusEl.textContent = `तक्रार नोंदवली आहे; ईमेल कन्फर्मेशनसाठी ${GRIEVANCE_EMAIL} तपासा (पहिल्यांदा सबमिट केल्यास Activate ईमेल कन्फर्म करा).`;
+                    emailStatusEl.textContent = `तक्रार नोंदवली आहे; ईमेल कन्फर्मेशनसाठी ${GRIEVANCE_EMAIL} तपासा.`;
                 }
             } catch (err) {
                 emailStatusEl.textContent = `नेटवर्क तपासणी आवश्यक: ${GRIEVANCE_EMAIL} वर ईमेल पाठवताना अडचण आल्यास पुन्हा प्रयत्न करा.`;
@@ -3412,7 +1873,6 @@
                     submitBtn.textContent = 'ऑनलाइन नोंदवा / Submit';
                 }
             }
-
             return false;
         }
 
@@ -3420,7 +1880,6 @@
             const mrElements = document.querySelectorAll('.lang-mr');
             const enElements = document.querySelectorAll('.lang-en');
             const btn = document.getElementById('langToggleBtn');
-
             if (currentLang === 'mr') {
                 mrElements.forEach(el => el.classList.add('hidden'));
                 enElements.forEach(el => el.classList.remove('hidden'));
@@ -3432,7 +1891,6 @@
                 btn.textContent = 'English';
                 currentLang = 'mr';
             }
-
             updateRtiToggleLabel();
             searchWebsite();
         }
@@ -3440,7 +1898,6 @@
         function removeHighlights(rootEl) {
             const scope = rootEl || document.querySelector('.container');
             if (!scope) return;
-
             scope.querySelectorAll('mark.search-highlight').forEach(mark => {
                 const parent = mark.parentNode;
                 if (!parent) return;
@@ -3453,9 +1910,7 @@
             let curr = el;
             while (curr && curr !== document.body) {
                 const style = window.getComputedStyle(curr);
-                if (style.display === 'none' || style.visibility === 'hidden') {
-                    return false;
-                }
+                if (style.display === 'none' || style.visibility === 'hidden') return false;
                 curr = curr.parentElement;
             }
             return true;
@@ -3463,30 +1918,19 @@
 
         function highlightMatchesInContainer(containerEl, rawQuery) {
             if (!rawQuery || !containerEl) return;
-
             const lowerQuery = rawQuery.toLowerCase();
             const walker = document.createTreeWalker(containerEl, NodeFilter.SHOW_TEXT, {
                 acceptNode(node) {
-                    if (!node.nodeValue || !node.nodeValue.trim()) {
-                        return NodeFilter.FILTER_REJECT;
-                    }
+                    if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
                     const parent = node.parentElement;
-                    if (!parent) return NodeFilter.FILTER_REJECT;
-                    if (parent.closest('mark.search-highlight, script, style, input, textarea, select, option, button, marquee, .scroll-clone')) {
-                        return NodeFilter.FILTER_REJECT;
-                    }
-                    if (!isElementVisible(parent)) {
-                        return NodeFilter.FILTER_REJECT;
-                    }
-                    return NodeFilter.FILTER_ACCEPT;
+                    if (!parent || parent.closest('mark.search-highlight, script, style, input, textarea, select, option, button, marquee, .scroll-clone')) return NodeFilter.FILTER_REJECT;
+                    return isElementVisible(parent) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
                 }
             });
 
             const textNodes = [];
             let currentNode;
-            while ((currentNode = walker.nextNode())) {
-                textNodes.push(currentNode);
-            }
+            while ((currentNode = walker.nextNode())) textNodes.push(currentNode);
 
             textNodes.forEach(textNode => {
                 const original = textNode.nodeValue;
@@ -3494,36 +1938,24 @@
                 let searchFrom = 0;
                 let idx = lower.indexOf(lowerQuery, searchFrom);
                 if (idx === -1) return;
-
                 const frag = document.createDocumentFragment();
                 while (idx !== -1) {
-                    if (idx > searchFrom) {
-                        frag.appendChild(document.createTextNode(original.slice(searchFrom, idx)));
-                    }
+                    if (idx > searchFrom) frag.appendChild(document.createTextNode(original.slice(searchFrom, idx)));
                     const mark = document.createElement('mark');
                     mark.className = 'search-highlight';
                     mark.textContent = original.slice(idx, idx + rawQuery.length);
                     frag.appendChild(mark);
-
                     searchFrom = idx + rawQuery.length;
                     idx = lower.indexOf(lowerQuery, searchFrom);
                 }
-                if (searchFrom < original.length) {
-                    frag.appendChild(document.createTextNode(original.slice(searchFrom)));
-                }
-
-                if (textNode.parentNode) {
-                    textNode.parentNode.replaceChild(frag, textNode);
-                }
+                if (searchFrom < original.length) frag.appendChild(document.createTextNode(original.slice(searchFrom)));
+                if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
             });
         }
 
         function getVisibleText(el) {
             return Array.from(el.querySelectorAll('*'))
-                .filter(node => {
-                    if (node.children.length > 0) return false;
-                    return isElementVisible(node);
-                })
+                .filter(node => node.children.length === 0 && isElementVisible(node))
                 .map(node => node.textContent)
                 .join(' ')
                 .replace(/\s+/g, ' ')
@@ -3536,7 +1968,6 @@
             const statusEl = document.getElementById('searchStatus');
             const containerEl = document.querySelector('.container');
             if (!inputEl) return;
-
             removeHighlights(containerEl);
 
             const rawQuery = inputEl.value.trim();
@@ -3548,38 +1979,25 @@
             if (!query) {
                 items.forEach(item => item.classList.remove('search-hidden'));
                 cards.forEach(card => card.classList.remove('search-hidden'));
-                if (statusEl) {
-                    statusEl.textContent = '';
-                    statusEl.style.display = 'none';
-                }
+                if (statusEl) { statusEl.textContent = ''; statusEl.style.display = 'none'; }
                 return;
             }
 
             const detailsEl = document.getElementById('rtiDetails');
-            if (detailsEl && !detailsEl.open) {
-                const rtiText = (detailsEl.textContent || '').toLowerCase();
-                if (rtiText.includes(query)) {
-                    detailsEl.open = true;
-                    updateRtiToggleLabel();
-                }
+            if (detailsEl && !detailsEl.open && (detailsEl.textContent || '').toLowerCase().includes(query)) {
+                detailsEl.open = true;
+                updateRtiToggleLabel();
             }
 
             items.forEach(item => {
                 const text = getVisibleText(item) || (item.textContent || '').toLowerCase();
-                if (text.includes(query)) {
-                    item.classList.remove('search-hidden');
-                } else {
-                    item.classList.add('search-hidden');
-                }
+                item.classList.toggle('search-hidden', !text.includes(query));
             });
 
             let matchedCardsCount = 0;
-
             cards.forEach(card => {
                 const cardText = getVisibleText(card) || (card.textContent || '').toLowerCase();
-                const hasMatchingChildItem = Array.from(card.querySelectorAll(itemSelectors))
-                    .some(child => !child.classList.contains('search-hidden'));
-
+                const hasMatchingChildItem = Array.from(card.querySelectorAll(itemSelectors)).some(child => !child.classList.contains('search-hidden'));
                 if (hasMatchingChildItem || cardText.includes(query)) {
                     card.classList.remove('search-hidden');
                     matchedCardsCount++;
@@ -3592,7 +2010,6 @@
             });
 
             highlightMatchesInContainer(containerEl, rawQuery);
-
             const highlightCount = containerEl ? containerEl.querySelectorAll('mark.search-highlight').length : 0;
 
             if (statusEl) {
@@ -3605,11 +2022,7 @@
 
         function clearSearch() {
             const inputEl = document.getElementById('searchInput');
-            if (inputEl) {
-                inputEl.value = '';
-                searchWebsite();
-                inputEl.focus();
-            }
+            if (inputEl) { inputEl.value = ''; searchWebsite(); inputEl.focus(); }
         }
 
         function openLightbox(imgEl) {
@@ -3617,10 +2030,8 @@
             const modalImg = document.getElementById('lightboxImg');
             const modalCaption = document.getElementById('lightboxCaption');
             if (!modal || !modalImg || !imgEl) return;
-
             modalImg.src = imgEl.currentSrc || imgEl.getAttribute('src');
             modalImg.alt = '';
-
             const officialCard = imgEl.closest('.official-card');
             if (officialCard) {
                 const roleEl = officialCard.querySelector('.official-role:not(.hidden)');
@@ -3629,7 +2040,6 @@
             } else {
                 modalCaption.textContent = '';
             }
-
             modal.classList.add('open');
         }
 
@@ -3637,7 +2047,6 @@
             const modal = document.getElementById('photoLightbox');
             const closeBtn = document.querySelector('.lightbox-close');
             if (!modal) return;
-
             if (event.target === modal || event.target === closeBtn) {
                 modal.classList.remove('open');
                 document.getElementById('lightboxImg').src = '';
@@ -3653,16 +2062,11 @@
 
             document.querySelectorAll('img').forEach(img => {
                 if (img.id === 'lightboxImg' || img.closest('.gallery-card')) return;
-                img.addEventListener('click', function () {
-                    openLightbox(this);
-                });
+                img.addEventListener('click', function () { openLightbox(this); });
             });
 
             document.querySelectorAll('a.rti-trigger').forEach(link => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    openRtiDropdownAndScroll();
-                });
+                link.addEventListener('click', function (e) { e.preventDefault(); openRtiDropdownAndScroll(); });
             });
         });
 
