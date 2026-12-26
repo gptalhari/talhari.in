@@ -371,6 +371,11 @@
         .gallery-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
         .gallery-media-box { width: 100%; height: 190px; background-color: #0f172a; position: relative; overflow: hidden; }
         .gallery-media-box img, .gallery-media-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; align-items: start; }
+        .gallery-grid .gallery-card { width: 100%; min-width: 0; }
+        .gallery-grid .gallery-media-box { height: 210px; }
+        .gallery-video-caption { padding: 10px 12px; text-align: center; font-weight: 700; color: var(--primary); background: var(--white); }
+        @media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr; } .gallery-grid .gallery-media-box { height: 220px; } }
 
         .official-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid var(--border); border-radius: 12px; padding: 18px 14px; text-align: center; box-shadow: var(--shadow-sm); }
         .official-card img { width: 118px; height: 134px; object-fit: cover; border-radius: 11px; border: 2.5px solid var(--primary); margin: 0 auto 10px; display: block; }
@@ -632,7 +637,7 @@
         <ul>
             <li><a href="#home" class="lang-mr">मुख्यपृष्ठ</a><a href="#home" class="lang-hi hidden">मुख्यपृष्ठ</a><a href="#home" class="lang-en hidden">Home</a></li>
             <li><a href="#about" class="lang-mr">ग्रामपंचायतीबद्दल</a><a href="#about" class="lang-hi hidden">ग्रामपंचायत</a><a href="#about" class="lang-en hidden">About GP</a></li>
-            <li><a href="#gallery" class="lang-mr">छायाचित्रे व व्हिडिओ</a><a href="#gallery" class="lang-hi hidden">गैलरी</a><a href="#gallery" class="lang-en hidden">Gallery</a></li>
+            <li><a href="#gallery" class="lang-mr">छायाचित्र गॅलरी</a><a href="#gallery" class="lang-hi hidden">गैलरी</a><a href="#gallery" class="lang-en hidden">Gallery</a></li>
             <li><a href="#dashboard" class="lang-mr">प्रगती डॅशबोर्ड</a><a href="#dashboard" class="lang-hi hidden">डैशबोर्ड</a><a href="#dashboard" class="lang-en hidden">Dashboard</a></li>
             <li><a href="#projects" class="lang-mr">विकास कामे</a><a href="#projects" class="lang-hi hidden">विकास कार्य</a><a href="#projects" class="lang-en hidden">Projects</a></li>
             <li><a href="#schemes" class="lang-mr">योजना व लाभार्थी</a><a href="#schemes" class="lang-hi hidden">योजनाएं</a><a href="#schemes" class="lang-en hidden">Schemes</a></li>
@@ -742,24 +747,17 @@
         </div>
 
         <section id="gallery" class="card" style="margin-bottom: 35px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-                <h3 class="lang-mr" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तल्हारी गाव छायाचित्रे व व्हिडिओ गॅलरी</h3>
-                <h3 class="lang-hi hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ तलहारी फ़ोटो और वीडियो गैलरी</h3>
-                <h3 class="lang-en hidden" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">🖼️ Talhari Photos & Videos Gallery</h3>
-                <div class="scroll-controls-group">
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', -300)">◀</button>
-                    <button type="button" class="scroll-control-btn" id="btn-gallery" onclick="toggleAutoScroll('galleryTrack', 'btn-gallery')">⏸ थांबवा</button>
-                    <button type="button" class="scroll-control-btn" onclick="stepAutoScroll('galleryTrack', 300)">▶</button>
-                    <select class="scroll-speed-select" onchange="setAutoScrollSpeed('galleryTrack', this.value)">
-                        <option value="0.6">वेग: धीमा</option>
-                        <option value="1.4" selected>वेग: मध्यम</option>
-                        <option value="2.8">वेग: जलद</option>
-                    </select>
-                </div>
-            </div>
-            <div class="auto-scroll-wrapper" id="galleryWrapper" style="margin-bottom: 0;">
-                <div class="auto-scroll-track" id="galleryTrack"></div>
-            </div>
+            <h3 class="lang-mr">🖼️ तल्हारी गाव छायाचित्र गॅलरी</h3>
+            <h3 class="lang-hi hidden">🖼️ तलहारी फ़ोटो गैलरी</h3>
+            <h3 class="lang-en hidden">🖼️ Talhari Photo Gallery</h3>
+            <div id="photoGalleryGrid" class="gallery-grid"></div>
+        </section>
+
+        <section id="video-gallery" class="card" style="margin-bottom: 35px;">
+            <h3 class="lang-mr">🎬 तल्हारी गाव व्हिडिओ गॅलरी</h3>
+            <h3 class="lang-hi hidden">🎬 तलहारी वीडियो गैलरी</h3>
+            <h3 class="lang-en hidden">🎬 Talhari Video Gallery</h3>
+            <div id="videoGalleryGrid" class="gallery-grid"></div>
         </section>
 
         <section id="dashboard" class="card" style="margin-bottom: 35px;">
@@ -2014,46 +2012,14 @@
         }
 
         function renderGalleryItems() {
-            const track = document.getElementById('galleryTrack');
-            if (!track) return;
-            track.innerHTML = '';
-            GALLERY_MEDIA_ITEMS.forEach((item, idx) => track.appendChild(createGalleryCardElement(item, idx)));
-
-            const originals = Array.from(track.children);
-            originals.forEach((origCard, idx) => {
-                const itemData = GALLERY_MEDIA_ITEMS[idx];
-                const clone = origCard.cloneNode(true);
-                clone.setAttribute('aria-hidden', 'true');
-                clone.classList.add('scroll-clone');
-                const cloneMediaBox = clone.querySelector('.gallery-media-box');
-                const cloneVideo = clone.querySelector('video');
-                const cloneImg = clone.querySelector('img');
-                const cloneFrame = clone.querySelector('iframe');
-                if (cloneFrame && itemData && itemData.type === 'youtube') {
-                    const preview = document.createElement('a');
-                    preview.href = `https://www.youtube.com/watch?v=${encodeURIComponent(itemData.videoId)}`;
-                    preview.target = '_blank';
-                    preview.rel = 'noopener noreferrer';
-                    preview.style.cssText = 'display:block;width:100%;height:100%;';
-                    const previewImg = document.createElement('img');
-                    previewImg.src = `https://img.youtube.com/vi/${encodeURIComponent(itemData.videoId)}/hqdefault.jpg`;
-                    previewImg.alt = itemData.title || 'स्वागत गीत';
-                    previewImg.style.cssText = 'width:100%;height:100%;object-fit:cover;';
-                    preview.appendChild(previewImg);
-                    cloneFrame.replaceWith(preview);
-                }
-                if (cloneVideo && itemData && cloneMediaBox) {
-                    cloneVideo.addEventListener('error', () => replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx));
-                    cloneVideo.addEventListener('loadedmetadata', () => {
-                        if (!cloneVideo.videoWidth && !cloneVideo.videoHeight) replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx);
-                    });
-                }
-                if (cloneImg) {
-                    const fallbackPhoto = (itemData && itemData.fallback) || FALLBACK_PHOTOS[idx % FALLBACK_PHOTOS.length];
-                    cloneImg.addEventListener('error', function () { this.onerror = null; this.src = fallbackPhoto; });
-                    cloneImg.addEventListener('click', function () { openLightbox(this); });
-                }
-                track.appendChild(clone);
+            const photoGrid = document.getElementById('photoGalleryGrid');
+            const videoGrid = document.getElementById('videoGalleryGrid');
+            if (!photoGrid || !videoGrid) return;
+            photoGrid.innerHTML = '';
+            videoGrid.innerHTML = '';
+            GALLERY_MEDIA_ITEMS.forEach((item, idx) => {
+                const target = item.type === 'image' ? photoGrid : videoGrid;
+                target.appendChild(createGalleryCardElement(item, idx));
             });
         }
 
@@ -2460,7 +2426,6 @@
             restoreSavedOfficialPhotos();
             renderGalleryItems();
             initInteractiveAutoScroll('statsTrack', 'statsWrapper', 1.1);
-            initInteractiveAutoScroll('galleryTrack', 'galleryWrapper', 1.4);
             initInteractiveAutoScroll('projectsTrack', 'projectsWrapper', 1.1);
 
             document.querySelectorAll('img').forEach(img => {
