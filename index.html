@@ -481,6 +481,51 @@
         .copyright { text-align: center; border-top: 1px solid rgba(148, 163, 184, 0.28); padding-top: 20px; font-size: 0.85rem; }
 
         .hidden, .search-hidden { display: none !important; }
+
+        /* सूक्ष्म रंगसंगती सुधारणा: मूळ निळा-केशरी-हिरवा थीम कायम */
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --primary-light: #2857b8;
+            --secondary: #b94a16;
+            --secondary-light: #d96824;
+            --accent: #0f766e;
+            --accent-light: #0d9488;
+            --gold: #b7791f;
+            --light-bg: #f5f7fb;
+            --surface-soft: #f8fafc;
+            --border: #d5deea;
+        }
+        /* केशरी/सोनेरी रंग फक्त ठळक कृती व निवडक हायलाइटसाठी */
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        select:focus-visible, textarea:focus-visible, summary:focus-visible {
+            outline: 3px solid rgba(13, 148, 136, .38);
+            outline-offset: 3px;
+        }
+        .btn, .btn-accent, .social-link-tab, .agri-link-btn,
+        .rti-toggle-pill, button {
+            transition: background-color .2s ease, box-shadow .2s ease,
+                        transform .2s ease, filter .2s ease;
+        }
+        .btn:hover, .btn-accent:hover, .social-link-tab:hover,
+        .agri-link-btn:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 5px 14px rgba(23, 37, 84, .16);
+            transform: translateY(-1px);
+        }
+        .card, .stat-card, .gallery-card, .official-card,
+        .scheme-card, .project-card {
+            border-color: var(--border);
+        }
+        ::selection { background: #dbeafe; color: #172554; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
     </style>
 </head>
 <body>
