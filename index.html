@@ -1776,6 +1776,7 @@
         const FALLBACK_PHOTOS = ['grampanchayat.jpeg', 'AROGY SHIBIR.jpeg', 'CC ROAD.jpeg', 'BIRTHDAY.jpeg'];
 
         const GALLERY_MEDIA_ITEMS = [
+            { type: 'youtube', videoId: 'aFF1lAeecyU', title: 'ग्रामपंचायत तल्हारी – स्वागत गीत' },
             { type: 'image', src: 'grampanchayat.jpeg', fallback: 'CC ROAD.jpeg' },
             { type: 'image', src: 'AROGY SHIBIR.jpeg', fallback: 'grampanchayat.jpeg' },
             { type: 'image', src: 'BIRTHDAY.jpeg', fallback: 'grampanchayat.jpeg' },
@@ -1971,7 +1972,24 @@
             mediaBox.className = 'gallery-media-box';
             const fallbackPhoto = item.fallback || FALLBACK_PHOTOS[index % FALLBACK_PHOTOS.length];
 
-            if (item.type === 'video') {
+            if (item.type === 'youtube') {
+                const frame = document.createElement('iframe');
+                frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.videoId)}?rel=0`;
+                frame.title = item.title || 'स्वागत गीत';
+                frame.loading = 'lazy';
+                frame.referrerPolicy = 'strict-origin-when-cross-origin';
+                frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                frame.allowFullscreen = true;
+                frame.style.cssText = 'width:100%;height:100%;border:0;display:block;';
+                mediaBox.appendChild(frame);
+                const caption = document.createElement('div');
+                caption.className = 'gallery-video-caption';
+                caption.textContent = item.title || 'स्वागत गीत';
+                caption.style.cssText = 'padding:9px 10px;text-align:center;font-weight:700;color:var(--primary);background:var(--white);';
+                card.appendChild(mediaBox);
+                card.appendChild(caption);
+                return card;
+            } else if (item.type === 'video') {
                 const video = document.createElement('video');
                 video.src = item.src;
                 video.poster = item.poster || fallbackPhoto;
@@ -2010,6 +2028,20 @@
                 const cloneMediaBox = clone.querySelector('.gallery-media-box');
                 const cloneVideo = clone.querySelector('video');
                 const cloneImg = clone.querySelector('img');
+                const cloneFrame = clone.querySelector('iframe');
+                if (cloneFrame && itemData && itemData.type === 'youtube') {
+                    const preview = document.createElement('a');
+                    preview.href = `https://www.youtube.com/watch?v=${encodeURIComponent(itemData.videoId)}`;
+                    preview.target = '_blank';
+                    preview.rel = 'noopener noreferrer';
+                    preview.style.cssText = 'display:block;width:100%;height:100%;';
+                    const previewImg = document.createElement('img');
+                    previewImg.src = `https://img.youtube.com/vi/${encodeURIComponent(itemData.videoId)}/hqdefault.jpg`;
+                    previewImg.alt = itemData.title || 'स्वागत गीत';
+                    previewImg.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+                    preview.appendChild(previewImg);
+                    cloneFrame.replaceWith(preview);
+                }
                 if (cloneVideo && itemData && cloneMediaBox) {
                     cloneVideo.addEventListener('error', () => replaceVideoWithFallbackImage(cloneMediaBox, itemData, idx));
                     cloneVideo.addEventListener('loadedmetadata', () => {
