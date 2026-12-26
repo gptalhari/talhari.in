@@ -306,6 +306,52 @@
         .gp-hero-card img { width: 100%; height: auto; max-height: 360px; object-fit: contain; border-radius: 11px; display: block; margin: 0 auto; background: rgba(15, 23, 42, 0.16); }
         .gp-hero-caption { margin-top: 10px; font-size: 0.92rem; font-weight: 700; color: #ffffff; }
 
+        /* Hero layout: welcome + weather on left, village photo on right */
+        .hero-inner {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+        .hero-left-column {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 18px;
+        }
+        .hero-copy { min-width: 0; }
+        .hero-left-column .talhari-weather-card {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+        }
+        .gp-hero-card {
+            grid-column: auto;
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            min-height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-self: stretch;
+        }
+        .gp-hero-card img {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            max-height: none;
+            flex: 1 1 auto;
+            object-fit: cover;
+            object-position: center;
+        }
+        @media (max-width: 850px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 22px; }
+            .hero-left-column { gap: 16px; }
+            .gp-hero-card { min-height: 280px; }
+            .gp-hero-card img { min-height: 280px; max-height: 360px; }
+        }
         .container { max-width: 1380px; margin: 0 auto; padding: 34px 3%; }
         .section-title { color: var(--primary-dark); font-size: 1.5rem; font-weight: 800; border-left: 5px solid var(--secondary); padding-left: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
@@ -570,7 +616,8 @@
 
     <section id="home" class="hero">
         <div class="hero-inner">
-            <div>
+            <div class="hero-left-column">
+              <div class="hero-copy">
                 <h2 class="lang-mr">ग्रामपंचायत तल्हारी मध्ये आपले सहर्ष स्वागत आहे!</h2>
                 <h2 class="lang-hi hidden">ग्रामपंचायत तलहारी में आपका हार्दिक स्वागत है!</h2>
                 <h2 class="lang-en hidden">Welcome to Gram Panchayat Talhari!</h2>
@@ -612,6 +659,7 @@
                 <div class="weather-footer"><span id="talhariWeatherUpdated">हवामान माहिती मिळवत आहे...</span><button type="button" onclick="loadTalhariWeather()" aria-label="Refresh weather">↻ <span class="lang-mr">रिफ्रेश</span><span class="lang-hi hidden">रिफ्रेश</span><span class="lang-en hidden">Refresh</span></button></div>
                 <small class="weather-source">स्रोत: Open-Meteo · तल्हारी गावाच्या अंदाजे मध्यवर्ती स्थानावर आधारित</small>
             </div>
+            </div><!-- /.hero-left-column -->
             <div class="gp-hero-card">
                 <img src="grampanchayat.jpeg" alt="" onerror="this.onerror=null;this.src='CC ROAD.jpeg';">
                 <div class="gp-hero-caption lang-mr">ग्रामपंचायत तल्हारी (ता. किनवट, जि. नांदेड - ४३१८०३)</div>
