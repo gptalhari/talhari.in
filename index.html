@@ -280,8 +280,8 @@
             border-bottom: 4px solid var(--gold);
             overflow: hidden;
         }
-        .hero-inner { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch; gap: 26px; }
-        @media(max-width: 850px) { .hero-inner { text-align: center; } .hero-cta-row { justify-content: center; } }
+        .hero-inner { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center; }
+        @media(max-width: 850px) { .hero-inner { grid-template-columns: 1fr; text-align: center; } .hero-cta-row { justify-content: center; } }
         .hero h2 { font-size: 2.05rem; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
         .hero p { font-size: 1.03rem; margin-bottom: 18px; color: #eff6ff; }
         .suvichar-box { background: rgba(15, 23, 42, 0.42); display: inline-block; padding: 11px 22px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.28); font-size: 0.95rem; margin-bottom: 20px; }
@@ -302,9 +302,8 @@
         .weather-footer button { border:1px solid #cbd5e1; border-radius:20px; padding:5px 10px; background:#fff; color:#1e3a8a; font-weight:700; cursor:pointer; }
         @media(max-width:850px) { .talhari-weather-card { margin-left:auto; margin-right:auto; text-align:left; } }
 
-        .gp-hero-card { width: min(100%, 1000px); margin: 0 auto; background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.38); border-radius: 16px; padding: 12px; text-align: center; box-shadow: var(--shadow-lg); }
-        .gp-hero-card img { width: 100%; height: clamp(220px, 32vw, 390px); object-fit: contain; object-position: center; border-radius: 11px; display: block; margin: 0 auto; background: rgba(15, 23, 42, 0.16); }
-        @media(max-width: 600px) { .gp-hero-card { padding: 8px; } .gp-hero-card img { height: auto; max-height: 280px; } }
+        .gp-hero-card { grid-column: 1 / -1; width: 100%; max-width: 1120px; margin: 2px auto 0; background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.38); border-radius: 16px; padding: 12px; text-align: center; box-shadow: var(--shadow-lg); }
+        .gp-hero-card img { width: 100%; height: auto; max-height: 360px; object-fit: contain; border-radius: 11px; display: block; margin: 0 auto; background: rgba(15, 23, 42, 0.16); }
         .gp-hero-caption { margin-top: 10px; font-size: 0.92rem; font-weight: 700; color: #ffffff; }
 
         .container { max-width: 1380px; margin: 0 auto; padding: 34px 3%; }
@@ -590,6 +589,28 @@
                     <a href="#gallery" class="btn" style="background: #ffffff; color: var(--primary-dark);">🖼️ <span class="lang-mr">छायाचित्रे व व्हिडिओ पहा</span><span class="lang-hi hidden">फ़ोटो और वीडियो देखें</span><span class="lang-en hidden">View Photo & Video Gallery</span></a>
                     <a href="?weather=1" target="_blank" rel="noopener noreferrer" class="btn btn-accent">🌤️ <span class="lang-mr">तल्हारीचे आजचे हवामान</span><span class="lang-hi hidden">तलहारी का आज का मौसम</span><span class="lang-en hidden">Today's Weather in Talhari</span></a>
                 </div>
+            </div>
+            <div id="talhari-weather" class="talhari-weather-card" aria-live="polite">
+                <div class="weather-heading">
+                    <div>
+                        <strong class="lang-mr">🌤️ तल्हारी गावाचे थेट हवामान</strong>
+                        <strong class="lang-hi hidden">🌤️ तलहारी गांव का लाइव मौसम</strong>
+                        <strong class="lang-en hidden">🌤️ Live Weather — Talhari</strong>
+                        <small>Talhari, Kinwat, Nanded · 19.3457°N, 78.0730°E</small>
+                    </div>
+                    <span id="talhariWeatherIcon" class="weather-main-icon">⛅</span>
+                </div>
+                <div class="weather-current">
+                    <span id="talhariTemperature">--°C</span>
+                    <span id="talhariWeatherDescription">हवामान लोड होत आहे...</span>
+                </div>
+                <div class="weather-details">
+                    <div><small class="lang-mr">जाणवणारे तापमान</small><small class="lang-hi hidden">महसूस तापमान</small><small class="lang-en hidden">Feels like</small><strong id="talhariFeelsLike">--°C</strong></div>
+                    <div><small class="lang-mr">आर्द्रता</small><small class="lang-hi hidden">नमी</small><small class="lang-en hidden">Humidity</small><strong id="talhariHumidity">--%</strong></div>
+                    <div><small class="lang-mr">वाऱ्याचा वेग</small><small class="lang-hi hidden">हवा की गति</small><small class="lang-en hidden">Wind speed</small><strong id="talhariWind">-- km/h</strong></div>
+                </div>
+                <div class="weather-footer"><span id="talhariWeatherUpdated">हवामान माहिती मिळवत आहे...</span><button type="button" onclick="loadTalhariWeather()" aria-label="Refresh weather">↻ <span class="lang-mr">रिफ्रेश</span><span class="lang-hi hidden">रिफ्रेश</span><span class="lang-en hidden">Refresh</span></button></div>
+                <small class="weather-source">स्रोत: Open-Meteo · तल्हारी गावाच्या अंदाजे मध्यवर्ती स्थानावर आधारित</small>
             </div>
             <div class="gp-hero-card">
                 <img src="grampanchayat.jpeg" alt="" onerror="this.onerror=null;this.src='CC ROAD.jpeg';">
@@ -1650,6 +1671,7 @@
                 updated.textContent = 'इंटरनेट कनेक्शन तपासा.';
             }
         }
+        document.addEventListener('DOMContentLoaded', loadTalhariWeather);
 
         const OFFICIAL_STORAGE_PREFIX = 'gp_talhari_official_photo_';
         const OFFICIAL_ROLES = [
