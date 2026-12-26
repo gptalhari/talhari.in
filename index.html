@@ -368,13 +368,14 @@
         tr:nth-child(even) { background-color: #f8fafc; }
 
         details.rti-dropdown { width: 100%; }
-        summary.rti-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--primary-dark); font-size: 1.15rem; font-weight: 800; padding: 4px 0; }
+        summary.rti-summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--primary-dark); font-size: 1.15rem; font-weight: 800; padding: 4px 0; user-select: none; }
         summary.rti-summary::-webkit-details-marker { display: none; }
         .rti-summary-sub { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted-text); margin-top: 2px; }
         .rti-toggle-pill { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--white); font-size: 0.82rem; font-weight: 700; padding: 6px 15px; border-radius: 20px; white-space: nowrap; }
         details.rti-dropdown[open] .rti-toggle-pill { background: linear-gradient(135deg, var(--secondary), var(--gold)); }
         .rti-dropdown-body { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
-        .rti-meta-bar { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 9px; margin-bottom: 16px; font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .rti-meta-bar { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 9px; margin-bottom: 16px; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .rti-note { font-size: 0.85rem; color: #78350f; margin-top: 12px; background: #fffbeb; border: 1px solid #fde68a; padding: 10px 14px; border-radius: 8px; }
 
         .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
         .badge-done { background: #ccfbf1; color: #115e59; border: 1px solid #5eead4; }
@@ -402,6 +403,11 @@
             body.printing-token .printing-active-receipt * { visibility: visible; }
             body.printing-token .printing-active-receipt { position: fixed; left: 0; top: 0; width: 100%; margin: 0; border: 2px solid #0f172a; background: #ffffff; }
             body.printing-token .token-actions { display: none !important; }
+
+            body.printing-rti * { visibility: hidden; }
+            body.printing-rti #rti-4-1-b,
+            body.printing-rti #rti-4-1-b * { visibility: visible; }
+            body.printing-rti #rti-4-1-b { position: static; width: 100%; box-shadow: none; border: none; }
         }
 
         .lightbox-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.92); z-index: 9999; align-items: center; justify-content: center; padding: 20px; flex-direction: column; }
@@ -774,7 +780,9 @@
                     <div style="font-size: 0.78rem; font-weight: 700; color: var(--primary-dark); margin-top: 6px;">स्कॅन करून ई-लायब्ररी उघडा</div>
                 </div>
             </div>
-        </section><section id="projects">
+        </section>
+
+        <section id="projects">
             <h2 class="section-title">
                 <span class="lang-mr">३. भाग : विकास कामे</span>
                 <span class="lang-hi hidden">3. भाग : विकास कार्य</span>
@@ -838,7 +846,7 @@
                         <div class="scheme-acc-body">
                             <p><strong>लाभ:</strong> पक्के घर बांधण्यासाठी ₹१,२०,००० (डोंगरी/नक्षलग्रस्त भागात ₹१,३०,०००) + मनरेगा मजुरी + शौचालय अनुदान.</p>
                             <p><strong>पात्रतेचे निकष:</strong> बेघर किंवा कच्चे घर असणारे कुटुंब, SECC-2011 / आवास प्लस यादीत नाव असणे आवश्यक, कुटुंबाकडे यापूर्वी पक्के घर नसावे.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, जॉब कार्ड (मनरेगा), जागेचा उतारा (नमुना नं. ८ / ७/१२), रेशन कार्ड व पासपोर्ट फोटो.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> ओळखपत्र/पुरावा, बँक पासबुक, जॉब कार्ड (मनरेगा), जागेचा उतारा (नमुना नं. ८ / ७/१२), रेशन कार्ड व पासपोर्ट फोटो.</p>
                             <div class="scheme-links-row">
                                 <a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx" target="_blank" class="scheme-action-link" style="background-color: #c2410c;">🌐 PMAY-G Login</a>
                                 <a href="https://pmayg.dord.gov.in/netiay/advancesearch.aspx" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🔍 लाभार्थी यादी</a>
@@ -850,21 +858,21 @@
                         <summary>रमाई आवास योजना (अनुसूचित जाती / नवबौद्ध) — तल्हारी लाभार्थी: ०८</summary>
                         <div class="scheme-acc-body">
                             <p><strong>पात्रतेचे निकष:</strong> अनुसूचित जाती (SC) किंवा नवबौद्ध प्रवर्गातील, महाराष्ट्राचे किमान १५ वर्षे रहिवासी, वार्षिक उत्पन्न मर्यादा ₹१.२० लाख (ग्रामीण), स्वतःचे पक्के घर नसावे.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी दाखला, आधार कार्ड, बँक पासबुक, जागेचा नमुना नं. ८ / ७/१२.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी दाखला, बँक पासबुक, जागेचा नमुना नं. ८ / ७/१२.</p>
                         </div>
                     </details>
                     <details class="scheme-acc">
                         <summary>शबरी आवास योजना (अनुसूचित जमाती - आदिवासी) — तल्हारी लाभार्थी: ३२</summary>
                         <div class="scheme-acc-body">
                             <p><strong>पात्रतेचे निकष:</strong> अनुसूचित जमाती (ST) प्रवर्गातील कुटुंब, महाराष्ट्राचे रहिवासी, स्वतःचे पक्के घर नसलेले व ग्रामसभेने निवडलेले लाभार्थी.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> अनुसूचित जमाती (ST) जात प्रमाणपत्र, आधार कार्ड, रेशन कार्ड, उत्पन्नाचा दाखला, जागेचा पुरावा, बँक पासबुक.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> अनुसूचित जमाती (ST) जात प्रमाणपत्र, रेशन कार्ड, उत्पन्नाचा दाखला, जागेचा पुरावा, बँक पासबुक.</p>
                         </div>
                     </details>
                     <details class="scheme-acc">
                         <summary>मोदी आवास योजना (इतर मागासवर्ग - OBC) — तल्हारी लाभार्थी: २२</summary>
                         <div class="scheme-acc-body">
                             <p><strong>पात्रतेचे निकष:</strong> इतर मागासवर्ग (OBC) प्रवर्गातील, वार्षिक उत्पन्न ₹१.२० लाखांपेक्षा कमी, कुटुंबाकडे पक्के घर नसावे.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> OBC जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी प्रमाणपत्र, आधार कार्ड, रेशन कार्ड, जागेचा उतारा व बँक पासबुक.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> OBC जातीचा दाखला, उत्पन्नाचा दाखला, रहिवासी प्रमाणपत्र, रेशन कार्ड, जागेचा उतारा व बँक पासबुक.</p>
                         </div>
                     </details>
                 </div>
@@ -875,7 +883,7 @@
                         <div class="scheme-acc-body">
                             <p><strong>लाभ:</strong> पात्र महिलांना दरमहा ₹१,५०० थेट बँक खात्यात (DBT).</p>
                             <p><strong>पात्रतेचे निकष:</strong> महाराष्ट्राची रहिवासी महिला, वय २१ ते ६५ वर्षे, कौटुंबिक वार्षिक उत्पन्न ₹२.५० लाखांपेक्षा कमी, कुटुंबात आयकरदाता नसावा व चारचाकी वाहन (ट्रॅक्टर वगळता) नसावे.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, रहिवासी दाखला / जन्म प्रमाणपत्र / शाळा सोडल्याचा दाखला, रेशन कार्ड (पिवळे/केशरी) किंवा उत्पन्नाचा दाखला, बँक पासबुक (आधार लिंक), हमीपत्र.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> रहिवासी दाखला / जन्म प्रमाणपत्र / शाळा सोडल्याचा दाखला, रेशन कार्ड (पिवळे/केशरी) किंवा उत्पन्नाचा दाखला, बँक पासबुक, हमीपत्र.</p>
                             <div class="scheme-links-row">
                                 <a href="https://ladakibahin.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #c2410c;">🌐 अधिकृत पोर्टल</a>
                             </div>
@@ -885,14 +893,14 @@
                         <summary>प्रधानमंत्री उज्ज्वला योजना (मोफत गॅस कनेक्शन) — तल्हारी लाभार्थी: ३२५</summary>
                         <div class="scheme-acc-body">
                             <p><strong>पात्रतेचे निकष:</strong> दारिद्र्यरेषेखालील (BPL) / अंत्योदय / अनुसूचित जाती-जमाती कुटुंबातील १८ वर्षांवरील महिला, ज्यांच्या घरात यापूर्वी गॅस कनेक्शन नाही.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, रेशन कार्ड, बँक पासबुक व पासपोर्ट आकाराचे फोटो.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> रेशन कार्ड, बँक पासबुक व पासपोर्ट आकाराचे फोटो.</p>
                         </div>
                     </details>
                     <details class="scheme-acc">
                         <summary>लेक लाडकी योजना / सुकन्या समृद्धी योजना</summary>
                         <div class="scheme-acc-body">
                             <p><strong>पात्रतेचे निकष (लेक लाडकी):</strong> पिवळे किंवा केशरी रेशन कार्डधारक कुटुंबात १ एप्रिल २०२३ नंतर जन्मलेल्या मुलींसाठी टप्प्याटप्प्याने एकूण ₹१,०१,००० चे अर्थसहाय्य.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> मुलीचा जन्म दाखला, आई-वडिलांचे आधार कार्ड, रेशन कार्ड, बँक पासबुक व शाळेचे बोनाफाईड (पुढील टप्प्यांसाठी).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> मुलीचा जन्म दाखला, रेशन कार्ड, बँक पासबुक व शाळेचे बोनाफाईड (पुढील टप्प्यांसाठी).</p>
                         </div>
                     </details>
                 </div>
@@ -903,7 +911,7 @@
                         <div class="scheme-acc-body">
                             <p><strong>लाभ:</strong> प्रत्येक ग्रामीण कुटुंबास वर्षाला १०० दिवस अकुशल रोजगाराची हमी; तसेच सिंचन विहीर, फळबाग, गोठा व शोषखड्डा यांसारखी वैयक्तिक कामे.</p>
                             <p><strong>पात्रतेचे निकष:</strong> १८ वर्षांवरील कोणताही ग्रामीण नागरिक जो अकुशल काम करण्यास तयार आहे.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, रेशन कार्ड (वैयक्तिक कामांसाठी ७/१२ व ८-अ उतारा आवश्यक).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> बँक पासबुक, रेशन कार्ड (वैयक्तिक कामांसाठी ७/१२ व ८-अ उतारा आवश्यक).</p>
                             <div class="scheme-links-row">
                                 <a href="https://vbgramg.dord.gov.in/vbgramg/home.aspx" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">🌐 मनरेगा पोर्टल</a>
                             </div>
@@ -913,8 +921,8 @@
                         <summary>पीएम किसान सन्मान निधी (PM-KISAN) व नमो शेतकरी योजना</summary>
                         <div class="scheme-acc-body">
                             <p><strong>लाभ:</strong> पात्र शेतकरी कुटुंबाला वार्षिक ₹६,००० (PM-KISAN) + ₹६,००० (नमो शेतकरी महासन्मान निधी) = एकूण ₹१२,०००.</p>
-                            <p><strong>पात्रतेचे निकष:</strong> स्वतःच्या नावावर शेतजमीन असणे आवश्यक, e-KYC व बँक खाते आधारशी लिंक (NPCI) असणे बंधनकारक, आयकरदाता नसावा.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> ७/१२ व ८-अ उतारा, आधार कार्ड, बँक पासबुक व मोबाईल नंबर.</p>
+                            <p><strong>पात्रतेचे निकष:</strong> स्वतःच्या नावावर शेतजमीन असणे आवश्यक, e-KYC व बँक खाते लिंक असणे बंधनकारक, आयकरदाता नसावा.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> ७/१२ व ८-अ उतारा, बँक पासबुक व मोबाईल नंबर.</p>
                             <div class="scheme-links-row">
                                 <a href="https://pmkisan.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #166534;">🌐 PM-KISAN पोर्टल</a>
                             </div>
@@ -924,7 +932,7 @@
                         <summary>मुख्यमंत्री ग्रामीण पशुधन उद्योजकता / किसान क्रेडिट कार्ड (KCC) व पीक विमा</summary>
                         <div class="scheme-acc-body">
                             <p><strong>पात्रतेचे निकष:</strong> पोल्ट्री, शेळीपालन, दुग्धव्यवसाय यासाठी स्वतःची/भाडेतत्त्वावरील जागा (७/१२), ग्रामपंचायत NOC व प्रशिक्षण/अनुभव; पीक विम्यासाठी चालू हंगामाचा पीक पेरा.</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> ७/१२ उतारा, आधार कार्ड, बँक पासबुक, ग्रामपंचायत ना-हरकत प्रमाणपत्र (NOC), प्रकल्प अहवाल.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> ७/१२ उतारा, बँक पासबुक, ग्रामपंचायत ना-हरकत प्रमाणपत्र (NOC), प्रकल्प अहवाल.</p>
                             <div class="scheme-links-row">
                                 <a href="https://pmfby.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🌐 पीक विमा (PMFBY)</a>
                                 <a href="https://mahadbt.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #0369a1;">🌐 MahaDBT कृषी योजना</a>
@@ -939,7 +947,7 @@
                         <div class="scheme-acc-body">
                             <p><strong>लाभ:</strong> कुटुंबास दरवर्षी ₹५ लाखांपर्यंत मोफत उपचाराचे आरोग्य विमा संरक्षण.</p>
                             <p><strong>पात्रतेचे निकष:</strong> पिवळे, केशरी व पांढरे रेशन कार्डधारक सर्व पात्र कुटुंबे (महाराष्ट्र शासनाच्या विस्तारित योजनेनुसार).</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> रेशन कार्ड, आधार कार्ड व नोंदणीकृत मोबाईल नंबर.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> रेशन कार्ड व नोंदणीकृत मोबाईल नंबर.</p>
                             <div class="scheme-links-row">
                                 <a href="https://beneficiary.nha.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #0f766e;">🌐 आयुष्मान कार्ड डाउनलोड</a>
                             </div>
@@ -950,14 +958,14 @@
                         <div class="scheme-acc-body">
                             <p><strong>लाभ:</strong> पात्र निराधार, विधवा, दिव्यांग व ज्येष्ठ नागरिकांना दरमहा ₹१,५०० पेन्शन.</p>
                             <p><strong>पात्रतेचे निकष:</strong> महाराष्ट्राचे किमान १५ वर्षे रहिवासी; वय ६५ वर्षे किंवा अधिक (श्रावणबाळ), किंवा निराधार/विधवा/दिव्यांग/गंभीर आजारी व्यक्ती; वार्षिक कौटुंबिक उत्पन्न मर्यादा ₹२१,००० ते ₹५०,००० (वर्गवारीनुसार).</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> वयाचा पुरावा, उत्पन्नाचा दाखला, रहिवासी दाखला, आधार कार्ड, बँक पासबुक, विधवा असल्यास पतीचा मृत्यू दाखला / दिव्यांग असल्यास प्रमाणपत्र.</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> वयाचा पुरावा, उत्पन्नाचा दाखला, रहिवासी दाखला, बँक पासबुक, विधवा असल्यास पतीचा मृत्यू दाखला / दिव्यांग असल्यास प्रमाणपत्र.</p>
                         </div>
                     </details>
                     <details class="scheme-acc">
                         <summary>स्वच्छ भारत मिशन (वैयक्तिक शौचालय अनुदान) व पीएम सूर्यघर मोफत वीज योजना</summary>
                         <div class="scheme-acc-body">
                             <p><strong>पात्रतेचे निकष:</strong> ज्यांच्या घरात शौचालय नाही अशा कुटुंबांना ₹१२,००० अनुदान (SBM); स्वतःचे छत व वीज कनेक्शन असलेल्या घरांसाठी सौर ऊर्जेवर शासकीय सबसिडी (PM Surya Ghar).</p>
-                            <p><strong>आवश्यक कागदपत्रे:</strong> आधार कार्ड, बँक पासबुक, घरपट्टी/नमुना ८ उतारा, वीज बिल (सूर्यघर साठी).</p>
+                            <p><strong>आवश्यक कागदपत्रे:</strong> बँक पासबुक, घरपट्टी/नमुना ८ उतारा, वीज बिल (सूर्यघर साठी).</p>
                             <div class="scheme-links-row">
                                 <a href="https://sjsa.maharashtra.gov.in/" target="_blank" class="scheme-action-link" style="background-color: #1e3a8a;">🌐 सामाजिक न्याय विभाग</a>
                             </div>
@@ -1029,6 +1037,7 @@
             </section>
         </div>
 
+        <!-- ७अ. माहितीचा अधिकार अधिनियम, २००५ — कलम ४(१)(ख) (१ ते १७ मुद्दे) -->
         <section id="rti-4-1-b" class="card" style="margin-bottom: 35px;">
             <details id="rtiDetails" class="rti-dropdown">
                 <summary class="rti-summary" onclick="updateRtiToggleLabel()">
@@ -1040,42 +1049,231 @@
                         <span class="rti-summary-sub lang-hi hidden">1 से 17 बिंदुओं का विवरण देखने के लिए यहाँ क्लिक करें</span>
                         <span class="rti-summary-sub lang-en hidden">Click here to view details of Points 1 to 17</span>
                     </div>
-                    <span class="rti-toggle-pill" id="rtiTogglePill">▼ पहा</span>
+                    <span class="rti-toggle-pill" id="rtiTogglePill">▼ पहा / Open</span>
                 </summary>
+
                 <div class="rti-dropdown-body">
                     <div class="rti-meta-bar">
-                        <div><strong>ग्रामपंचायत कार्यालय:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ &nbsp;|&nbsp; <strong>ई-मेल:</strong> tallasigp@gmail.com</div>
+                        <div class="lang-mr">
+                            <strong>ग्रामपंचायत कार्यालय:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ &nbsp;|&nbsp;
+                            <strong>जनगणना कोड:</strong> ५४४३६४ &nbsp;|&nbsp;
+                            <strong>ई-मेल:</strong> tallasigp@gmail.com
+                        </div>
+                        <div class="lang-hi hidden">
+                            <strong>ग्रामपंचायत कार्यालय:</strong> तलहारी, ता. किनवट, जि. नांदेड - 431803 &nbsp;|&nbsp;
+                            <strong>ई-मेल:</strong> tallasigp@gmail.com
+                        </div>
+                        <div class="lang-en hidden">
+                            <strong>Gram Panchayat Office:</strong> Talhari, Tal. Kinwat, Dist. Nanded - 431803 &nbsp;|&nbsp;
+                            <strong>Census Code:</strong> 544364 &nbsp;|&nbsp;
+                            <strong>Email:</strong> tallasigp@gmail.com
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <a href="rti-4-1-b.pdf" target="_blank" download="rti-4-1-b.pdf" class="btn btn-accent" style="font-size: 0.85rem; padding: 7px 14px;">
+                                <span class="lang-mr">📄 अधिकृत PDF डाउनलोड करा</span>
+                                <span class="lang-hi hidden">📄 अधिकृत PDF डाउनलोड करें</span>
+                                <span class="lang-en hidden">📄 Download Official PDF</span>
+                            </a>
+                            <button type="button" class="btn" style="font-size: 0.85rem; padding: 7px 14px;" onclick="printRtiSection()">
+                                <span class="lang-mr">🖨️ प्रिंट / PDF सेव्ह</span>
+                                <span class="lang-hi hidden">🖨️ प्रिंट / PDF सेव</span>
+                                <span class="lang-en hidden">🖨️ Print / Save PDF</span>
+                            </button>
+                        </div>
                     </div>
+
                     <div class="table-responsive">
                         <table id="rtiTable">
-                            <thead><tr><th style="width: 75px;">अ.क्र.</th><th style="width: 28%;">विषय</th><th>ग्रामपंचायत तल्हारी चा तपशील</th></tr></thead>
+                            <thead>
+                                <tr>
+                                    <th style="width: 85px;">
+                                        <span class="lang-mr">अ.क्र.</span>
+                                        <span class="lang-hi hidden">क्र.</span>
+                                        <span class="lang-en hidden">Sr. No.</span>
+                                    </th>
+                                    <th style="width: 28%;">
+                                        <span class="lang-mr">कलम ४(१)(ख) अंतर्गत विषय</span>
+                                        <span class="lang-hi hidden">धारा 4(1)(b) के अंतर्गत विषय</span>
+                                        <span class="lang-en hidden">Section 4(1)(b) Subject</span>
+                                    </th>
+                                    <th>
+                                        <span class="lang-mr">ग्रामपंचायत तल्हारी चा तपशील</span>
+                                        <span class="lang-hi hidden">ग्रामपंचायत तलहारी का विवरण</span>
+                                        <span class="lang-en hidden">Gram Panchayat Talhari Details</span>
+                                    </th>
+                                </tr>
+                            </thead>
                             <tbody>
-                                <tr><td><strong>१</strong></td><td><strong>संस्थेचा तपशील, कार्ये व कर्तव्ये</strong></td><td>ग्रामपंचायत कार्यालय तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ (जनगणना कोड ५४४३६४; समावेश: तल्हारी व झळकवाडी).</td></tr>
-                                <tr><td><strong>२</strong></td><td><strong>अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये</strong></td><td>सरपंच, उपसरपंच, ग्रामपंचायत अधिकारी/ग्रामसेवक व कर्मचारी यांचे विहित कर्तव्ये.</td></tr>
-                                <tr><td><strong>३</strong></td><td><strong>निर्णय प्रक्रिया</strong></td><td>ग्रामसभा आणि विहित कार्यपद्धतीनुसार निर्णय घेतले जातात.</td></tr>
-                                <tr><td><strong>४</strong></td><td><strong>निश्चित केलेली मानके</strong></td><td>जन्म/मृत्यू/विवाह/नमुना ८: ३ ते ७ कार्यदिवस; बांधकाम परवाना/NOC: १५ ते ३० कार्यदिवस; तक्रार निवारण: ७ ते १५ दिवस.</td></tr>
-                                <tr><td><strong>५</strong></td><td><strong>नियम व विनियम</strong></td><td>महाराष्ट्र ग्रामपंचायत अधिनियम १९५९, लेखासंहिता २०११, RTS २०१५, RTI २००५ व शासन निर्णय.</td></tr>
-                                <tr><td><strong>६</strong></td><td><strong>दस्तऐवजांचे प्रवर्ग</strong></td><td>इतिवृत्त रजिस्टर, नमुना नं. ८ व ९, जन्म-मृत्यू नोंदवही, रोकड वही व M.B.</td></tr>
-                                <tr><td><strong>७</strong></td><td><strong>जनतेचा सहभाग</strong></td><td>GPDP व लाभार्थी निवड ग्रामसभेच्या मान्यतेने केली जाते.</td></tr>
-                                <tr><td><strong>८</strong></td><td><strong>समित्यांची माहिती</strong></td><td>पाणीपुरवठा व स्वच्छता, शालेय व्यवस्थापन व आरोग्य/पोषण, तंटामुक्त गाव व जैवविविधता समिती.</td></tr>
-                                <tr><td><strong>९</strong></td><td><strong>अधिकारी निर्देशिका</strong></td><td>सरपंच: सौ. जयश्री देविदास झळके (९०२२७२९९८१) | ग्रामसेवक: श्री अनिल बिलोलवार (९४२३१७८४४२).</td></tr>
-                                <tr><td><strong>१०</strong></td><td><strong>मासिक वेतन</strong></td><td>जि.प. नांदेड वेतनश्रेणी व शासन नियमानुसार.</td></tr>
-                                <tr><td><strong>११</strong></td><td><strong>अर्थसंकल्पीय तरतूद</strong></td><td>स्वनिधी, १५ वा वित्त आयोग, DPDC, PESA व इतर अनुदानाचा तपशील eGramSwaraj वर उपलब्ध.</td></tr>
-                                <tr><td><strong>१२</strong></td><td><strong>अर्थसहाय्य कार्यक्रम</strong></td><td>PMAY (३६८), रमाई (०८), शबरी (३२), मोदी आवास (२२), मनरेगा (४०), उज्ज्वला (३२५) व लाडकी बहीण (६००).</td></tr>
-                                <tr><td><strong>१३</strong></td><td><strong>परवाने व सवलती</strong></td><td>बांधकाम परवाने, व्यवसाय NOC व नळ जोडणी परवान्यांची स्वतंत्र नोंदवही.</td></tr>
-                                <tr><td><strong>१४</strong></td><td><strong>इलेक्ट्रॉनिक माहिती</strong></td><td>अधिकृत वेबसाइट, tallasigp@gmail.com, eGramSwaraj, आपले सरकार व CRS.</td></tr>
-                                <tr><td><strong>१५</strong></td><td><strong>नागरिकांसाठी सुविधा</strong></td><td>कार्यालयीन वेळेत (सकाळी ९:४५ ते सायं. ५:४५) सूचना फलक व अभिलेख पाहणी.</td></tr>
-                                <tr><td><strong>१६</strong></td><td><strong>जनमाहिती अधिकारी (PIO)</strong></td><td>श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी / ग्रामसेवक) | प्रथम अपिलीय अधिकारी: गटविकास अधिकारी, प.स. किनवट.</td></tr>
-                                <tr><td><strong>१७</strong></td><td><strong>इतर विहित माहिती</strong></td><td>वार्षिक प्रशासनिक व लेखापरीक्षण अहवाल.</td></tr>
+                                <tr>
+                                    <td><strong>१ / 1</strong></td>
+                                    <td><strong class="lang-mr">संस्थेचा तपशील, कार्ये व कर्तव्ये</strong><strong class="lang-hi hidden">संस्था का विवरण, कार्य व कर्तव्य</strong><strong class="lang-en hidden">Particulars of Organisation, Functions & Duties</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- <strong>संस्थेचे नाव:</strong> ग्रामपंचायत कार्यालय तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३ (जनगणना कोड: ५४४३६४; समावेश: तल्हारी व झळकवाडी).<br>- <strong>स्थापना व कायदा:</strong> महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९ अंतर्गत स्थापित स्थानिक स्वराज्य संस्था.<br>- <strong>मुख्य कार्ये:</strong> तल्हारी व झळकवाडी गावाचा सर्वांगीण विकास, पाणीपुरवठा, स्वच्छता व दिवाबत्ती व्यवस्था, जन्म-मृत्यू व विवाह नोंदणी, मालमत्ता कर आकारणी व वसुली, तसेच केंद्र व राज्य शासनाच्या विविध विकास योजनांची अंमलबजावणी करणे.</div>
+                                        <div class="lang-hi hidden">- <strong>संस्था का नाम:</strong> ग्रामपंचायत कार्यालय तलहारी, ता. किनवट, जि. नांदेड - 431803 (समावेश: तलहारी व झळकवाडी).<br>- <strong>अधिनियम:</strong> महाराष्ट्र ग्रामपंचायत अधिनियम, 1959 के अंतर्गत स्थापित स्थानीय स्वराज्य संस्था.<br>- <strong>मुख्य कार्य:</strong> पेयजल, स्वच्छता, प्रकाश व्यवस्था, जन्म-मृत्यु व विवाह पंजीकरण, कर वसूली और शासकीय योजनाओं का क्रियान्वयन।</div>
+                                        <div class="lang-en hidden">- <strong>Organisation Name:</strong> Gram Panchayat Office Talhari, Tal. Kinwat, Dist. Nanded - 431803 (Census Code: 544364; includes Talhari &amp; Jhalkawadi).<br>- <strong>Establishment &amp; Act:</strong> Local self-government body established under the Maharashtra Village Panchayats Act, 1959.<br>- <strong>Key Functions:</strong> Overall development, water supply, sanitation and street lighting, birth, death and marriage registration, property tax assessment and collection, and implementation of Central and State welfare schemes.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>२ / 2</strong></td>
+                                    <td><strong class="lang-mr">अधिकारी व कर्मचाऱ्यांचे अधिकार व कर्तव्ये</strong><strong class="lang-hi hidden">अधिकारी व कर्मचारियों के अधिकार व कर्तव्य</strong><strong class="lang-en hidden">Powers &amp; Duties of Officers and Employees</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- <strong>सरपंच व उपसरपंच:</strong> ग्रामपंचायतीचे धोरणात्मक, सभेचे व लोकप्रतिनिधी स्तरावरील अधिकार व जबाबदाऱ्या.<br>- <strong>ग्रामपंचायत अधिकारी / ग्रामसेवक:</strong> कार्यालयाचे प्रशासकीय प्रमुख, सर्व अभिलेख व दप्तरे अद्ययावत ठेवणे, ठरावांची अंमलबजावणी करणे, आर्थिक व्यवहार व लेखापरीक्षण सांभाळणे.<br>- <strong>ऑपरेटर व इतर कर्मचारी:</strong> ऑनलाइन कामकाज, संगणकीय नोंदी, eGramSwaraj / आपले सरकार पोर्टल कामकाज व पाणीपुरवठा/रोजगार/सेवक विषयक दैनंदिन कामे.</div>
+                                        <div class="lang-hi hidden">- <strong>सरपंच व उपसरपंच:</strong> सभा व नीतिगत स्तर के अधिकार व दायित्व.<br>- <strong>ग्रामसेवक:</strong> प्रशासनिक प्रमुख, अभिलेख संधारण, ठराव क्रियान्वयन व लेखा प्रबंधन.<br>- <strong>ऑपरेटर व अन्य कर्मचारी:</strong> ऑनलाइन पोर्टल कार्य, जल आपूर्ति व दैनिक सेवाएं।</div>
+                                        <div class="lang-en hidden">- <strong>Sarpanch &amp; Up-Sarpanch:</strong> Policy, meeting, and representative-level powers and responsibilities.<br>- <strong>Gram Panchayat Officer / Gramsevak:</strong> Administrative head, maintaining records and registers, executing resolutions, managing accounts and audit.<br>- <strong>Operator &amp; Other Staff:</strong> Online operations, digital records, eGramSwaraj / Aaple Sarkar portal tasks, and daily water supply, employment, and office duties.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>३ / 3</strong></td>
+                                    <td><strong class="lang-mr">निर्णय प्रक्रियेत अनुसरण्यात येणारी कार्यपद्धती</strong><strong class="lang-hi hidden">निर्णय प्रक्रिया में अपनाई जाने वाली कार्यपद्धती</strong><strong class="lang-en hidden">Procedure Followed in Decision-Making Process</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- गावातील विकासकामे व धोरणात्मक निर्णय <strong>ग्रामसभा</strong>, मासिक सभा आणि विहित कार्यपद्धतीनुसार घेतले जातात.<br>- प्राप्त अर्जांची छाननी ग्रामपंचायत अधिकाऱ्यांमार्फत होऊन सरपंच, ग्रामसभा व वरिष्ठ स्तरावरील मान्यतेनुसार कार्यवाही होते.</div>
+                                        <div class="lang-hi hidden">- विकास कार्य व नीतिगत निर्णय ग्रामसभा, मासिक बैठक व विहित प्रक्रिया के अनुसार लिए जाते हैं।</div>
+                                        <div class="lang-en hidden">- Village development works and policy decisions are taken through <strong>Gram Sabha</strong>, monthly meetings, and prescribed procedures.<br>- Applications are scrutinized by Gram Panchayat officials and processed with Gram Sabha and higher-authority approvals.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>४ / 4</strong></td>
+                                    <td><strong class="lang-mr">कार्ये पार पाडण्यासाठी निश्चित केलेली मानके</strong><strong class="lang-hi hidden">कार्य संपादन के लिए निर्धारित मानक</strong><strong class="lang-en hidden">Norms Set for Discharge of Functions</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- जन्म / मृत्यू / विवाह दाखला: ३ ते ७ कार्यदिवस<br>- नमुना नं. ८ उतारा / BPL दाखला: ३ ते ७ कार्यदिवस<br>- बांधकाम परवाना / NOC: १५ ते ३० कार्यदिवस<br>- तक्रार निवारण: ७ ते १५ दिवस</div>
+                                        <div class="lang-hi hidden">- जन्म/मृत्यु/विवाह/नमूना 8/BPL प्रमाणपत्र: 3 से 7 कार्यदिवस; निर्माण अनुमति/NOC: 15 से 30 कार्यदिवस; शिकायत निवारण: 7 से 15 दिन।</div>
+                                        <div class="lang-en hidden">- Birth / Death / Marriage Certificate: 3 to 7 working days<br>- Namuna No. 8 Extract / BPL Certificate: 3 to 7 working days<br>- Building Permission / NOC: 15 to 30 working days<br>- Grievance Redressal: 7 to 15 days</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>५ / 5</strong></td>
+                                    <td><strong class="lang-mr">नियम, विनियम, सूचना व अभिलेख</strong><strong class="lang-hi hidden">नियम, विनियम, निर्देश व अभिलेख</strong><strong class="lang-en hidden">Rules, Regulations, Instructions &amp; Records</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- महाराष्ट्र ग्रामपंचायत अधिनियम, १९५९, लेखासंहिता २०११, लोकसेवा हक्क अधिनियम (RTS) २०१५, माहिती अधिकार अधिनियम २००५, पेसा (PESA) तरतुदी व शासन निर्णय (GR).</div>
+                                        <div class="lang-hi hidden">- महाराष्ट्र ग्रामपंचायत अधिनियम 1959, लेखासंहिता 2011, RTS 2015, RTI 2005, PESA प्रावधान व शासन निर्णय।</div>
+                                        <div class="lang-en hidden">- Maharashtra Village Panchayats Act 1959, Accounting Code 2011, RTS Act 2015, RTI Act 2005, PESA provisions, and Government Resolutions.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>६ / 6</strong></td>
+                                    <td><strong class="lang-mr">दस्तऐवजांच्या प्रवर्गांचे विवरण</strong><strong class="lang-hi hidden">दस्तावेजों की श्रेणियों का विवरण</strong><strong class="lang-en hidden">Statement of Categories of Documents</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- ग्रामसभा व मासिक सभा इतिवृत्त रजिस्टर, नमुना नं. ८ व ९ कर नोंदवह्या, जन्म-मृत्यू-विवाह नोंदवही, रोकड वही (Cash Book), लेजर व मोजमाप पुस्तिका (M.B.).</div>
+                                        <div class="lang-hi hidden">- ग्रामसभा व मासिक बैठक इतिवृत्त, नमूना 8 व 9, जन्म-मृत्यु-विवाह पंजी, रोकड़ बही, लेजर व माप पुस्तिका।</div>
+                                        <div class="lang-en hidden">- Gram Sabha &amp; monthly meeting proceedings registers, Namuna No. 8 &amp; 9 registers, birth/death/marriage registers, Cash Book, ledger, and Measurement Book.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>७ / 7</strong></td>
+                                    <td><strong class="lang-mr">धोरण तयार करताना जनतेचा सहभाग</strong><strong class="lang-hi hidden">नीति निर्माण में जन सहभागिता</strong><strong class="lang-en hidden">Arrangements for Consultation with Public</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- वार्षिक विकास आराखडा (GPDP), पेसा नियोजन व लाभार्थी निवड ग्रामसभेच्या मान्यतेने व ग्रामस्थांच्या सहभागातून केली जाते.</div>
+                                        <div class="lang-hi hidden">- GPDP, पेसा नियोजन व लाभार्थी चयन ग्रामसभा की सहमति व जनभागीदारी से होता है।</div>
+                                        <div class="lang-en hidden">- GPDP, PESA planning, and beneficiary selection are carried out with Gram Sabha approval and citizen participation.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>८ / 8</strong></td>
+                                    <td><strong class="lang-mr">मंडळे, परिषदा व समित्यांची माहिती</strong><strong class="lang-hi hidden">बोर्ड, परिषद व समितियों की जानकारी</strong><strong class="lang-en hidden">Boards, Councils &amp; Committees</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- पाणीपुरवठा व स्वच्छता समिती, शालेय व्यवस्थापन व आरोग्य/पोषण समिती, तंटामुक्त गाव समिती व जैवविविधता समिती.</div>
+                                        <div class="lang-hi hidden">- जल आपूर्ति व स्वच्छता, शालेय व स्वास्थ्य/पोषण, तंटामुक्त गांव व जैव विविधता समितियां।</div>
+                                        <div class="lang-en hidden">- Water Supply &amp; Sanitation Committee, School &amp; Health/Nutrition Committee, Tanta Mukta Gaon &amp; Biodiversity Committee.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>९ / 9</strong></td>
+                                    <td><strong class="lang-mr">अधिकारी व कर्मचाऱ्यांची निर्देशिका</strong><strong class="lang-hi hidden">अधिकारी व कर्मचारियों की निर्देशिका</strong><strong class="lang-en hidden">Directory of Officers and Employees</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- सरपंच: सौ. जयश्री देविदास झळके (९०२२७२९९८१)<br>- उपसरपंच: श्री कैलास भावराव ढोले<br>- ग्रामपंचायत अधिकारी / ग्रामसेवक: श्री अनिल बिलोलवार (९४२३१७८४४२)<br>- ऑपरेटर: संदिप लक्ष्मण राठोड | ई-मेल: tallasigp@gmail.com</div>
+                                        <div class="lang-hi hidden">- सरपंच: सौ. जयश्री देविदास झळके (9022729981)<br>- ग्रामसेवक: श्री अनिल बिलोलवार (9423178442)<br>- ऑपरेटर: संदिप लक्ष्मण राठोड | ई-मेल: tallasigp@gmail.com</div>
+                                        <div class="lang-en hidden">- Sarpanch: Sau. Jayashri Devidas Jhalke (9022729981)<br>- Up-Sarpanch: Shri Kailas Bhaurao Dhole<br>- GP Officer / Gramsevak: Shri Anil Bilolwar (9423178442)<br>- Operator: Sandip Laxman Rathod | Email: tallasigp@gmail.com</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१० / 10</strong></td>
+                                    <td><strong class="lang-mr">अधिकारी व कर्मचाऱ्यांचे मासिक वेतन</strong><strong class="lang-hi hidden">अधिकारी व कर्मचारियों का मासिक वेतन</strong><strong class="lang-en hidden">Monthly Remuneration of Officers and Employees</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- जि.प. नांदेड वेतनश्रेणी, शासन तरतुदी आणि करार / किमान वेतन कायद्यानुसार नियमानुसार वेतन.</div>
+                                        <div class="lang-hi hidden">- जि.प. नांदेड वेतनमान, शासन प्रावधान व अनुबंध/न्यूनतम वेतन नियमानुसार।</div>
+                                        <div class="lang-en hidden">- As per ZP Nanded pay scales, government rules, and contract / Minimum Wages norms.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>११ / 11</strong></td>
+                                    <td><strong class="lang-mr">अर्थसंकल्पीय तरतूद (Budget)</strong><strong class="lang-hi hidden">बजट आवंटन</strong><strong class="lang-en hidden">Budget Allocation</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- स्वनिधी, १५ वा वित्त आयोग, DPDC, PESA, ठक्कर बाप्पा आदिवासी विकास कार्यक्रम व इतर अनुदानाचा तपशील eGramSwaraj वर उपलब्ध.</div>
+                                        <div class="lang-hi hidden">- स्वनिधि, 15वां वित्त आयोग, DPDC, PESA व अन्य अनुदान का विवरण eGramSwaraj पर उपलब्ध।</div>
+                                        <div class="lang-en hidden">- Own fund, 15th Finance Commission, DPDC, PESA, Thakkar Bappa tribal development programme, and other grants available on eGramSwaraj.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१२ / 12</strong></td>
+                                    <td><strong class="lang-mr">अर्थसहाय्य (Subsidy) कार्यक्रमांची अंमलबजावणी</strong><strong class="lang-hi hidden">अनुदान कार्यक्रमों का क्रियान्वयन</strong><strong class="lang-en hidden">Manner of Execution of Subsidy Programmes</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- PMAY (३६८), रमाई (०८), शबरी (३२), मोदी आवास (२२), मनरेगा (४०), उज्ज्वला (३२५) व लाडकी बहीण (६००) यांसारख्या योजनांचे अनुदान ग्रामसभा ठराव व पात्रता निकषांनुसार DBT द्वारे दिले जाते.</div>
+                                        <div class="lang-hi hidden">- PMAY (368), रमाई (08), शबरी (32), मोदी आवास (22), मनरेगा (40), उज्ज्वला (325) व लाडकी बहीण (600) का लाभ DBT के माध्यम से।</div>
+                                        <div class="lang-en hidden">- Subsidies under PMAY (368), Ramai (08), Shabari (32), Modi Awas (22), MGNREGS (40), Ujjwala (325), and Ladki Bahin (600) are disbursed via DBT per Gram Sabha resolutions and eligibility norms.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१३ / 13</strong></td>
+                                    <td><strong class="lang-mr">सवलती, परवाने व प्राधिकारपत्रे</strong><strong class="lang-hi hidden">रियायतें, परमिट व प्राधिकार पत्र</strong><strong class="lang-en hidden">Concessions, Permits or Authorisations</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- बांधकाम परवाने, व्यवसाय NOC व नळ जोडणी परवान्यांची नोंद स्वतंत्र रजिस्टरमध्ये ठेवली जाते.</div>
+                                        <div class="lang-hi hidden">- निर्माण अनुमति, व्यवसाय NOC व जल कनेक्शन परमिट का स्वतंत्र रजिस्टर।</div>
+                                        <div class="lang-en hidden">- Building permissions, business NOCs, and water connection permits are maintained in dedicated registers.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१४ / 14</strong></td>
+                                    <td><strong class="lang-mr">इलेक्ट्रॉनिक स्वरूपात उपलब्ध माहिती</strong><strong class="lang-hi hidden">इलेक्ट्रॉनिक रूप में उपलब्ध जानकारी</strong><strong class="lang-en hidden">Information Available in Electronic Form</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- अधिकृत वेबसाइट, tallasigp@gmail.com, eGramSwaraj, आपले सरकार, CRS व स्वच्छ भारत मिशन पोर्टल.</div>
+                                        <div class="lang-hi hidden">- आधिकारिक वेबसाइट, tallasigp@gmail.com, eGramSwaraj, आपले सरकार व CRS।</div>
+                                        <div class="lang-en hidden">- Official website, tallasigp@gmail.com, eGramSwaraj, Aaple Sarkar, CRS, and Swachh Bharat Mission portal.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१५ / 15</strong></td>
+                                    <td><strong class="lang-mr">माहिती मिळवण्यासाठी नागरिकांना सुविधा</strong><strong class="lang-hi hidden">नागरिकों को जानकारी हेतु सुविधाएं</strong><strong class="lang-en hidden">Facilities Available to Citizens for Information</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- कार्यालयीन वेळेत (सकाळी ९:४५ ते सायं. ५:४५) सूचना फलक व विहित शुल्कात अभिलेख पाहणी सुविधा.</div>
+                                        <div class="lang-hi hidden">- कार्यालय समय (सुबह 9:45 से शाम 5:45) में सूचना पट्ट व अभिलेख निरीक्षण सुविधा।</div>
+                                        <div class="lang-en hidden">- Notice board and record inspection on payment of prescribed fees during office hours (9:45 AM–5:45 PM).</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१६ / 16</strong></td>
+                                    <td><strong class="lang-mr">जनमाहिती अधिकाऱ्यांची नावे व तपशील</strong><strong class="lang-hi hidden">जनसूचना अधिकारियों का विवरण</strong><strong class="lang-en hidden">Names &amp; Particulars of PIOs</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- जनमाहिती अधिकारी (PIO): श्री अनिल बिलोलवार (ग्रामपंचायत अधिकारी / ग्रामसेवक, ९४२३१७८४४२)<br>- प्रथम अपिलीय अधिकारी: गटविकास अधिकारी, पंचायत समिती किनवट.</div>
+                                        <div class="lang-hi hidden">- जनसूचना अधिकारी: श्री अनिल बिलोलवार (9423178442)<br>- प्रथम अपीलीय अधिकारी: गटविकास अधिकारी, पंचायत समिति किनवट।</div>
+                                        <div class="lang-en hidden">- PIO: Shri Anil Bilolwar (GP Officer / Gramsevak, 9423178442)<br>- First Appellate Authority: Block Development Officer, Panchayat Samiti Kinwat.</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>१७ / 17</strong></td>
+                                    <td><strong class="lang-mr">विहित केलेली इतर माहिती</strong><strong class="lang-hi hidden">अन्य विहित जानकारी</strong><strong class="lang-en hidden">Other Prescribed Information</strong></td>
+                                    <td>
+                                        <div class="lang-mr">- वार्षिक प्रशासनिक अहवाल, लेखापरीक्षण अहवाल, ग्रामसभा इतिवृत्त व शासनाने विहित केलेली इतर माहिती.</div>
+                                        <div class="lang-hi hidden">- वार्षिक प्रशासनिक रिपोर्ट, लेखापरीक्षण रिपोर्ट, ग्रामसभा इतिवृत्त व अन्य विहित जानकारी।</div>
+                                        <div class="lang-en hidden">- Annual administrative report, audit report, Gram Sabha proceedings, and other notified disclosures.</div>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
+
+                    <div class="rti-note">
+                        <span class="lang-mr"><strong>टीप:</strong> अधिकृत स्वाक्षरी व शिक्का असलेली <code>rti-4-1-b.pdf</code> फाइल रिपॉझिटरीमध्ये ठेवून अद्ययावत ठेवावी.</span>
+                        <span class="lang-hi hidden"><strong>नोट:</strong> हस्ताक्षर व मुहरयुक्त <code>rti-4-1-b.pdf</code> फ़ाइल रिपॉज़िटरी में अद्यतन रखें।</span>
+                        <span class="lang-en hidden"><strong>Note:</strong> Keep the signed and stamped <code>rti-4-1-b.pdf</code> file updated in the repository.</span>
+                    </div>
                 </div>
             </details>
-        </section><section id="services" class="card" style="margin-bottom: 35px;">
+        </section>
+
+        <section id="services" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">८. नागरिक सेवा, दाखले आणि ऑनलाइन कर भरणा</h3>
             <h3 class="lang-hi hidden">8. नागरिक सेवाएं, प्रमाणपत्र और ऑनलाइन कर भुगतान</h3>
-            <h3 class="lang-en hidden">8. Citizen Services, Certificates & Tax Payment</h3>
+            <h3 class="lang-en hidden">8. Citizen Services, Certificates &amp; Tax Payment</h3>
 
             <div class="subtab-bar" role="tablist">
                 <button type="button" class="subtab-btn active" onclick="openSubTab('services', 'services-rts', this)">दाखले व शासकीय पोर्टल्स</button>
@@ -1102,63 +1300,18 @@
                                         <strong>जन्म / मृत्यू दाखला — ऑनलाइन अर्ज</strong>
                                         <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-birthdeath')">✕ बंद करा</button>
                                     </div>
-                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
-                                        <strong>आवश्यक माहिती व कागदपत्रे:</strong> अर्जदाराचे ओळखपत्र, जन्म/मृत्यू दिनांक व ठिकाण, आई-वडिलांचे/नातेवाईकांचे नाव व रुग्णालय/वैद्यकीय पुरावा तपशील.
-                                    </p>
                                     <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'जन्म / मृत्यू दाखला')">
                                         <input type="hidden" name="certificate_type" value="जन्म / मृत्यू दाखला">
                                         <input type="hidden" name="token_id" class="cert-token-input">
                                         <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - जन्म / मृत्यू दाखला">
                                         <input type="hidden" name="_captcha" value="false">
-
                                         <div class="cert-grid-fields">
-                                            <div class="form-group">
-                                                <label>दाखल्याचा प्रकार *</label>
-                                                <select name="sub_type" required>
-                                                    <option value="जन्म दाखला (Birth Certificate)">जन्म दाखला (Birth Certificate)</option>
-                                                    <option value="मृत्यू दाखला (Death Certificate)">मृत्यू दाखला (Death Certificate)</option>
-                                                </select>
-                                            </div>
-                                            <div class="form-group">
-                                                <label>अर्जदाराचे पूर्ण नाव *</label>
-                                                <input type="text" name="applicant_name" required placeholder="अर्जदाराचे पूर्ण नाव">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>मोबाईल क्रमांक *</label>
-                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>अर्जदाराचे ओळखपत्र क्रमांक *</label>
-                                                <input type="text" name="applicant_id_proof" required placeholder="उदा. मतदान कार्ड / शासकीय ओळख क्र.">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>संबंधित व्यक्तीचे पूर्ण नाव *</label>
-                                                <input type="text" name="person_name" required placeholder="बाळाचे / मृत व्यक्तीचे नाव">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>जन्म / मृत्यू दिनांक *</label>
-                                                <input type="date" name="event_date" required>
-                                            </div>
-                                            <div class="form-group">
-                                                <label>आई / वडील / पती-पत्नीचे नाव *</label>
-                                                <input type="text" name="parent_spouse_name" required placeholder="संबंधित नातेवाईकाचे पूर्ण नाव">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>जन्म / मृत्यू ठिकाण व वॉर्ड क्र. *</label>
-                                                <input type="text" name="place_address" required placeholder="उदा. तल्हारी / रुग्णालय, प्रभाग ०१">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>जोडलेले पुरावे / कागदपत्रांचा तपशील</label>
-                                            <input type="text" name="attached_docs_info" placeholder="कोणते पुरावे सोबत देत आहात / कार्यालयात सादर करणार आहात ते लिहा">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>कागदपत्र / पुरावा फाइल (ऐच्छिक)</label>
-                                            <input type="file" name="proof_file" accept=".pdf,.jpg,.jpeg,.png">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>इतर माहिती / शेरा</label>
-                                            <textarea name="remarks" rows="2" placeholder="नोंदणीबाबत अतिरिक्त माहिती असल्यास येथे लिहा..."></textarea>
+                                            <div class="form-group"><label>दाखल्याचा प्रकार *</label><select name="sub_type" required><option value="जन्म दाखला">जन्म दाखला</option><option value="मृत्यू दाखला">मृत्यू दाखला</option></select></div>
+                                            <div class="form-group"><label>अर्जदाराचे पूर्ण नाव *</label><input type="text" name="applicant_name" required></div>
+                                            <div class="form-group"><label>मोबाईल क्रमांक *</label><input type="tel" name="mobile" required></div>
+                                            <div class="form-group"><label>संबंधित व्यक्तीचे नाव *</label><input type="text" name="person_name" required></div>
+                                            <div class="form-group"><label>जन्म / मृत्यू दिनांक *</label><input type="date" name="event_date" required></div>
+                                            <div class="form-group"><label>ठिकाण व प्रभाग *</label><input type="text" name="place_address" required></div>
                                         </div>
                                         <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
                                         <div class="cert-receipt-slot"></div>
@@ -1179,60 +1332,16 @@
                                         <strong>विवाह नोंदणी प्रमाणपत्र — ऑनलाइन अर्ज</strong>
                                         <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-marriage')">✕ बंद करा</button>
                                     </div>
-                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
-                                        <strong>विवाह प्रमाणपत्रासाठी आवश्यक तपशील:</strong> वर व वधूचे पूर्ण नाव, विवाह दिनांक व ठिकाण, ओळखपत्र क्रमांक आणि साक्षीदारांची माहिती.
-                                    </p>
                                     <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'विवाह नोंदणी प्रमाणपत्र')">
                                         <input type="hidden" name="certificate_type" value="विवाह नोंदणी प्रमाणपत्र">
                                         <input type="hidden" name="token_id" class="cert-token-input">
                                         <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - विवाह नोंदणी प्रमाणपत्र">
                                         <input type="hidden" name="_captcha" value="false">
-
                                         <div class="cert-grid-fields">
-                                            <div class="form-group">
-                                                <label>वराचे (पतीचे) पूर्ण नाव *</label>
-                                                <input type="text" name="husband_name" required placeholder="पतीचे पूर्ण नाव">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>वधूचे (पत्नीचे) विवाहपूर्व नाव *</label>
-                                                <input type="text" name="wife_name" required placeholder="पत्नीचे पूर्ण नाव">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>वर-वधू ओळखपत्र तपशील *</label>
-                                                <input type="text" name="couple_id_proof" required placeholder="वर व वधूचे ओळखपत्र तपशील">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>विवाह दिनांक *</label>
-                                                <input type="date" name="marriage_date" required>
-                                            </div>
-                                            <div class="form-group">
-                                                <label>विवाह ठिकाण *</label>
-                                                <input type="text" name="marriage_place" required placeholder="विवाह संपन्न झाल्याचे ठिकाण">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>मोबाईल क्रमांक *</label>
-                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>सध्याचा पत्ता / प्रभाग क्र. *</label>
-                                                <input type="text" name="address" required placeholder="मु. तल्हारी / झळकवाडी">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>साक्षीदारांची नावे व ओळखपत्र तपशील *</label>
-                                                <input type="text" name="witnesses_info" required placeholder="साक्षीदार १ व २ यांची नावे व ओळखपत्र">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>विवाह पुरावा / कागदपत्रांचा तपशील *</label>
-                                            <input type="text" name="marriage_proof_docs" required placeholder="कोणते पुरावे सोबत आहेत ते नमूद करा">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>आवश्यक कागदपत्र / लग्नपत्रिका / ओळखपत्र फाइल</label>
-                                            <input type="file" name="marriage_files" accept=".pdf,.jpg,.jpeg,.png" multiple>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>इतर तपशील / शेरा</label>
-                                            <textarea name="remarks" rows="2" placeholder="विवाह नोंदणीसंदर्भात इतर माहिती असल्यास लिहा..."></textarea>
+                                            <div class="form-group"><label>वराचे पूर्ण नाव *</label><input type="text" name="husband_name" required></div>
+                                            <div class="form-group"><label>वधूचे पूर्ण नाव *</label><input type="text" name="wife_name" required></div>
+                                            <div class="form-group"><label>विवाह दिनांक *</label><input type="date" name="marriage_date" required></div>
+                                            <div class="form-group"><label>मोबाईल क्रमांक *</label><input type="tel" name="mobile" required></div>
                                         </div>
                                         <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
                                         <div class="cert-receipt-slot"></div>
@@ -1253,56 +1362,16 @@
                                         <strong>नमुना नंबर ८ चा उतारा — ऑनलाइन अर्ज</strong>
                                         <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-namuna8')">✕ बंद करा</button>
                                     </div>
-                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
-                                        <strong>नमुना नं. ८ साठी आवश्यक माहिती:</strong> संबंधित व्यक्तीने ओळखपत्रासोबत मालमत्ता क्रमांक, प्रभाग क्रमांक, मोबाईल नंबर व उताऱ्याचे कारण भरावे.
-                                    </p>
                                     <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'नमुना नंबर ८ चा उतारा')">
-                                        <input type="hidden" name="certificate_type" value="नमुना नंबर ८ चा उतारा (मालमत्ता नोंद)">
+                                        <input type="hidden" name="certificate_type" value="नमुना नंबर ८ चा उतारा">
                                         <input type="hidden" name="token_id" class="cert-token-input">
                                         <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - नमुना नंबर ८ उतारा">
                                         <input type="hidden" name="_captcha" value="false">
-
                                         <div class="cert-grid-fields">
-                                            <div class="form-group">
-                                                <label>मालमत्ता धारकाचे पूर्ण नाव *</label>
-                                                <input type="text" name="owner_name" required placeholder="मालकाचे पूर्ण नाव">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>अर्जदाराचे नाव (वेगळे असल्यास)</label>
-                                                <input type="text" name="applicant_name" placeholder="अर्जदाराचे नाव">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>मालमत्ता / घर क्रमांक *</label>
-                                                <input type="text" name="property_no" required placeholder="उदा. घर क्र. १२५ / मिळकत क्र.">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>ओळखपत्र प्रकार व क्रमांक *</label>
-                                                <input type="text" name="id_proof_with_property" required placeholder="उदा. मतदान कार्ड / पॅन क्र.">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>मोबाईल क्रमांक *</label>
-                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>प्रभाग / वॉर्ड क्रमांक *</label>
-                                                <select name="ward_no" required>
-                                                    <option value="प्रभाग ०१">प्रभाग ०१</option>
-                                                    <option value="प्रभाग ०२">प्रभाग ०२</option>
-                                                    <option value="प्रभाग ०३">प्रभाग ०३</option>
-                                                </select>
-                                            </div>
-                                            <div class="form-group">
-                                                <label>उताऱ्याचे कारण *</label>
-                                                <input type="text" name="purpose" required placeholder="उदा. घरकुल / बँक कर्ज / फेरफार">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>ओळखपत्र फाइल जोडा (ऐच्छिक)</label>
-                                            <input type="file" name="id_proof_file" accept=".pdf,.jpg,.jpeg,.png">
-                                        </div>
-                                        <div class="form-group">
-                                            <label>इतर माहिती / कर भरणा तपशील</label>
-                                            <textarea name="remarks" rows="2" placeholder="मागील घरपट्टी पावती क्रमांक किंवा इतर तपशील..."></textarea>
+                                            <div class="form-group"><label>मालमत्ता धारकाचे नाव *</label><input type="text" name="owner_name" required></div>
+                                            <div class="form-group"><label>मालमत्ता क्रमांक *</label><input type="text" name="property_no" required></div>
+                                            <div class="form-group"><label>मोबाईल क्रमांक *</label><input type="tel" name="mobile" required></div>
+                                            <div class="form-group"><label>उताऱ्याचे कारण *</label><input type="text" name="purpose" required></div>
                                         </div>
                                         <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
                                         <div class="cert-receipt-slot"></div>
@@ -1323,56 +1392,16 @@
                                         <strong>दारिद्र्यरेषेखालील (BPL) दाखला — ऑनलाइन अर्ज</strong>
                                         <button type="button" class="cert-form-close" onclick="closeCertForm('cert-form-bpl')">✕ बंद करा</button>
                                     </div>
-                                    <p style="font-size: 0.8rem; color: #334155; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; margin-bottom: 10px;">
-                                        <strong>BPL दाखल्यासाठी आवश्यक माहिती:</strong> कुटुंब प्रमुखाचे/अर्जदाराचे नाव, BPL सर्व्हे क्रमांक, रेशन कार्ड क्रमांक, ओळखपत्र तपशील व दाखल्याचे कारण.
-                                    </p>
                                     <form action="https://formsubmit.co/ajax/tallasigp@gmail.com" method="POST" onsubmit="return submitInlineCertForm(event, 'दारिद्र्यरेषेखालील (BPL) दाखला')">
-                                        <input type="hidden" name="certificate_type" value="दारिद्र्यरेषेखालील (BPL) दाखला">
+                                        <input type="hidden" name="certificate_type" value="BPL दाखला">
                                         <input type="hidden" name="token_id" class="cert-token-input">
                                         <input type="hidden" name="_subject" class="cert-subject-input" value="ऑनलाइन दाखला अर्ज - BPL दाखला">
                                         <input type="hidden" name="_captcha" value="false">
-
                                         <div class="cert-grid-fields">
-                                            <div class="form-group">
-                                                <label>कुटुंब प्रमुखाचे / अर्जदाराचे पूर्ण नाव *</label>
-                                                <input type="text" name="applicant_name" required placeholder="अर्जदाराचे पूर्ण नाव">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>मोबाईल क्रमांक *</label>
-                                                <input type="tel" name="mobile" required placeholder="१० अंकी मोबाईल नंबर">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>BPL सर्व्हे क्रमांक / यादी क्र. *</label>
-                                                <input type="text" name="bpl_number" required placeholder="BPL यादी क्रमांक">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>रेशन कार्ड क्रमांक *</label>
-                                                <input type="text" name="ration_card" required placeholder="पिवळे / केशरी रेशन कार्ड क्र.">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>ओळखपत्र तपशील *</label>
-                                                <input type="text" name="bpl_id_proof" required placeholder="ओळखपत्र तपशील">
-                                            </div>
-                                            <div class="form-group">
-                                                <label>प्रभाग / वॉर्ड क्रमांक *</label>
-                                                <select name="ward_no" required>
-                                                    <option value="प्रभाग ०१">प्रभाग ०१</option>
-                                                    <option value="प्रभाग ०२">प्रभाग ०२</option>
-                                                    <option value="प्रभाग ०३">प्रभाग ०३</option>
-                                                </select>
-                                            </div>
-                                            <div class="form-group">
-                                                <label>दाखल्याचे कारण *</label>
-                                                <input type="text" name="purpose" required placeholder="उदा. शासकीय योजना / शिष्यवृत्ती">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>रेशन कार्ड / BPL / ओळखपत्र फाइल (ऐच्छिक)</label>
-                                            <input type="file" name="bpl_files" accept=".pdf,.jpg,.jpeg,.png" multiple>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>इतर तपशील</label>
-                                            <textarea name="remarks" rows="2" placeholder="गावाचे नाव (तल्हारी / झळकवाडी) व इतर आवश्यक माहिती..."></textarea>
+                                            <div class="form-group"><label>अर्जदाराचे नाव *</label><input type="text" name="applicant_name" required></div>
+                                            <div class="form-group"><label>मोबाईल क्रमांक *</label><input type="tel" name="mobile" required></div>
+                                            <div class="form-group"><label>BPL यादी क्रमांक *</label><input type="text" name="bpl_number" required></div>
+                                            <div class="form-group"><label>रेशन कार्ड क्रमांक *</label><input type="text" name="ration_card" required></div>
                                         </div>
                                         <button type="submit" class="btn btn-accent cert-submit-btn">✅ ऑनलाइन अर्ज सबमिट करा</button>
                                         <div class="cert-receipt-slot"></div>
@@ -1383,18 +1412,13 @@
                             <li class="cert-item" style="border-left-color: var(--muted-text);">
                                 <div class="cert-item-header">
                                     <span class="cert-title">५. रहिवासी दाखला व ना-हरकत प्रमाणपत्र (NOC)</span>
-                                    <div class="cert-actions">
-                                        <a href="noc.pdf" target="_blank" download="residence-noc-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
-                                    </div>
+                                    <div class="cert-actions"><a href="noc.pdf" target="_blank" download="residence-noc-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a></div>
                                 </div>
                             </li>
-
                             <li class="cert-item" style="border-left-color: var(--muted-text);">
                                 <div class="cert-item-header">
                                     <span class="cert-title">६. माहितीचा अधिकार (RTI) अर्ज</span>
-                                    <div class="cert-actions">
-                                        <a href="rti.pdf" target="_blank" download="rti-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a>
-                                    </div>
+                                    <div class="cert-actions"><a href="rti.pdf" target="_blank" download="rti-form.pdf" class="cert-pdf-btn">📄 अर्ज नमुना PDF</a></div>
                                 </div>
                             </li>
                         </ul>
@@ -1426,7 +1450,7 @@
         <section id="environment" class="card" style="margin-bottom: 35px;">
             <h3 class="lang-mr">९. पर्यावरण, शाश्वत विकास आणि कृषी (प्रमुख पिके, हवामान व बाजारभाव)</h3>
             <h3 class="lang-hi hidden">9. पर्यावरण, सतत विकास और कृषि (प्रमुख फसलें, मौसम व बाजार भाव)</h3>
-            <h3 class="lang-en hidden">9. Environment, Sustainability & Agriculture (Major Crops, Weather & Market Rates)</h3>
+            <h3 class="lang-en hidden">9. Environment, Sustainability &amp; Agriculture (Major Crops, Weather &amp; Market Rates)</h3>
 
             <div class="subtab-bar" role="tablist">
                 <button type="button" class="subtab-btn active" onclick="openSubTab('environment', 'env-crops', this)">पिके व पर्यावरण</button>
@@ -1457,7 +1481,7 @@
         <section id="grievance" class="card">
             <h3 class="lang-mr">१०. नागरिक तक्रार निवारण, अभिप्राय (Feedback) व स्वयंसेवक सहभाग</h3>
             <h3 class="lang-hi hidden">10. नागरिक शिकायत निवारण, सुझाव व स्वयंसेवक सहभाग</h3>
-            <h3 class="lang-en hidden">10. Citizen Grievance Redressal, Feedback & Collaboration</h3>
+            <h3 class="lang-en hidden">10. Citizen Grievance Redressal, Feedback &amp; Collaboration</h3>
 
             <div class="subtab-bar" role="tablist">
                 <button type="button" class="subtab-btn active" onclick="openSubTab('grievance', 'grievance-form-panel', this)">ऑनलाइन तक्रार फॉर्म</button>
@@ -1470,14 +1494,8 @@
                     <input type="hidden" name="_subject" id="grievanceSubject" value="नवीन नागरिक तक्रार - ग्रामपंचायत तल्हारी">
                     <input type="hidden" name="_captcha" value="false">
 
-                    <div class="form-group">
-                        <label>नागरिकाचे पूर्ण नाव / Full Name *</label>
-                        <input type="text" name="name" id="grievanceName" required placeholder="उदा. रमेश पाटील">
-                    </div>
-                    <div class="form-group">
-                        <label>मोबाईल क्रमांक / Mobile Number *</label>
-                        <input type="tel" name="mobile" id="grievanceMobile" required placeholder="१० अंकी मोबाईल नंबर">
-                    </div>
+                    <div class="form-group"><label>नागरिकाचे पूर्ण नाव / Full Name *</label><input type="text" name="name" id="grievanceName" required placeholder="उदा. रमेश पाटील"></div>
+                    <div class="form-group"><label>मोबाईल क्रमांक / Mobile Number *</label><input type="tel" name="mobile" id="grievanceMobile" required placeholder="१० अंकी मोबाईल नंबर"></div>
                     <div class="form-group">
                         <label>प्रकार निवडा / Category *</label>
                         <select name="category" id="grievanceCategory">
@@ -1486,18 +1504,12 @@
                             <option value="स्वयंसेवक सहभाग">स्वयंसेवक बना (अभियानात सहभाग)</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>सविस्तर तपशील / Message *</label>
-                        <textarea name="message" id="grievanceMessage" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea>
-                    </div>
+                    <div class="form-group"><label>सविस्तर तपशील / Message *</label><textarea name="message" id="grievanceMessage" rows="3" required placeholder="तुमची तक्रार किंवा सूचना येथे सविस्तर लिहा..."></textarea></div>
                     <button type="submit" class="btn" id="grievanceSubmitBtn">ऑनलाइन नोंदवा / Submit</button>
                 </form>
 
                 <div id="tokenSummaryCard" class="token-receipt" style="display: none;">
-                    <div class="token-header">
-                        <strong>✅ तक्रार नोंदणी पावती व सारांश</strong>
-                        <span class="token-badge" id="displayTokenId"></span>
-                    </div>
+                    <div class="token-header"><strong>✅ तक्रार नोंदणी पावती व सारांश</strong><span class="token-badge" id="displayTokenId"></span></div>
                     <div class="token-row"><strong>ग्रामपंचायत:</strong> तल्हारी, ता. किनवट, जि. नांदेड - ४३१८०३</div>
                     <div class="token-row"><strong>नोंदणी दिनांक व वेळ:</strong> <span id="displayTokenTime"></span></div>
                     <div class="token-row"><strong>नागरिकाचे नाव:</strong> <span id="displayTokenName"></span></div>
@@ -1505,7 +1517,6 @@
                     <div class="token-row"><strong>प्रकार:</strong> <span id="displayTokenCategory"></span></div>
                     <div class="token-row"><strong>तक्रार तपशील:</strong> <span id="displayTokenMessage"></span></div>
                     <div class="token-status" id="displayTokenEmailStatus"></div>
-
                     <div class="token-actions">
                         <button type="button" class="btn" onclick="printTokenReceipt('tokenSummaryCard')">🖨️ पावती प्रिंट / PDF सेव्ह करा</button>
                         <button type="button" class="btn btn-accent" onclick="downloadTokenReceipt()">💾 पावती डाउनलोड करा (.TXT)</button>
@@ -1515,7 +1526,7 @@
                 <div class="card" style="margin-top: 20px; background: #f8fafc;">
                     <h4>🔍 तक्रार / अर्ज स्थिती तपासा (Token Lookup)</h4>
                     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-                        <input type="text" id="tokenLookupInput" class="search-box" placeholder="उदा. GPTL-20261225-1234">
+                        <input type="text" id="tokenLookupInput" class="search-box" placeholder="उदा. GPTL-20261226-1234">
                         <button type="button" class="btn btn-accent" onclick="lookupTokenStatus()">स्थिती पहा</button>
                     </div>
                     <p id="tokenLookupResult" style="margin-top:10px; font-size:0.9rem; color:var(--muted-text);"></p>
@@ -1524,23 +1535,19 @@
 
             <div id="grievance-contact-panel" class="subtab-panel">
                 <h4>संपर्क व कार्यालयीन पत्ता</h4>
-                <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, तल्हारी</strong><br>
-                मु. तल्हारी, ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३</p>
+                <p style="margin: 10px 0;"><strong>ग्रामपंचायत कार्यालय, तल्हारी</strong><br>मु. तल्हारी, ता. किनवट, जि. नांदेड, महाराष्ट्र - ४३१८०३</p>
                 <p><strong>अधिकृत ई-मेल:</strong> <a href="mailto:tallasigp@gmail.com">tallasigp@gmail.com</a></p>
                 <p><strong>कार्यालयीन वेळ:</strong> सकाळी ९:४५ ते सायं. ५:४५</p>
-                <p style="margin-top: 8px;"><strong>तक्रार निवारण एस्कलेशन:</strong><br>
-                १. स्तर १: ग्रामपंचायत अधिकारी / सरपंच (७ दिवसांत निराकरण)<br>
-                २. स्तर २: गटविकास अधिकारी, पंचायत समिती किनवट</p>
+                <p style="margin-top: 8px;"><strong>तक्रार निवारण एस्कलेशन:</strong><br>१. स्तर १: ग्रामपंचायत अधिकारी / सरपंच (७ दिवसांत निराकरण)<br>२. स्तर २: गटविकास अधिकारी, पंचायत समिती किनवट</p>
                 <br>
                 <h4>महत्त्वाचे शासकीय दुवे</h4>
                 <div class="social-tabs-wrap">
                     <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #1d4ed8;">📘 Facebook</a>
-                    <a href="https://www.instagram.com/gp.tallari?utm_source=qr&jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #c2410c, #be185d, #6d28d9);">📸 Instagram</a>
+                    <a href="https://www.instagram.com/gp.tallari?utm_source=qr&amp;jplx=dmVibTNkZGJlM3Y4" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background: linear-gradient(135deg, #c2410c, #be185d, #6d28d9);">📸 Instagram</a>
                     <a href="https://www.youtube.com/@GramvikasVibhagMaharashtra/videos" target="_blank" rel="noopener noreferrer" class="social-link-tab" style="background-color: #dc2626;">▶️ YouTube (ग्रामविकास विभाग)</a>
                 </div>
             </div>
         </section>
-
     </div>
 
     <footer>
@@ -1726,22 +1733,9 @@
                 }
             });
 
-            form.querySelectorAll('input[type="file"]').forEach(fileInput => {
-                const labelEl = fileInput.closest('.form-group')?.querySelector('label');
-                if (fileInput.files && fileInput.files.length > 0) {
-                    collectedFields.push({
-                        label: labelEl ? labelEl.textContent.replace('*', '').trim() : 'जोडलेली फाइल',
-                        value: Array.from(fileInput.files).map(f => f.name).join(', ')
-                    });
-                }
-            });
-
             certReceiptStore[tokenId] = { tokenId, time: nowText, certType: certTitle, fields: collectedFields };
 
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'अर्ज सबमिट होत आहे...';
-            }
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'अर्ज सबमिट होत आहे...'; }
 
             let statusMsg = '';
             try {
@@ -1749,7 +1743,7 @@
                 const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
                 const result = await response.json();
                 if (response.ok && (result.success === 'true' || result.success === true)) {
-                    statusMsg = `तुमचा ऑनलाइन अर्ज यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ग्रामपंचायत ई-मेलवर पाठवला आहे. कृपया संदर्भ क्रमांकासाठी हा Token ID जतन करा.`;
+                    statusMsg = `तुमचा ऑनलाइन अर्ज यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ग्रामपंचायत ई-मेलवर पाठवला आहे.`;
                     form.reset();
                 } else {
                     statusMsg = `अर्ज नोंदवला आहे; ई-मेल कन्फर्मेशनसाठी ${GRIEVANCE_EMAIL} तपासा.`;
@@ -1775,10 +1769,7 @@
                         </div>`;
                     receiptSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = '✅ ऑनलाइन अर्ज सबमिट करा';
-                }
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '✅ ऑनलाइन अर्ज सबमिट करा'; }
             }
             return false;
         }
@@ -1942,7 +1933,7 @@
                 } else {
                     if (currentLang === 'en') pillEl.textContent = '▼ Open';
                     else if (currentLang === 'hi') pillEl.textContent = '▼ देखें';
-                    else pillEl.textContent = '▼ पहा';
+                    else pillEl.textContent = '▼ पहा / Open';
                 }
             }, 0);
         }
@@ -1955,6 +1946,17 @@
                 updateRtiToggleLabel();
             }
             if (sectionEl) sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function printRtiSection() {
+            const detailsEl = document.getElementById('rtiDetails');
+            if (detailsEl && !detailsEl.open) {
+                detailsEl.open = true;
+                updateRtiToggleLabel();
+            }
+            document.body.classList.add('printing-rti');
+            window.print();
+            setTimeout(() => { document.body.classList.remove('printing-rti'); }, 300);
         }
 
         function generateTokenId() {
@@ -2011,10 +2013,7 @@
             const out = document.getElementById('tokenLookupResult');
             if (!input || !out) return;
             const token = input.value.trim().toUpperCase();
-            if (!token) {
-                out.textContent = 'कृपया टोकन क्रमांक टाका.';
-                return;
-            }
+            if (!token) { out.textContent = 'कृपया टोकन क्रमांक टाका.'; return; }
             if (lastReceiptData && lastReceiptData.tokenId.toUpperCase() === token) {
                 out.textContent = `टोकन ${token}: नोंदवले गेले (${lastReceiptData.time}) — ग्रामपंचायत कार्यालयाकडे पाठवले आहे.`;
             } else if (certReceiptStore[token]) {
@@ -2051,17 +2050,14 @@
             document.getElementById('displayTokenCategory').textContent = category;
             document.getElementById('displayTokenMessage').textContent = message;
 
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'पाठवत आहे...';
-            }
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'पाठवत आहे...'; }
 
             try {
                 const formData = new FormData(form);
                 const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
                 const result = await response.json();
                 if (response.ok && (result.success === 'true' || result.success === true)) {
-                    emailStatusEl.textContent = `तक्रार यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ईमेलवर पाठवली आहे. कृपया संदर्भ क्रमांकासाठी हा Token ID जतन करा.`;
+                    emailStatusEl.textContent = `तक्रार यशस्वीरीत्या ${GRIEVANCE_EMAIL} या ईमेलवर पाठवली आहे.`;
                     form.reset();
                 } else {
                     emailStatusEl.textContent = `तक्रार नोंदवली आहे; ईमेल कन्फर्मेशनसाठी ${GRIEVANCE_EMAIL} तपासा.`;
@@ -2069,14 +2065,8 @@
             } catch (err) {
                 emailStatusEl.textContent = `नेटवर्क तपासणी आवश्यक: ${GRIEVANCE_EMAIL} वर ईमेल पाठवताना अडचण आल्यास पुन्हा प्रयत्न करा.`;
             } finally {
-                if (summaryCard) {
-                    summaryCard.style.display = 'block';
-                    summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'ऑनलाइन नोंदवा / Submit';
-                }
+                if (summaryCard) { summaryCard.style.display = 'block'; summaryCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'ऑनलाइन नोंदवा / Submit'; }
             }
             return false;
         }
