@@ -587,7 +587,7 @@
                 </div>
                 <div class="hero-cta-row">
                     <a href="#gallery" class="btn" style="background: #ffffff; color: var(--primary-dark);">🖼️ <span class="lang-mr">छायाचित्रे व व्हिडिओ पहा</span><span class="lang-hi hidden">फ़ोटो और वीडियो देखें</span><span class="lang-en hidden">View Photo & Video Gallery</span></a>
-                    <a href="#talhari-weather" class="btn btn-accent">🌤️ <span class="lang-mr">तल्हारीचे आजचे हवामान</span><span class="lang-hi hidden">तलहारी का आज का मौसम</span><span class="lang-en hidden">Today's Weather in Talhari</span></a>
+                    <a href="?weather=1" target="_blank" rel="noopener noreferrer" class="btn btn-accent">🌤️ <span class="lang-mr">तल्हारीचे आजचे हवामान</span><span class="lang-hi hidden">तलहारी का आज का मौसम</span><span class="lang-en hidden">Today's Weather in Talhari</span></a>
                 </div>
             </div>
             <div id="talhari-weather" class="talhari-weather-card" aria-live="polite">
@@ -2405,5 +2405,24 @@
             document.body.removeChild(a);
         }
     </script>
+
+<script>
+// Open the standalone Talhari weather view from this same HTML file.
+if (new URLSearchParams(window.location.search).get('weather') === '1') {
+  document.open();
+  document.write(`<!DOCTYPE html>
+<html lang="mr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>तल्हारी गावाचे आजचे हवामान</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:linear-gradient(135deg,#12346b,#2563a6);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172554;display:flex;justify-content:center;align-items:flex-start}.wrap{width:100%;max-width:620px}.top{color:#fff;font-size:20px;font-weight:700;margin:8px 0 18px}.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 12px 30px #001b3d55}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.heading strong{font-size:19px}.muted{font-size:12px;color:#64748b;margin-top:5px}.icon{font-size:38px}.current{display:flex;align-items:center;gap:14px;margin:14px 0}.temp{font-size:38px;font-weight:800}.desc{font-weight:700;color:#334155}.details{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.details div{background:#eff6ff;padding:12px;border-radius:10px}.details small{display:block;color:#64748b;font-size:12px}.details b{display:block;margin-top:5px;font-size:18px}.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;color:#64748b;font-size:12px}.foot button{border:1px solid #cbd5e1;border-radius:20px;padding:7px 12px;background:#fff;color:#1e3a8a;font-weight:700;cursor:pointer}.source{font-size:11px;color:#64748b;margin-top:12px}@media(max-width:420px){body{padding:12px}.card{padding:14px}.details{gap:6px}.details div{padding:8px}.details b{font-size:16px}}
+</style></head><body><main class="wrap"><div class="top">🌤️ तल्हारी आजचे हवामान</div><section class="card" aria-live="polite"><div class="heading"><div><strong>🌤️ तल्हारी गावाचे थेट हवामान</strong><div class="muted">Talhari, Kinwat, Nanded · 19.3457°N, 78.0730°E</div></div><span class="icon" id="icon">⛅</span></div><div class="current"><span class="temp" id="temp">--°C</span><span class="desc" id="desc">हवामान लोड होत आहे...</span></div><div class="details"><div><small>जाणवणारे तापमान</small><b id="feels">--°C</b></div><div><small>आर्द्रता</small><b id="humidity">--%</b></div><div><small>वाऱ्याचा वेग</small><b id="wind">-- km/h</b></div></div><div class="foot"><span id="updated">हवामान माहिती मिळवत आहे...</span><button onclick="loadWeather()">↻ रिफ्रेश</button></div><div class="source">स्रोत: Open-Meteo · तल्हारी गावाच्या अंदाजे मध्यवर्ती स्थानावर आधारित</div></section></main>
+<script>
+const WEATHER_URL='https://api.open-meteo.com/v1/forecast?latitude=19.3457&longitude=78.0730&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FKolkata';
+function weatherText(c){if(c===0)return ['☀️','निरभ्र आकाश'];if([1,2,3].includes(c))return ['🌤️','अंशतः / ढगाळ'];if([45,48].includes(c))return ['🌫️','धुके'];if([51,53,55,56,57].includes(c))return ['🌦️','रिमझिम पाऊस'];if([61,63,65,66,67,80,81,82].includes(c))return ['🌧️','पाऊस'];if([71,73,75,77,85,86].includes(c))return ['❄️','हिमवृष्टी'];if([95,96,99].includes(c))return ['⛈️','मेघगर्जनेसह वादळ'];return ['🌤️','हवामान उपलब्ध'];}
+async function loadWeather(){document.getElementById('desc').textContent='हवामान लोड होत आहे...';try{const r=await fetch(WEATHER_URL);if(!r.ok)throw Error('weather request failed');const w=(await r.json()).current;const [i,d]=weatherText(w.weather_code);document.getElementById('icon').textContent=i;document.getElementById('temp').textContent=Math.round(w.temperature_2m)+'°C';document.getElementById('desc').textContent=d;document.getElementById('feels').textContent=Math.round(w.apparent_temperature)+'°C';document.getElementById('humidity').textContent=w.relative_humidity_2m+'%';document.getElementById('wind').textContent=Math.round(w.wind_speed_10m)+' km/h';document.getElementById('updated').textContent='अपडेट: '+new Date(w.time).toLocaleString('mr-IN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Kolkata'});}catch(e){document.getElementById('desc').textContent='सध्या हवामान माहिती मिळू शकली नाही.';document.getElementById('updated').textContent='इंटरनेट कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';}}
+loadWeather();
+</script></body></html>`);
+  document.close();
+}
+</script>
 </body>
 </html>
